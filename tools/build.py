@@ -76,6 +76,11 @@ BADGE_ICONS = {
 }
 
 
+def svg_gold(key, n, w=40):
+    return (f'<svg aria-hidden="true" width="{w}" height="{w}" viewBox="0 0 60 62"><defs><linearGradient id="gl{n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9973A"/><stop offset=".45" stop-color="#FFF0A8"/><stop offset="1" stop-color="#B27E2B"/></linearGradient></defs>'
+            f'<g fill="none" stroke="url(#gl{n})" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{BADGE_ICONS[key]}</g></svg>')
+
+
 def badge(key, n, w=92):
     h = round(w * 120 / 104)
     return (f'<svg aria-hidden="true" width="{w}" height="{h}" viewBox="0 0 104 120"><defs><linearGradient id="gg{n}" x1="0" y1="0" x2="1" y2="1">'
@@ -211,6 +216,15 @@ def sec_head(en, bn, link=None):
     return f'<div class="flex items-center justify-between gap-3 mb-4 md:mb-6"><span class="hidden md:block w-24"></span><div class="flex items-center gap-3">{STAR}<h2 class="h-sec">{t(en, bn)}</h2>{STAR}</div>{right}</div>'
 
 
+def mcat_cards():
+    out = []
+    for i, c in enumerate(CATS):
+        out.append(f'<a href="category-{c[0]}.html" class="relative shrink-0 snap-start w-[112px] aspect-[736/1308] rounded-xl overflow-hidden shadow-lift" style="background:#4A0F1A url(assets/img/arch-frame.webp) center/cover no-repeat">'
+                   f'<span class="absolute inset-x-[17%] top-[24%] bottom-[14%] flex flex-col items-center justify-center gap-1.5 text-center">{svg_gold(c[3], 20 + i)}'
+                   f'<span class="font-serif text-[15px] font-semibold leading-tight text-[#F3D98B]">{c[1]}</span><span class="text-[10px] text-[#E8CFA0]">{c[2]}</span></span></a>')
+    return "".join(out)
+
+
 def cat_cards():
     out = []
     for i, (slug, en, bn, key) in enumerate(CATS):
@@ -323,7 +337,8 @@ def page_index():
 </div>
 {hero_slider()}
 <div class="md:hidden px-4">
-<div class="flex justify-between gap-1 mt-5">{"".join(f'<a href="category-{c[0]}.html" class="flex flex-col items-center gap-1.5 w-[19%] text-center text-[11px] leading-tight text-txt">{badge(c[3], 20+i, 50)}<span>{t(c[1], c[2])}</span></a>' for i, c in enumerate(CATS))}</div>
+<div class="mt-5 flex items-baseline justify-between"><h2 class="font-serif text-[22px] font-semibold">{t("Shop by Category", "ক্যাটাগরি")}</h2><span class="text-[12px] text-mute">{t("Swipe →", "সোয়াইপ →")}</span></div>
+<div class="flex gap-3 overflow-x-auto snap-x no-sb scroll-pl-4 -mx-4 px-4 pt-3 pb-1">{mcat_cards()}</div>
 </div>'''
     cats = f'<section class="hidden md:block max-w-[1160px] mx-auto px-4 md:px-6 pt-10 pb-4"><h2 class="sr-only">{t("Categories", "ক্যাটাগরি")}</h2><div class="flex gap-3 overflow-x-auto snap-x pb-2 -mx-4 px-4 lg:mx-0 lg:px-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible">{cat_cards()}</div></section>'
     new = [p for p in PRODUCTS if p["new"]][:4]
