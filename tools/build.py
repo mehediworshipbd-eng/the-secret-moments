@@ -257,7 +257,7 @@ HERO_SLIDES = [
          cta=("SHOP INTIMATES", "ইনার দেখুন"), href="category-inner-garments.html"),
 ]
 
-ARCH_FRAME = '<svg aria-hidden="true" class="absolute -inset-y-6 -left-6 md:-left-10 h-[calc(100%+48px)] w-auto pointer-events-none" viewBox="0 0 300 420" preserveAspectRatio="xMinYMid meet" fill="none" stroke="#B8913F"><path d="M8 420V150Q8 52 150 8Q292 52 292 150V420" stroke-width="1.4" opacity=".55"/><path d="M22 420V156Q22 66 150 26Q278 66 278 156V420" stroke-width=".8" opacity=".4"/><path d="M150 8V-4" stroke-width="1.4" opacity=".55"/><path d="M150 -10l4 6-4 6-4-6z" fill="#B8913F" opacity=".7"/></svg>'
+ARCH_FRAME = '<svg aria-hidden="true" class="absolute -inset-y-3 md:-inset-y-6 -left-4 md:-left-10 h-[calc(100%+24px)] md:h-[calc(100%+48px)] w-auto pointer-events-none" viewBox="0 0 300 420" preserveAspectRatio="xMinYMid meet" fill="none" stroke="#B8913F"><path d="M8 420V150Q8 52 150 8Q292 52 292 150V420" stroke-width="1.4" opacity=".55"/><path d="M22 420V156Q22 66 150 26Q278 66 278 156V420" stroke-width=".8" opacity=".4"/><path d="M150 8V-4" stroke-width="1.4" opacity=".55"/><path d="M150 -10l4 6-4 6-4-6z" fill="#B8913F" opacity=".7"/></svg>'
 PATTERN = '<svg aria-hidden="true" class="absolute inset-y-0 left-0 w-full md:w-1/2 h-full opacity-[.07] pointer-events-none"><defs><pattern id="hp" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M28 4l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" fill="none" stroke="#8A6420" stroke-width="1"/><rect x="18" y="18" width="20" height="20" transform="rotate(45 28 28)" fill="none" stroke="#8A6420" stroke-width=".8"/></pattern></defs><rect width="100%" height="100%" fill="url(#hp)"/></svg>'
 DIVIDER = '<div aria-hidden="true" class="flex items-center gap-2"><span class="w-10 h-px bg-gradient-to-r from-transparent to-[#B8913F]"></span><svg width="14" height="14" viewBox="0 0 20 20"><path d="M10 0l2.4 7.6L20 10l-7.6 2.4L10 20l-2.4-7.6L0 10l7.6-2.4z" fill="#B8913F"/></svg><span class="w-10 h-px bg-gradient-to-l from-transparent to-[#B8913F]"></span></div>'
 
@@ -267,21 +267,21 @@ def hero_slider():
     for i, h in enumerate(HERO_SLIDES):
         load = 'fetchpriority="high"' if i == 0 else 'loading="lazy" decoding="async"'
         tag = "h1" if i == 0 else "h2"
-        slides.append(f'''<div class="relative shrink-0 w-full snap-start h-[460px] md:h-[600px] overflow-hidden bg-cream" role="group" aria-roledescription="slide" aria-label="{i + 1} of {len(HERO_SLIDES)}">
+        slides.append(f'''<div class="relative shrink-0 w-full snap-start h-[230px] md:h-[600px] overflow-hidden bg-cream" role="group" aria-roledescription="slide" aria-label="{i + 1} of {len(HERO_SLIDES)}">
 <img src="assets/img/{h["img"]}.webp" srcset="assets/img/{h["img"]}-sm.webp 420w, assets/img/{h["img"]}.webp 800w" sizes="(min-width:768px) 65vw, 90vw" alt="" width="800" height="1000" {load} class="absolute right-0 top-0 h-full w-[88%] md:w-[66%] object-cover" style="object-position:{h["pos"]}">
 <div class="absolute inset-0 md:hidden" style="background:linear-gradient(90deg,#FBF6EC 0%,#FBF6EC 34%,rgba(251,246,236,.9) 52%,rgba(251,246,236,.35) 78%,rgba(251,246,236,0) 100%)"></div>
 <div class="absolute inset-0 hidden md:block" style="background:linear-gradient(90deg,#FBF6EC 0%,#FBF6EC 34%,rgba(251,246,236,.92) 44%,rgba(251,246,236,.45) 58%,rgba(251,246,236,0) 72%)"></div>
 <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#FBF6EC]/70 to-transparent"></div>
 {PATTERN}
 <div class="absolute left-3 top-0 hidden md:block">{LANTERN}</div>
-<div class="relative h-full max-w-[1240px] mx-auto px-6 md:px-16 flex items-center">
-<div class="relative w-[64%] md:w-[40%] py-10 pl-4 md:pl-8 flex flex-col gap-3 md:gap-4">
+<div class="relative h-full max-w-[1240px] mx-auto px-5 md:px-16 flex items-center">
+<div class="relative w-[62%] md:w-[40%] py-4 md:py-10 pl-1 md:pl-8 flex flex-col gap-1.5 md:gap-4">
 {ARCH_FRAME}
-<span class="relative font-script text-[26px] md:text-[38px] leading-none text-[#A27A2E]">{t(*h["eyebrow"])}</span>
-<{tag} class="relative font-serif font-semibold text-[32px] md:text-[60px] leading-[1.02] text-txt">{h["title"]}</{tag}>
-<div class="relative">{DIVIDER}</div>
-<p class="relative text-[13px] md:text-[16px] leading-relaxed text-[#5A4632] max-w-sm">{t(*h["text"])}</p>
-<a href="{h["href"]}" class="relative btn-gold self-start whitespace-nowrap rounded-full px-4 md:px-7 tracking-[.08em] md:tracking-[.12em] text-[11px] md:text-sm mt-1">{t(*h["cta"])}</a>
+<span class="relative font-script text-[18px] md:text-[38px] leading-none text-[#A27A2E]">{t(*h["eyebrow"])}</span>
+<{tag} class="relative font-serif font-semibold text-[24px] md:text-[60px] leading-[1.02] text-txt">{h["title"]}</{tag}>
+<div class="relative hidden md:block">{DIVIDER}</div>
+<p class="relative hidden md:block text-[13px] md:text-[16px] leading-relaxed text-[#5A4632] max-w-sm">{t(*h["text"])}</p>
+<a href="{h["href"]}" class="relative btn-gold self-start whitespace-nowrap rounded-full min-h-[36px] md:min-h-[44px] px-4 md:px-7 tracking-[.08em] md:tracking-[.12em] text-[11px] md:text-sm mt-1">{t(*h["cta"])}</a>
 </div>
 </div>
 </div>''')
@@ -292,7 +292,7 @@ def hero_slider():
     return f'''<section class="relative mx-4 mt-3 md:mx-0 md:mt-0 rounded-3xl md:rounded-none overflow-hidden shadow-lift md:shadow-none" aria-roledescription="carousel" aria-label="Featured" data-slider>
 <div class="flex overflow-x-auto snap-x snap-mandatory no-sb" data-track>{"".join(slides)}</div>
 {arrow("left-5", "Previous slide", "-1")}{arrow("right-5", "Next slide", "1")}
-<div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">{dots}</div>
+<div class="absolute bottom-2.5 md:bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">{dots}</div>
 <div class="absolute bottom-0 inset-x-0 gold-line hidden md:block"></div>
 </section>'''
 
