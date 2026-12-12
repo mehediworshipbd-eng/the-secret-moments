@@ -245,6 +245,58 @@ def secret_box():
 </section>'''
 
 
+HERO_SLIDES = [
+    dict(img="riad", pos="50% 45%", eyebrow=("Welcome to the palace", "প্রাসাদে স্বাগতম"), title="Where Secrets<br>Feel Royal",
+         text=("Premium care, intimates and beauty, delivered privately to your door.", "প্রিমিয়াম কেয়ার, ইনার আর বিউটি, গোপনে পৌঁছে যাবে আপনার দরজায়।"),
+         cta=("SHOP NOW", "এখনই কিনুন"), href="category-inner-garments.html"),
+    dict(img="p8", pos="50% 40%", eyebrow=("Arabian fragrance", "অ্যারাবিয়ান সুগন্ধি"), title="Scents of<br>a Golden Night",
+         text=("Oud, amber and rose, bottled like treasure.", "উদ, অ্যাম্বার আর গোলাপ, গুপ্তধনের মতো বোতলে।"),
+         cta=("DISCOVER PERFUMES", "পারফিউম দেখুন"), href="category-cosmetic.html"),
+    dict(img="p4", pos="50% 45%", eyebrow=("Secret nights", "সিক্রেট নাইটস"), title="Lace, Wrapped<br>in Gold",
+         text=("Elegant intimates in a gift box, with no name on the parcel.", "গিফট বক্সে এলিগ্যান্ট ইনার, পার্সেলে কোনো নাম থাকে না।"),
+         cta=("SHOP INTIMATES", "ইনার দেখুন"), href="category-inner-garments.html"),
+]
+
+ARCH_FRAME = '<svg aria-hidden="true" class="absolute -inset-y-6 -left-6 md:-left-10 h-[calc(100%+48px)] w-auto pointer-events-none" viewBox="0 0 300 420" preserveAspectRatio="xMinYMid meet" fill="none" stroke="#B8913F"><path d="M8 420V150Q8 52 150 8Q292 52 292 150V420" stroke-width="1.4" opacity=".55"/><path d="M22 420V156Q22 66 150 26Q278 66 278 156V420" stroke-width=".8" opacity=".4"/><path d="M150 8V-4" stroke-width="1.4" opacity=".55"/><path d="M150 -10l4 6-4 6-4-6z" fill="#B8913F" opacity=".7"/></svg>'
+PATTERN = '<svg aria-hidden="true" class="absolute inset-y-0 left-0 w-full md:w-1/2 h-full opacity-[.07] pointer-events-none"><defs><pattern id="hp" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M28 4l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" fill="none" stroke="#8A6420" stroke-width="1"/><rect x="18" y="18" width="20" height="20" transform="rotate(45 28 28)" fill="none" stroke="#8A6420" stroke-width=".8"/></pattern></defs><rect width="100%" height="100%" fill="url(#hp)"/></svg>'
+DIVIDER = '<div aria-hidden="true" class="flex items-center gap-2"><span class="w-10 h-px bg-gradient-to-r from-transparent to-[#B8913F]"></span><svg width="14" height="14" viewBox="0 0 20 20"><path d="M10 0l2.4 7.6L20 10l-7.6 2.4L10 20l-2.4-7.6L0 10l7.6-2.4z" fill="#B8913F"/></svg><span class="w-10 h-px bg-gradient-to-l from-transparent to-[#B8913F]"></span></div>'
+
+
+def hero_slider():
+    slides = []
+    for i, h in enumerate(HERO_SLIDES):
+        load = 'fetchpriority="high"' if i == 0 else 'loading="lazy" decoding="async"'
+        tag = "h1" if i == 0 else "h2"
+        slides.append(f'''<div class="relative shrink-0 w-full snap-start h-[460px] md:h-[600px] overflow-hidden bg-cream" role="group" aria-roledescription="slide" aria-label="{i + 1} of {len(HERO_SLIDES)}">
+<img src="assets/img/{h["img"]}.webp" srcset="assets/img/{h["img"]}-sm.webp 420w, assets/img/{h["img"]}.webp 800w" sizes="(min-width:768px) 65vw, 90vw" alt="" width="800" height="1000" {load} class="absolute right-0 top-0 h-full w-[88%] md:w-[66%] object-cover" style="object-position:{h["pos"]}">
+<div class="absolute inset-0 md:hidden" style="background:linear-gradient(90deg,#FBF6EC 0%,#FBF6EC 34%,rgba(251,246,236,.9) 52%,rgba(251,246,236,.35) 78%,rgba(251,246,236,0) 100%)"></div>
+<div class="absolute inset-0 hidden md:block" style="background:linear-gradient(90deg,#FBF6EC 0%,#FBF6EC 34%,rgba(251,246,236,.92) 44%,rgba(251,246,236,.45) 58%,rgba(251,246,236,0) 72%)"></div>
+<div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#FBF6EC]/70 to-transparent"></div>
+{PATTERN}
+<div class="absolute left-3 top-0 hidden md:block">{LANTERN}</div>
+<div class="relative h-full max-w-[1240px] mx-auto px-6 md:px-16 flex items-center">
+<div class="relative w-[64%] md:w-[40%] py-10 pl-4 md:pl-8 flex flex-col gap-3 md:gap-4">
+{ARCH_FRAME}
+<span class="relative font-script text-[26px] md:text-[38px] leading-none text-[#A27A2E]">{t(*h["eyebrow"])}</span>
+<{tag} class="relative font-serif font-semibold text-[32px] md:text-[60px] leading-[1.02] text-txt">{h["title"]}</{tag}>
+<div class="relative">{DIVIDER}</div>
+<p class="relative text-[13px] md:text-[16px] leading-relaxed text-[#5A4632] max-w-sm">{t(*h["text"])}</p>
+<a href="{h["href"]}" class="relative btn-gold self-start whitespace-nowrap rounded-full px-4 md:px-7 tracking-[.08em] md:tracking-[.12em] text-[11px] md:text-sm mt-1">{t(*h["cta"])}</a>
+</div>
+</div>
+</div>''')
+    dots = "".join(f'<button class="h-2 rounded-full transition-all {"w-6 bg-goldd" if i == 0 else "w-2 bg-[#CDAE6E]"}" aria-label="Slide {i + 1}" data-dot="{i}"></button>' for i in range(len(HERO_SLIDES)))
+    def arrow(d, lab, p):
+        path = '<path d="M9 6l6 6-6 6"/>' if p == "1" else '<path d="M15 6l-6 6 6 6"/>'
+        return f'<button class="hidden md:grid absolute top-1/2 -translate-y-1/2 {d} w-12 h-12 rounded-full bg-white/90 border border-[#CDAE6E] text-goldd place-items-center shadow-soft z-10" aria-label="{lab}" data-slide="{p}">{svg(path, 20)}</button>'
+    return f'''<section class="relative mx-4 mt-3 md:mx-0 md:mt-0 rounded-3xl md:rounded-none overflow-hidden shadow-lift md:shadow-none" aria-roledescription="carousel" aria-label="Featured" data-slider>
+<div class="flex overflow-x-auto snap-x snap-mandatory no-sb" data-track>{"".join(slides)}</div>
+{arrow("left-5", "Previous slide", "-1")}{arrow("right-5", "Next slide", "1")}
+<div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">{dots}</div>
+<div class="absolute bottom-0 inset-x-0 gold-line hidden md:block"></div>
+</section>'''
+
+
 # ---------- pages ----------
 def page_index():
     hero = f'''<section class="hidden md:block relative overflow-hidden bg-gradient-to-b from-cream to-[#F2E6CF]">
@@ -268,17 +320,9 @@ def page_index():
 <form class="flex gap-2" onsubmit="event.preventDefault()" role="search"><label for="q" class="sr-only">Search</label>
 <div class="flex-1 flex items-center gap-2 bg-white border border-line rounded-full px-4 min-h-[46px] text-mute">{svg(I_SEARCH, 18)}<input id="q" type="search" placeholder="Search products…" class="flex-1 min-w-0 bg-transparent outline-none text-[15px] text-txt"></div>
 <button type="button" aria-label="Filter" class="w-[46px] h-[46px] rounded-full bg-ink text-goldl grid place-items-center">{svg('<path d="M4 6h16M7 12h10M10 18h4"/>', 20)}</button></form>
-<div class="mt-3 relative overflow-hidden rounded-3xl h-[300px] shadow-lift">
-<img src="assets/img/p8.webp" alt="Rose Heer perfume" width="800" height="993" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover object-[70%_40%]">
-<div class="absolute inset-0 bg-gradient-to-r from-[#FBF6EC] via-[#FBF6EC]/85 to-transparent"></div>
-<div class="relative h-full flex flex-col justify-center gap-3 p-5 w-[68%]">
-<span class="self-start text-[10px] tracking-[.16em] bg-[#F3E2B5] text-goldd px-3 py-1 rounded-full">{t("PREMIUM WELLNESS", "প্রিমিয়াম ওয়েলনেস")}</span>
-<h1 class="font-serif font-semibold text-[34px] leading-[1.02] text-txt">Golden<br>Moments</h1>
-<p class="text-[13px] text-[#5A4632]">{t("Feel confident. Delivered privately.", "আত্মবিশ্বাসী থাকুন। গোপনে ডেলিভারি।")}</p>
-<a href="category-inner-garments.html" class="btn-gold self-start rounded-full px-5 text-[12px]">{t("Explore →", "দেখুন →")}</a>
 </div>
-<div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5"><span class="w-5 h-1.5 rounded-full bg-goldd"></span><span class="w-1.5 h-1.5 rounded-full bg-[#CDAE6E]"></span><span class="w-1.5 h-1.5 rounded-full bg-[#CDAE6E]"></span></div>
-</div>
+{hero_slider()}
+<div class="md:hidden px-4">
 <div class="flex justify-between gap-1 mt-5">{"".join(f'<a href="category-{c[0]}.html" class="flex flex-col items-center gap-1.5 w-[19%] text-center text-[11px] leading-tight text-txt">{badge(c[3], 20+i, 50)}<span>{t(c[1], c[2])}</span></a>' for i, c in enumerate(CATS))}</div>
 </div>'''
     cats = f'<section class="hidden md:block max-w-[1160px] mx-auto px-4 md:px-6 pt-10 pb-4"><h2 class="sr-only">{t("Categories", "ক্যাটাগরি")}</h2><div class="flex gap-3 overflow-x-auto snap-x pb-2 -mx-4 px-4 lg:mx-0 lg:px-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible">{cat_cards()}</div></section>'
@@ -288,7 +332,7 @@ def page_index():
     bestsec = f'<section class="max-w-[1240px] mx-auto px-4 md:px-6 py-6">{sec_head("Bestsellers", "বেস্ট সেলার", "category-cosmetic.html")}<div class="flex gap-3 overflow-x-auto snap-x -mx-4 px-4 pb-2 md:mx-0 md:px-0 md:grid md:grid-cols-5 md:gap-5 md:overflow-visible">{"".join('<div class="shrink-0 w-[46%] snap-start md:w-auto flex">' + product_card(p) + "</div>" for p in best)}</div></section>'
     ld = {"@context": "https://schema.org", "@type": "OnlineStore", "name": SITE, "url": "https://the-secret-moments.example/", "logo": "assets/img/logo.svg"}
     return (head(f"{SITE} | Luxury care, intimates & beauty in Bangladesh", "Premium health care, inner garments, cosmetics and jewelry with discreet packaging and cash on delivery all over Bangladesh.", "index.html")
-            + header() + mhero + hero + cats + newsec + bestsec + discreet_band() + secret_box()
+            + header() + mhero + cats + newsec + bestsec + discreet_band() + secret_box()
             + f'<script type="application/ld+json">{json.dumps(ld)}</script>' + footer())
 
 

@@ -18,3 +18,4 @@
   .card-img { @apply w-full aspect-[4/5] object-cover rounded-[10px] bg-tile; }
   .h-sec { @apply font-serif font-semibold text-3xl md:text-4xl text-txt; }
 }
+@layer utilities { .no-sb{scrollbar-width:none} .no-sb::-webkit-scrollbar{display:none} }

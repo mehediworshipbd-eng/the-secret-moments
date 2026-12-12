@@ -175,6 +175,30 @@
     fetch('assets/js/products.json').then(function (r) { return r.json(); }).then(function (d) { products = d; renderCart(); });
   }
 
+  /* ---------- hero slider (native swipe + auto play) ---------- */
+  $$('[data-slider]').forEach(function (sl) {
+    var tr = $('[data-track]', sl), dots = $$('[data-dot]', sl), n = dots.length, cur = 0, timer;
+    function go(i) { cur = (i + n) % n; tr.scrollTo({ left: cur * tr.clientWidth, behavior: 'smooth' }); }
+    function mark() {
+      cur = Math.round(tr.scrollLeft / tr.clientWidth);
+      dots.forEach(function (d, i) {
+        d.classList.toggle('w-6', i === cur); d.classList.toggle('bg-goldd', i === cur);
+        d.classList.toggle('w-2', i !== cur); d.classList.toggle('bg-[#CDAE6E]', i !== cur);
+      });
+    }
+    function play() {
+      clearInterval(timer);
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      timer = setInterval(function () { go(cur + 1); }, 5500);
+    }
+    var raf; tr.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(mark); }, { passive: true });
+    dots.forEach(function (d) { d.addEventListener('click', function () { go(+d.dataset.dot); play(); }); });
+    $$('[data-slide]', sl).forEach(function (b) { b.addEventListener('click', function () { go(cur + (+b.dataset.slide)); play(); }); });
+    sl.addEventListener('touchstart', function () { clearInterval(timer); }, { passive: true });
+    sl.addEventListener('touchend', play, { passive: true });
+    play();
+  });
+
   updateCount();
   if (lang === 'bn') applyLang();
 })();
