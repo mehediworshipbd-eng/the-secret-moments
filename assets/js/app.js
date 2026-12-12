@@ -37,8 +37,9 @@
   var path = location.pathname.split('/').pop() || 'index.html';
   $$('[data-tab]').forEach(function (a) {
     var on = (a.dataset.tab === 'home' && path === 'index.html') || (a.dataset.tab === 'cart' && path === 'cart.html');
-    a.classList.toggle('text-goldl', on);
-    a.classList.toggle('text-[#A8977A]', !on);
+    a.classList.toggle('text-goldd', on);
+    a.classList.toggle('font-semibold', on);
+    a.classList.toggle('text-mute', !on);
   });
 
   /* ---------- cart (saved in the browser) ---------- */
@@ -80,6 +81,23 @@
     if (e.target.closest('[data-add-bundle]')) {
       $$('[data-bundle]:checked').forEach(function (b) { add(b.dataset.bundle, 1); });
       toast(L('Secret Box added ✓', 'সিক্রেট বক্স যোগ হয়েছে ✓'));
+      return;
+    }
+    var sz = e.target.closest('[data-size]');
+    if (sz) {
+      $$('[data-size]').forEach(function (b) {
+        var on = b === sz;
+        b.setAttribute('aria-checked', on);
+        b.className = b.className.replace(/bg-ink text-goldl border-ink|border-line text-txt bg-white/, on ? 'bg-ink text-goldl border-ink' : 'border-line text-txt bg-white');
+      });
+      return;
+    }
+    var w = e.target.closest('[data-wish]');
+    if (w) {
+      var svgEl = w.querySelector('svg');
+      var filled = svgEl.getAttribute('fill') === 'currentColor';
+      svgEl.setAttribute('fill', filled ? 'none' : 'currentColor');
+      toast(filled ? L('Removed from wishlist', 'উইশলিস্ট থেকে সরানো হয়েছে') : L('Saved to wishlist ♡', 'উইশলিস্টে সেভ হয়েছে ♡'));
       return;
     }
     var ch = e.target.closest('[data-cart-qty]');

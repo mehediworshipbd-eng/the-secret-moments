@@ -118,28 +118,28 @@ def head(title, desc, canonical):
 
 def header():
     nav = "".join(f'<a href="category-{c[0]}.html" class="text-goldl hover:text-[#F9E380]">{t(c[1], c[2])}</a>' for c in CATS)
-    return f'''<div class="bg-sand text-[12px] text-[#5A4632] py-2 px-4 flex flex-wrap justify-center gap-x-8 gap-y-1">
+    return f'''<div class="bg-sand text-[11px] md:text-[12px] text-[#5A4632] py-1.5 md:py-2 px-4 flex flex-wrap justify-center gap-x-8 gap-y-1">
 <span>{t("Discreet packaging, always", "সবসময় গোপন প্যাকেজিং")}</span>
 <span class="hidden sm:inline">{t("Cash on delivery all over Bangladesh", "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি")}</span>
-<span>{t("100% privacy guaranteed", "গোপনীয়তা ১০০% নিশ্চিত")}</span>
+<span class="hidden sm:inline">{t("100% privacy guaranteed", "গোপনীয়তা ১০০% নিশ্চিত")}</span>
 </div>
 <header class="sticky top-0 z-40 bg-ink">
 <div class="max-w-[1240px] mx-auto px-3 md:px-6 py-2 flex items-center gap-3">
-<div class="flex-1 flex items-center gap-2">
-<button class="md:hidden w-11 h-11 grid place-items-center text-goldl" aria-label="Open menu" data-menu-open>{svg(I_MENU)}</button>
+<div class="md:flex-1 flex items-center gap-2">
+<button class="md:hidden w-10 h-11 grid place-items-center text-goldl" aria-label="Open menu" data-menu-open>{svg(I_MENU)}</button>
 <nav class="hidden md:flex flex-wrap gap-x-6 gap-y-1 text-[14px]" aria-label="Main">{nav}</nav>
 </div>
-<a href="index.html" aria-label="{SITE} home" class="shrink-0"><img src="assets/img/logo.svg" alt="{SITE}" width="134" height="76" class="h-[54px] md:h-[74px] w-auto"></a>
-<div class="flex-1 flex justify-end items-center">
-<button class="min-h-[44px] px-3 whitespace-nowrap text-[12px] text-goldl border border-[#6B5228] rounded-full mr-1" data-lang-toggle aria-label="Switch language">বাংলা | EN</button>
-<a href="#" class="hidden md:grid w-11 h-11 place-items-center text-goldl" aria-label="Search">{svg(I_SEARCH)}</a>
-<a href="#" class="hidden md:grid w-11 h-11 place-items-center text-goldl" aria-label="Account">{svg(I_USER)}</a>
+<a href="index.html" aria-label="{SITE} home" class="shrink-0 mr-auto md:mr-0"><img src="assets/img/logo.svg" alt="{SITE}" width="134" height="76" class="h-[54px] md:h-[74px] w-auto"></a>
+<div class="md:flex-1 flex justify-end items-center">
+<button class="hidden sm:inline-flex items-center min-h-[44px] px-3 whitespace-nowrap text-[12px] text-goldl border border-[#6B5228] rounded-full mr-1" data-lang-toggle aria-label="Switch language">বাংলা | EN</button>
+<a href="#search" class="w-10 md:w-11 h-11 grid place-items-center text-goldl" aria-label="Search">{svg(I_SEARCH)}</a>
+<a href="#" class="w-10 md:w-11 h-11 grid place-items-center text-goldl" aria-label="Wishlist">{svg(I_HEART)}</a>
 <a href="cart.html" class="relative w-11 h-11 grid place-items-center text-goldl" aria-label="Bag">{svg(I_BAG)}<span data-cart-count class="absolute top-1 right-0 min-w-[18px] h-[18px] px-1 rounded-full bg-gold text-[#1A1008] text-[11px] font-semibold grid place-items-center">0</span></a>
 </div>
 </div>
 <div class="gold-line"></div>
 <div class="md:hidden hidden bg-ink border-t border-[#3A2A17] px-4 pb-4" data-menu>
-<nav class="flex flex-col text-[15px]" aria-label="Mobile">{"".join(f'<a href="category-{c[0]}.html" class="py-3 border-b border-[#2E2418] text-goldl">{t(c[1], c[2])}</a>' for c in CATS)}<a href="cart.html" class="py-3 text-goldl">{t("My bag", "আমার ব্যাগ")}</a></nav>
+<nav class="flex flex-col text-[15px]" aria-label="Mobile">{"".join(f'<a href="category-{c[0]}.html" class="py-3 border-b border-[#2E2418] text-goldl">{t(c[1], c[2])}</a>' for c in CATS)}<a href="cart.html" class="py-3 border-b border-[#2E2418] text-goldl">{t("My bag", "আমার ব্যাগ")}</a><button class="py-3 text-left text-goldl" data-lang-toggle>বাংলা | English</button></nav>
 </div>
 </header>
 <main id="main">
@@ -150,11 +150,11 @@ def footer():
     cats = "".join(f'<a href="category-{c[0]}.html" class="text-[#D9C08A]">{t(c[1], c[2])}</a>' for c in CATS)
     return f'''</main>
 <section class="max-w-[1160px] mx-auto px-4 md:px-6 py-10">
-<div class="bg-[#FCF8F0] border border-line rounded-xl p-6 grid grid-cols-2 md:grid-cols-4 gap-5 text-[13px] text-[#5A4632]">
-<div class="flex gap-3 items-start"><span class="text-goldd">{svg(I_LOCK, 26)}</span><div><b class="block text-txt tracking-wide">{t("Discreet packaging", "গোপন প্যাকেজিং")}</b>{t("No product name on the box", "বক্সে পণ্যের নাম থাকে না")}</div></div>
-<div class="flex gap-3 items-start"><span class="text-goldd">{svg(I_TRUCK, 26)}</span><div><b class="block text-txt tracking-wide">{t("Fast delivery", "দ্রুত ডেলিভারি")}</b>Steadfast · Pathao · RedX</div></div>
-<div class="flex gap-3 items-start"><span class="text-goldd">{svg(I_CARD, 26)}</span><div><b class="block text-txt tracking-wide">{t("Secure payment", "নিরাপদ পেমেন্ট")}</b>{t("Cash on delivery or SSLCommerz", "ক্যাশ অন ডেলিভারি বা SSLCommerz")}</div></div>
-<div class="flex gap-3 items-start"><span class="text-goldd">{svg(I_SHIELD, 26)}</span><div><b class="block text-txt tracking-wide">{t("100% original", "১০০% অরিজিনাল")}</b>{t("Authentic products only", "শুধু আসল পণ্য")}</div></div>
+<div class="bg-[#FCF8F0] border border-line rounded-xl p-3 md:p-6 grid grid-cols-4 gap-2 md:gap-5 text-[11px] md:text-[13px] text-[#5A4632] [&>div]:flex-col [&>div]:items-center [&>div]:text-center md:[&>div]:flex-row md:[&>div]:items-start md:[&>div]:text-left [&_div>div]:hidden md:[&_div>div]:block [&_b]:hidden md:[&_b]:block">
+<div class="flex gap-3 items-start"><span class="text-goldd">{svg(I_LOCK, 26)}</span><span class="md:hidden">{t("Discreet", "গোপন")}</span><div><b class="block text-txt tracking-wide">{t("Discreet packaging", "গোপন প্যাকেজিং")}</b>{t("No product name on the box", "বক্সে পণ্যের নাম থাকে না")}</div></div>
+<div class="flex gap-3 items-start"><span class="text-goldd">{svg(I_TRUCK, 26)}</span><span class="md:hidden">{t("Fast delivery", "দ্রুত ডেলিভারি")}</span><div><b class="block text-txt tracking-wide">{t("Fast delivery", "দ্রুত ডেলিভারি")}</b>Steadfast · Pathao · RedX</div></div>
+<div class="flex gap-3 items-start"><span class="text-goldd">{svg(I_CARD, 26)}</span><span class="md:hidden">{t("Secure payment", "নিরাপদ পেমেন্ট")}</span><div><b class="block text-txt tracking-wide">{t("Secure payment", "নিরাপদ পেমেন্ট")}</b>{t("Cash on delivery or SSLCommerz", "ক্যাশ অন ডেলিভারি বা SSLCommerz")}</div></div>
+<div class="flex gap-3 items-start"><span class="text-goldd">{svg(I_SHIELD, 26)}</span><span class="md:hidden">{t("100% original", "১০০% অরিজিনাল")}</span><div><b class="block text-txt tracking-wide">{t("100% original", "১০০% অরিজিনাল")}</b>{t("Authentic products only", "শুধু আসল পণ্য")}</div></div>
 </div>
 </section>
 <footer class="bg-ink text-[#D9C08A]">
@@ -171,12 +171,12 @@ def footer():
 </div>
 <div class="border-t border-[#2E2418] text-center text-[12px] text-[#A8977A] py-4">© 2026 {SITE}. {t("All rights reserved.", "সর্বস্বত্ব সংরক্ষিত।")}</div>
 </footer>
-<nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-ink border-t border-gold grid grid-cols-5 text-[11px] pb-[env(safe-area-inset-bottom)]" aria-label="App">
-<a href="index.html" class="flex flex-col items-center gap-1 py-2 text-goldl" data-tab="home">{svg(I_HOME)}{t("Home", "হোম")}</a>
-<button class="flex flex-col items-center gap-1 py-2 text-[#A8977A]" data-menu-open>{svg(I_GRID)}{t("Category", "ক্যাটাগরি")}</button>
-<a href="cart.html" class="flex flex-col items-center gap-1 py-2 text-[#A8977A]" data-tab="cart">{svg(I_BAG)}{t("Bag", "ব্যাগ")}</a>
-<a href="#" class="flex flex-col items-center gap-1 py-2 text-[#A8977A]">{svg(I_HEART)}{t("Wishlist", "উইশলিস্ট")}</a>
-<a href="#" class="flex flex-col items-center gap-1 py-2 text-[#A8977A]">{svg(I_USER)}{t("Account", "অ্যাকাউন্ট")}</a>
+<nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-line grid grid-cols-5 text-[11px] pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_rgba(90,60,20,.08)]" aria-label="App" data-appnav>
+<a href="index.html" class="flex flex-col items-center gap-0.5 py-2 text-mute" data-tab="home">{svg(I_HOME)}{t("Home", "হোম")}</a>
+<button class="flex flex-col items-center gap-0.5 py-2 text-mute" data-menu-open>{svg(I_GRID)}{t("Shop", "শপ")}</button>
+<a href="#" class="flex flex-col items-center gap-0.5 py-2 text-mute">{svg(I_HEART)}{t("Wishlist", "উইশলিস্ট")}</a>
+<a href="cart.html" class="relative flex flex-col items-center gap-0.5 py-2 text-mute" data-tab="cart">{svg(I_BAG)}<span data-cart-count class="absolute top-1 left-1/2 ml-1 min-w-[17px] h-[17px] px-1 rounded-full bg-[#B3261E] text-white text-[10px] grid place-items-center">0</span>{t("Cart", "কার্ট")}</a>
+<a href="#" class="flex flex-col items-center gap-0.5 py-2 text-mute">{svg(I_USER)}{t("Account", "অ্যাকাউন্ট")}</a>
 </nav>
 <div data-toast class="fixed left-1/2 -translate-x-1/2 bottom-24 md:bottom-8 z-50 bg-ink text-goldl px-5 py-3 rounded-full shadow-lift text-sm opacity-0 pointer-events-none transition-opacity"></div>
 </body>
@@ -186,25 +186,29 @@ def footer():
 
 def product_card(p, lazy=True, size="md"):
     cat = CAT[p["cat"]]
-    badge_new = f'<span class="absolute top-3 left-3 bg-ink text-goldl text-[10px] tracking-[.14em] px-2 py-1 rounded">{t("NEW", "নতুন")}</span>' if p["new"] else ""
-    old = f'<s class="text-mute text-[13px] font-normal ml-2">{tk(p["old"])}</s>' if p["old"] else ""
-    return f'''<article class="group flex flex-col gap-2">
-<a href="product-{p["slug"]}.html" class="relative block overflow-hidden rounded-[10px]">
-<img src="assets/img/{p["img"]}-sm.webp" srcset="assets/img/{p["img"]}-sm.webp 420w, assets/img/{p["img"]}.webp 800w" sizes="(min-width:768px) 25vw, 50vw" alt="{p["en"]}" width="420" height="525" {'loading="lazy" decoding="async"' if lazy else 'fetchpriority="high"'} class="card-img transition-transform duration-500 group-hover:scale-[1.04]">
-{badge_new}
+    off = round((1 - p["price"] / p["old"]) * 100) if p["old"] else 0
+    tag = f'<span class="absolute top-2.5 left-2.5 bg-gradient-to-br from-[#F3D98B] to-[#C9A24A] text-[#1A1008] text-[11px] font-semibold px-2 py-0.5 rounded-full">-{off}%</span>' if off else (f'<span class="absolute top-2.5 left-2.5 bg-ink text-goldl text-[10px] tracking-[.14em] px-2 py-1 rounded-full">{t("NEW", "নতুন")}</span>' if p["new"] else "")
+    old = f'<s class="text-mute text-[12px] md:text-[13px] font-normal ml-1.5">{tk(p["old"])}</s>' if p["old"] else ""
+    return f'''<article class="group w-full flex flex-col bg-white border border-line rounded-2xl p-2 md:p-2.5 shadow-soft">
+<div class="relative">
+<a href="product-{p["slug"]}.html" class="block overflow-hidden rounded-xl">
+<img src="assets/img/{p["img"]}-sm.webp" srcset="assets/img/{p["img"]}-sm.webp 420w, assets/img/{p["img"]}.webp 800w" sizes="(min-width:768px) 25vw, 50vw" alt="{p["en"]}" width="420" height="525" {'loading="lazy" decoding="async"' if lazy else 'fetchpriority="high"'} class="w-full aspect-[4/5] object-cover bg-tile transition-transform duration-500 group-hover:scale-[1.04]">
 </a>
-<span class="text-[11px] tracking-[.14em] text-[#9A7428] uppercase">{t(cat[1], cat[2])}</span>
-<a href="product-{p["slug"]}.html" class="text-[15px] md:text-[16px] text-txt leading-snug">{t(p["en"], p["bn"])}</a>
-<div class="flex items-center justify-between gap-2">
-<span class="text-[15px] font-semibold text-txt">{tk(p["price"])}{old}</span>
-<button class="w-11 h-11 rounded-full bg-ink text-goldl grid place-items-center hover:bg-black" aria-label="Add {p["en"]} to bag" data-add="{p["id"]}">{svg(I_BAG, 18)}</button>
+{tag}
+<button class="absolute top-1.5 right-1.5 w-9 h-9 rounded-full bg-white/90 text-goldd grid place-items-center" aria-label="Save {p["en"]}" data-wish>{svg(I_HEART, 17)}</button>
 </div>
+<div class="px-1 pt-2 flex flex-col gap-1 flex-1">
+<span class="text-[10px] md:text-[11px] tracking-[.14em] text-[#9A7428] uppercase">{t(cat[1], cat[2])}</span>
+<a href="product-{p["slug"]}.html" class="text-[14px] md:text-[15px] text-txt leading-snug font-medium">{t(p["en"], p["bn"])}</a>
+<span class="text-[15px] font-semibold text-[#8A2A2A] mt-auto">{tk(p["price"])}{old}</span>
+</div>
+<button class="mt-2 min-h-[40px] rounded-full text-[13px] font-medium text-[#1A1008] flex items-center justify-center gap-1.5 shadow-soft" style="background:linear-gradient(135deg,#C9A24A,#F3D98B 50%,#C9A24A)" aria-label="Add {p["en"]} to bag" data-add="{p["id"]}">{svg(I_BAG, 16, 1.8)}{t("Add to Cart", "কার্টে যোগ")}</button>
 </article>'''
 
 
 def sec_head(en, bn, link=None):
     right = f'<a href="{link}" class="text-[14px] text-txt">{t("View all →", "সব দেখুন →")}</a>' if link else '<span></span>'
-    return f'<div class="flex items-center justify-between gap-3 mb-6"><span class="hidden md:block w-24"></span><div class="flex items-center gap-3">{STAR}<h2 class="h-sec">{t(en, bn)}</h2>{STAR}</div>{right}</div>'
+    return f'<div class="flex items-center justify-between gap-3 mb-4 md:mb-6"><span class="hidden md:block w-24"></span><div class="flex items-center gap-3">{STAR}<h2 class="h-sec">{t(en, bn)}</h2>{STAR}</div>{right}</div>'
 
 
 def cat_cards():
@@ -214,6 +218,16 @@ def cat_cards():
                    f'{badge(key, i)}<span class="font-serif text-[21px] md:text-[23px] font-semibold leading-tight mt-1">{en}</span><span class="text-[13px] text-mute">{bn}</span>'
                    f'<span class="text-[11px] tracking-[.16em] text-goldd">{t("SHOP NOW →", "এখনই কিনুন →")}</span></a>')
     return "".join(out)
+
+
+def discreet_band():
+    return f'''<section class="max-w-[1160px] mx-auto px-4 md:px-6 pt-4">
+<div class="relative overflow-hidden rounded-2xl bg-ink text-[#F5ECD9] flex items-center gap-4 p-5 md:p-8">
+<svg aria-hidden="true" width="64" height="72" viewBox="0 0 64 72" class="shrink-0"><defs><linearGradient id="gdb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B27E2B"/><stop offset=".5" stop-color="#F9E380"/><stop offset="1" stop-color="#996B28"/></linearGradient></defs><path d="M32 3l26 9v22c0 18-12 30-26 35C18 64 6 52 6 34V12z" fill="none" stroke="url(#gdb)" stroke-width="2.5"/><rect x="21" y="33" width="22" height="17" rx="3" fill="url(#gdb)"/><path d="M25 33v-5a7 7 0 0 1 14 0v5" fill="none" stroke="url(#gdb)" stroke-width="2.5"/></svg>
+<div class="flex-1"><h2 class="font-serif text-[24px] md:text-3xl font-semibold text-goldl leading-tight">{t("Discreet Packaging", "গোপন প্যাকেজিং")}</h2><p class="text-[13px] md:text-[15px] text-[#D9C08A]">{t("Your privacy, our priority. No product name on the box.", "আপনার গোপনীয়তাই আমাদের অগ্রাধিকার। বক্সে কোনো নাম থাকে না।")}</p></div>
+<div class="absolute -right-6 -bottom-8 opacity-30 hidden sm:block">{LANTERN}</div>
+</div>
+</section>'''
 
 
 def secret_box():
@@ -233,7 +247,7 @@ def secret_box():
 
 # ---------- pages ----------
 def page_index():
-    hero = f'''<section class="relative overflow-hidden bg-gradient-to-b from-cream to-[#F2E6CF]">
+    hero = f'''<section class="hidden md:block relative overflow-hidden bg-gradient-to-b from-cream to-[#F2E6CF]">
 <div class="absolute left-4 top-4 hidden md:block">{LANTERN}</div>
 <div class="absolute right-8 top-0 hidden md:block">{LANTERN}</div>
 <div class="absolute right-24 -bottom-3 hidden lg:block">{ARCH}</div>
@@ -250,14 +264,31 @@ def page_index():
 </div>
 </div>
 </section>'''
-    cats = f'<section class="max-w-[1160px] mx-auto px-4 md:px-6 pt-10 pb-4"><h2 class="sr-only">{t("Categories", "ক্যাটাগরি")}</h2><div class="flex gap-3 overflow-x-auto snap-x pb-2 -mx-4 px-4 lg:mx-0 lg:px-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible">{cat_cards()}</div></section>'
+    mhero = f'''<div class="md:hidden px-4 pt-3" id="search">
+<form class="flex gap-2" onsubmit="event.preventDefault()" role="search"><label for="q" class="sr-only">Search</label>
+<div class="flex-1 flex items-center gap-2 bg-white border border-line rounded-full px-4 min-h-[46px] text-mute">{svg(I_SEARCH, 18)}<input id="q" type="search" placeholder="Search products…" class="flex-1 min-w-0 bg-transparent outline-none text-[15px] text-txt"></div>
+<button type="button" aria-label="Filter" class="w-[46px] h-[46px] rounded-full bg-ink text-goldl grid place-items-center">{svg('<path d="M4 6h16M7 12h10M10 18h4"/>', 20)}</button></form>
+<div class="mt-3 relative overflow-hidden rounded-3xl h-[300px] shadow-lift">
+<img src="assets/img/p8.webp" alt="Rose Heer perfume" width="800" height="993" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover object-[70%_40%]">
+<div class="absolute inset-0 bg-gradient-to-r from-[#FBF6EC] via-[#FBF6EC]/85 to-transparent"></div>
+<div class="relative h-full flex flex-col justify-center gap-3 p-5 w-[68%]">
+<span class="self-start text-[10px] tracking-[.16em] bg-[#F3E2B5] text-goldd px-3 py-1 rounded-full">{t("PREMIUM WELLNESS", "প্রিমিয়াম ওয়েলনেস")}</span>
+<h1 class="font-serif font-semibold text-[34px] leading-[1.02] text-txt">Golden<br>Moments</h1>
+<p class="text-[13px] text-[#5A4632]">{t("Feel confident. Delivered privately.", "আত্মবিশ্বাসী থাকুন। গোপনে ডেলিভারি।")}</p>
+<a href="category-inner-garments.html" class="btn-gold self-start rounded-full px-5 text-[12px]">{t("Explore →", "দেখুন →")}</a>
+</div>
+<div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5"><span class="w-5 h-1.5 rounded-full bg-goldd"></span><span class="w-1.5 h-1.5 rounded-full bg-[#CDAE6E]"></span><span class="w-1.5 h-1.5 rounded-full bg-[#CDAE6E]"></span></div>
+</div>
+<div class="flex justify-between gap-1 mt-5">{"".join(f'<a href="category-{c[0]}.html" class="flex flex-col items-center gap-1.5 w-[19%] text-center text-[11px] leading-tight text-txt">{badge(c[3], 20+i, 50)}<span>{t(c[1], c[2])}</span></a>' for i, c in enumerate(CATS))}</div>
+</div>'''
+    cats = f'<section class="hidden md:block max-w-[1160px] mx-auto px-4 md:px-6 pt-10 pb-4"><h2 class="sr-only">{t("Categories", "ক্যাটাগরি")}</h2><div class="flex gap-3 overflow-x-auto snap-x pb-2 -mx-4 px-4 lg:mx-0 lg:px-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible">{cat_cards()}</div></section>'
     new = [p for p in PRODUCTS if p["new"]][:4]
     best = [P[i] for i in (5, 3, 9, 6, 8)]
-    newsec = f'<section class="max-w-[1160px] mx-auto px-4 md:px-6 py-10">{sec_head("New Arrivals", "নতুন পণ্য", "category-inner-garments.html")}<div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">{"".join(product_card(p) for p in new)}</div></section>'
-    bestsec = f'<section class="max-w-[1240px] mx-auto px-4 md:px-6 py-6">{sec_head("Bestsellers", "বেস্ট সেলার", "category-cosmetic.html")}<div class="grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-5">{"".join(product_card(p) for p in best)}</div></section>'
+    newsec = f'<section class="max-w-[1160px] mx-auto px-4 md:px-6 py-7 md:py-10">{sec_head("New Arrivals", "নতুন পণ্য", "category-inner-garments.html")}<div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">{"".join(product_card(p) for p in new)}</div></section>'
+    bestsec = f'<section class="max-w-[1240px] mx-auto px-4 md:px-6 py-6">{sec_head("Bestsellers", "বেস্ট সেলার", "category-cosmetic.html")}<div class="flex gap-3 overflow-x-auto snap-x -mx-4 px-4 pb-2 md:mx-0 md:px-0 md:grid md:grid-cols-5 md:gap-5 md:overflow-visible">{"".join('<div class="shrink-0 w-[46%] snap-start md:w-auto flex">' + product_card(p) + "</div>" for p in best)}</div></section>'
     ld = {"@context": "https://schema.org", "@type": "OnlineStore", "name": SITE, "url": "https://the-secret-moments.example/", "logo": "assets/img/logo.svg"}
     return (head(f"{SITE} | Luxury care, intimates & beauty in Bangladesh", "Premium health care, inner garments, cosmetics and jewelry with discreet packaging and cash on delivery all over Bangladesh.", "index.html")
-            + header() + hero + cats + newsec + bestsec + secret_box()
+            + header() + mhero + hero + cats + newsec + bestsec + discreet_band() + secret_box()
             + f'<script type="application/ld+json">{json.dumps(ld)}</script>' + footer())
 
 
@@ -266,7 +297,7 @@ def page_category(slug):
     items = [p for p in PRODUCTS if p["cat"] == slug]
     chips = "".join(f'<a href="#" class="shrink-0 px-4 min-h-[40px] inline-flex items-center rounded-full border border-line text-[13px] text-txt bg-white">{s}</a>' for s in SUBCATS[slug])
     if items:
-        grid = f'<div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">{"".join(product_card(p, lazy=i > 3) for i, p in enumerate(items))}</div>'
+        grid = f'<div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">{"".join(product_card(p, lazy=i > 3) for i, p in enumerate(items))}</div>'
     else:
         grid = f'<div class="text-center py-16 bg-sand rounded-2xl"><div class="flex justify-center mb-4">{badge(key, 9, 80)}</div><p class="font-serif text-2xl">{t("New products arriving soon", "শীঘ্রই নতুন পণ্য আসছে")}</p><p class="text-mute text-sm mt-2">{t("Products will be added from the dashboard.", "ড্যাশবোর্ড থেকে পণ্য যোগ করা হবে।")}</p></div>'
     body = f'''<section class="bg-gradient-to-b from-cream to-white">
@@ -291,16 +322,20 @@ def page_product(p):
         f'<label class="flex items-center gap-3 p-2 rounded-xl border border-line bg-white cursor-pointer"><input type="checkbox" checked class="w-5 h-5 accent-[#8A6420]" data-bundle="{P[i]["id"]}" data-price="{P[i]["price"]}"><img src="assets/img/{P[i]["img"]}-sm.webp" alt="" width="56" height="70" loading="lazy" class="w-14 h-[70px] object-cover rounded-md"><span class="flex-1 text-[14px]">{t(P[i]["en"], P[i]["bn"])}</span><span class="text-[14px] font-semibold">{tk(P[i]["price"])}</span></label>'
         for i in bundle_ids)
     old = f'<s class="text-mute text-lg ml-3">{tk(p["old"])}</s>' if p["old"] else ""
+    opts = ["S", "M", "L", "XL"] if p["cat"] == "inner-garments" else ["50 ml", "100 ml"]
+    sizes = '<div><span class="text-[13px] text-mute">' + t("Size", "সাইজ") + '</span><div class="flex gap-2 mt-2" role="radiogroup">' + "".join(f'<button type="button" role="radio" aria-checked="{str(i == 1).lower()}" data-size class="min-w-[56px] min-h-[42px] px-4 rounded-full border text-[14px] ' + ('bg-ink text-goldl border-ink' if i == 1 else 'border-line text-txt bg-white') + f'">{o}</button>' for i, o in enumerate(opts)) + '</div></div>'
+    mbar = f'<div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-line p-3 pb-[calc(12px+env(safe-area-inset-bottom))] flex gap-2"><button class="flex-1 min-h-[48px] rounded-full border border-ink text-ink text-[14px] font-medium flex items-center justify-center gap-2" data-add="{p["id"]}" data-with-qty>{svg(I_BAG, 18)}{t("Add to Cart", "কার্টে যোগ")}</button><a href="checkout.html" class="flex-1 min-h-[48px] rounded-full bg-ink text-goldl text-[14px] font-medium grid place-items-center" data-buy="{p["id"]}">{t("Buy Now", "এখনই কিনুন")}</a></div>'
     ld = {"@context": "https://schema.org", "@type": "Product", "name": p["en"], "image": f'assets/img/{p["img"]}.webp', "category": cat[1],
           "brand": {"@type": "Brand", "name": SITE}, "offers": {"@type": "Offer", "priceCurrency": "BDT", "price": p["price"], "availability": "https://schema.org/InStock"}}
     body = f'''<div class="max-w-[1160px] mx-auto px-4 md:px-6 pt-5 text-[12px] text-mute"><a href="index.html" class="text-mute">{t("Home", "হোম")}</a> / <a href="category-{cat[0]}.html" class="text-mute">{cat[1]}</a> / {p["en"]}</div>
 <section class="max-w-[1160px] mx-auto px-4 md:px-6 py-6 grid md:grid-cols-2 gap-8 md:gap-12">
-<div class="relative"><img src="assets/img/{p["img"]}.webp" alt="{p["en"]}" width="800" height="1000" fetchpriority="high" class="w-full aspect-[4/5] object-cover rounded-2xl bg-tile shadow-soft"></div>
+<div class="relative -mx-4 md:mx-0"><img src="assets/img/{p["img"]}.webp" alt="{p["en"]}" width="800" height="1000" fetchpriority="high" class="w-full aspect-[4/5] object-cover md:rounded-2xl bg-tile shadow-soft"><button class="absolute top-3 right-3 w-11 h-11 rounded-full bg-white/90 text-goldd grid place-items-center" aria-label="Save" data-wish>{svg(I_HEART, 20)}</button></div>
 <div class="flex flex-col gap-4">
 <span class="text-[12px] tracking-[.16em] text-[#9A7428] uppercase">{t(cat[1], cat[2])}</span>
-<h1 class="font-serif font-semibold text-4xl md:text-5xl leading-tight">{t(p["en"], p["bn"])}</h1>
+<h1 class="font-serif font-semibold text-[32px] md:text-5xl leading-tight">{t(p["en"], p["bn"])}</h1>
 <div class="text-2xl font-semibold">{tk(p["price"])}{old}</div>
 <p class="text-[15px] leading-relaxed text-[#5A4632]">{t("Premium quality, chosen with care. Delivered in plain, discreet packaging with no product name on the box.", "প্রিমিয়াম মানের, যত্ন করে বাছাই করা। কোনো নাম ছাড়া সাধারণ গোপন প্যাকেটে ডেলিভারি।")}</p>
+{sizes}
 <div class="flex items-center gap-3 mt-1">
 <div class="flex items-center border border-line rounded-full"><button class="w-11 h-11 text-xl" data-qty="-1" aria-label="Less">−</button><input type="number" min="1" value="1" class="w-10 text-center bg-transparent" data-qty-input aria-label="Quantity"><button class="w-11 h-11 text-xl" data-qty="1" aria-label="More">+</button></div>
 <button class="btn-ink flex-1" data-add="{p["id"]}" data-with-qty>{t("ADD TO BAG", "ব্যাগে যোগ করুন")}</button>
@@ -321,7 +356,8 @@ def page_product(p):
 </div>
 </div>
 </section>
-<section class="max-w-[1160px] mx-auto px-4 md:px-6 py-6">{sec_head("You may also love", "আপনার পছন্দ হতে পারে")}<div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">{"".join(product_card(x) for x in (pairs + [q for q in PRODUCTS if q["id"] not in p["pairs"] and q["id"] != p["id"]])[:4])}</div></section>
+<section class="max-w-[1160px] mx-auto px-4 md:px-6 py-6">{sec_head("You may also love", "আপনার পছন্দ হতে পারে")}<div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">{"".join(product_card(x) for x in (pairs + [q for q in PRODUCTS if q["id"] not in p["pairs"] and q["id"] != p["id"]])[:4])}</div></section>
+{mbar}<style>@media(max-width:767px){{[data-appnav]{{display:none}}}}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'''
     return head(f'{p["en"]} | {SITE}', f'{p["en"]}: premium {cat[1].lower()} with discreet packaging and cash on delivery in Bangladesh.', f'product-{p["slug"]}.html') + header() + body + footer()
 
@@ -333,13 +369,14 @@ def page_cart():
 <div data-cart-list class="grid gap-3"></div>
 <aside class="bg-sand rounded-2xl p-6 flex flex-col gap-3 md:sticky md:top-28">
 <div class="flex justify-between text-[15px]"><span>{t("Subtotal", "সাবটোটাল")}</span><b data-subtotal>৳0</b></div>
+<label class="flex items-center gap-2 bg-white rounded-xl border border-line px-3 min-h-[48px] text-[14px]"><span class="text-goldd">✦</span><input placeholder="Promo code" aria-label="Promo code" class="flex-1 min-w-0 bg-transparent outline-none"><span class="text-goldd text-[13px]">{t("Apply", "প্রয়োগ")}</span></label>
 <div class="flex justify-between text-[13px] text-mute"><span>{t("Delivery", "ডেলিভারি")}</span><span>{t("Calculated at checkout", "চেকআউটে হিসাব হবে")}</span></div>
-<a href="checkout.html" class="btn-gold mt-2">{t("CHECKOUT", "চেকআউট")}</a>
+<a href="checkout.html" class="btn-gold rounded-full min-h-[52px] mt-2">{t("CHECKOUT", "চেকআউট")}</a>
 <a href="index.html" class="text-center text-[14px]">{t("Continue shopping", "কেনাকাটা চালিয়ে যান")}</a>
 </aside>
 </div>
 </section>
-<section class="max-w-[1160px] mx-auto px-4 md:px-6 py-6" data-cart-suggest-wrap>{sec_head("Complete the moment", "এগুলোও নিতে পারেন")}<div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6" data-cart-suggest></div></section>'''
+<section class="max-w-[1160px] mx-auto px-4 md:px-6 py-6" data-cart-suggest-wrap>{sec_head("Complete the moment", "এগুলোও নিতে পারেন")}<div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6" data-cart-suggest></div></section>'''
     return head(f"Your bag | {SITE}", "Your shopping bag.", "cart.html") + header() + body + footer()
 
 
@@ -367,7 +404,7 @@ def page_checkout():
 <div class="flex justify-between text-[14px] border-t border-line pt-3"><span>{t("Subtotal", "সাবটোটাল")}</span><span data-subtotal>৳0</span></div>
 <div class="flex justify-between text-[14px]"><span>{t("Delivery", "ডেলিভারি")}</span><span data-shipping>৳60</span></div>
 <div class="flex justify-between text-lg font-semibold"><span>{t("Total", "মোট")}</span><span data-total>৳0</span></div>
-<button class="btn-gold mt-2">{t("CONFIRM ORDER", "অর্ডার কনফার্ম করুন")}</button>
+<button class="btn-gold rounded-full min-h-[52px] mt-2">{t("CONFIRM ORDER", "অর্ডার কনফার্ম করুন")}</button>
 <p class="text-[12px] text-mute">{t("Preview site: no real order is placed.", "প্রিভিউ সাইট: আসল অর্ডার হবে না।")}</p>
 </aside>
 </form>
