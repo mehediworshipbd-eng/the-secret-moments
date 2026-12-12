@@ -216,12 +216,26 @@ def sec_head(en, bn, link=None):
     return f'<div class="flex items-center justify-between gap-3 mb-4 md:mb-6"><span class="hidden md:block w-24"></span><div class="flex items-center gap-3">{STAR}<h2 class="h-sec">{t(en, bn)}</h2>{STAR}</div>{right}</div>'
 
 
+ARCH_OUT = "M4 125V52C4 42 10 37 20 36C18 28 22 22 32 21C34 14 42 10 50 1C58 10 66 14 68 21C78 22 82 28 80 36C90 37 96 42 96 52V125Z"
+ARCH_IN = "M12 125V55C12 48 16 44 25 44C24 36 28 30 37 29C39 22 45 18 50 12C55 18 61 22 63 29C72 30 76 36 75 44C84 44 88 48 88 55V125Z"
+
+
+def arch_tile(key, n):
+    return (f'<svg aria-hidden="true" viewBox="0 0 100 125" class="w-full h-auto drop-shadow-[0_8px_12px_rgba(90,60,20,.35)]"><defs>'
+            f'<linearGradient id="ao{n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C6320"/><stop offset=".3" stop-color="#F9E380"/><stop offset=".55" stop-color="#B88A35"/><stop offset=".8" stop-color="#FFF0B0"/><stop offset="1" stop-color="#8C6320"/></linearGradient>'
+            f'<radialGradient id="ai{n}" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#3A2A17"/><stop offset=".6" stop-color="#16110C"/><stop offset="1" stop-color="#0B0805"/></radialGradient></defs>'
+            f'<path d="{ARCH_OUT}" fill="url(#ao{n})"/><path d="M8 125V53C8 45 13 40 22 40C21 32 25 26 34.5 25C36.5 18 43.5 14 50 6.5C56.5 14 63.5 18 65.5 25C75 26 79 32 78 40C87 40 92 45 92 53V125" fill="none" stroke="#5A3E14" stroke-width=".8" opacity=".6"/>'
+            f'<path d="{ARCH_IN}" fill="url(#ai{n})" stroke="#F3D98B" stroke-width="1"/>'
+            f'<path d="M50 0l2 3-2 3-2-3z" fill="#FFF0B0"/>'
+            f'<g transform="translate(29 60) scale(.7)" fill="none" stroke="url(#ao{n})" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">{BADGE_ICONS[key]}</g></svg>')
+
+
 def mcat_cards():
     out = []
     for i, c in enumerate(CATS):
-        out.append(f'<a href="category-{c[0]}.html" class="relative shrink-0 snap-start w-[112px] aspect-[736/1308] rounded-xl overflow-hidden shadow-lift" style="background:#4A0F1A url(assets/img/arch-frame.webp) center/cover no-repeat">'
-                   f'<span class="absolute inset-x-[17%] top-[24%] bottom-[14%] flex flex-col items-center justify-center gap-1.5 text-center">{svg_gold(c[3], 20 + i)}'
-                   f'<span class="font-serif text-[15px] font-semibold leading-tight text-[#F3D98B]">{c[1]}</span><span class="text-[10px] text-[#E8CFA0]">{c[2]}</span></span></a>')
+        out.append(f'<a href="category-{c[0]}.html" class="flex flex-col items-center gap-1.5 text-center">'
+                   f'<span class="block w-full max-w-[66px]">{arch_tile(c[3], 30 + i)}</span>'
+                   f'<span class="font-serif text-[13px] font-semibold leading-[1.1] text-txt">{c[1]}</span></a>')
     return "".join(out)
 
 
@@ -337,8 +351,8 @@ def page_index():
 </div>
 {hero_slider()}
 <div class="md:hidden px-4">
-<div class="mt-5 flex items-baseline justify-between"><h2 class="font-serif text-[22px] font-semibold">{t("Shop by Category", "ক্যাটাগরি")}</h2><span class="text-[12px] text-mute">{t("Swipe →", "সোয়াইপ →")}</span></div>
-<div class="flex gap-3 overflow-x-auto snap-x no-sb scroll-pl-4 -mx-4 px-4 pt-3 pb-1">{mcat_cards()}</div>
+<div class="mt-5 flex items-baseline justify-between"><h2 class="font-serif text-[22px] font-semibold">{t("Shop by Category", "ক্যাটাগরি")}</h2><a href="#" data-menu-open class="text-[12px] text-goldd">{t("View all", "সব দেখুন")}</a></div>
+<div class="grid grid-cols-5 gap-2 pt-3">{mcat_cards()}</div>
 </div>'''
     cats = f'<section class="hidden md:block max-w-[1160px] mx-auto px-4 md:px-6 pt-10 pb-4"><h2 class="sr-only">{t("Categories", "ক্যাটাগরি")}</h2><div class="flex gap-3 overflow-x-auto snap-x pb-2 -mx-4 px-4 lg:mx-0 lg:px-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible">{cat_cards()}</div></section>'
     new = [p for p in PRODUCTS if p["new"]][:4]
