@@ -1,0 +1,162 @@
+/* The Secret Moments: client preview interactions (no framework, ~4 KB). */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var tk = function (n) { return '৳' + Number(n).toLocaleString('en-US'); };
+  var lang = localStorage.getItem('tsm_lang') || 'en';
+  var products = null;
+
+  /* ---------- language (English / Bangla) ---------- */
+  function applyLang() {
+    document.documentElement.lang = lang === 'bn' ? 'bn' : 'en';
+    $$('[data-bn]').forEach(function (el) {
+      if (el.dataset.en === undefined) el.dataset.en = el.textContent;
+      el.textContent = lang === 'bn' ? el.dataset.bn : el.dataset.en;
+    });
+  }
+  function L(en, bn) { return lang === 'bn' ? bn : en; }
+  $$('[data-lang-toggle]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      lang = lang === 'bn' ? 'en' : 'bn';
+      localStorage.setItem('tsm_lang', lang);
+      applyLang();
+      renderCart();
+    });
+  });
+
+  /* ---------- mobile menu ---------- */
+  $$('[data-menu-open]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var m = $('[data-menu]');
+      if (!m) return;
+      m.classList.toggle('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+  var path = location.pathname.split('/').pop() || 'index.html';
+  $$('[data-tab]').forEach(function (a) {
+    var on = (a.dataset.tab === 'home' && path === 'index.html') || (a.dataset.tab === 'cart' && path === 'cart.html');
+    a.classList.toggle('text-goldl', on);
+    a.classList.toggle('text-[#A8977A]', !on);
+  });
+
+  /* ---------- cart (saved in the browser) ---------- */
+  function getCart() { try { return JSON.parse(localStorage.getItem('tsm_cart')) || {}; } catch (e) { return {}; } }
+  function setCart(c) { localStorage.setItem('tsm_cart', JSON.stringify(c)); updateCount(); }
+  function add(id, qty) { var c = getCart(); c[id] = (c[id] || 0) + (qty || 1); setCart(c); }
+  function updateCount() {
+    var c = getCart(), n = 0;
+    Object.keys(c).forEach(function (k) { n += c[k]; });
+    $$('[data-cart-count]').forEach(function (el) { el.textContent = n; });
+  }
+  var toastTimer;
+  function toast(msg) {
+    var t = $('[data-toast]');
+    if (!t) return;
+    t.textContent = msg;
+    t.style.opacity = '1';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.style.opacity = '0'; }, 1800);
+  }
+  function qtyValue() { var i = $('[data-qty-input]'); return i ? Math.max(1, parseInt(i.value, 10) || 1) : 1; }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-add]');
+    if (a) {
+      e.preventDefault();
+      add(a.dataset.add, a.hasAttribute('data-with-qty') ? qtyValue() : 1);
+      toast(L('Added to your bag ✓', 'ব্যাগে যোগ হয়েছে ✓'));
+      return;
+    }
+    var buy = e.target.closest('[data-buy]');
+    if (buy) { add(buy.dataset.buy, qtyValue()); return; }
+    var q = e.target.closest('[data-qty]');
+    if (q) {
+      var i = $('[data-qty-input]');
+      i.value = Math.max(1, (parseInt(i.value, 10) || 1) + parseInt(q.dataset.qty, 10));
+      return;
+    }
+    if (e.target.closest('[data-add-bundle]')) {
+      $$('[data-bundle]:checked').forEach(function (b) { add(b.dataset.bundle, 1); });
+      toast(L('Secret Box added ✓', 'সিক্রেট বক্স যোগ হয়েছে ✓'));
+      return;
+    }
+    var ch = e.target.closest('[data-cart-qty]');
+    if (ch) {
+      var c = getCart(), id = ch.dataset.id;
+      c[id] = (c[id] || 0) + parseInt(ch.dataset.cartQty, 10);
+      if (c[id] <= 0) delete c[id];
+      setCart(c); renderCart();
+    }
+  });
+
+  /* "Frequently bought together": price updates as boxes are ticked */
+  function bundlePrice() {
+    var total = 0;
+    $$('[data-bundle]:checked').forEach(function (b) { total += +b.dataset.price; });
+    var p = $('[data-bundle-price]'), t = $('[data-bundle-total]');
+    if (p) p.textContent = tk(Math.round(total * 0.9));
+    if (t) t.textContent = tk(total);
+  }
+  $$('[data-bundle]').forEach(function (b) { b.addEventListener('change', bundlePrice); });
+
+  /* ---------- cart & checkout pages ---------- */
+  function card(id, p) {
+    return '<article class="flex flex-col gap-2"><a href="product-' + p.slug + '.html" class="block overflow-hidden rounded-[10px]">' +
+      '<img src="assets/img/' + p.img + '-sm.webp" alt="' + p.en + '" width="420" height="525" loading="lazy" class="card-img"></a>' +
+      '<a href="product-' + p.slug + '.html" class="text-[15px] text-txt">' + L(p.en, p.bn) + '</a>' +
+      '<div class="flex items-center justify-between"><span class="font-semibold">' + tk(p.price) + '</span>' +
+      '<button class="w-11 h-11 rounded-full bg-ink text-goldl grid place-items-center" aria-label="Add to bag" data-add="' + id + '">+</button></div></article>';
+  }
+  function renderCart() {
+    if (!products) return;
+    var c = getCart(), ids = Object.keys(c).filter(function (k) { return products[k]; }), sub = 0;
+    ids.forEach(function (k) { sub += products[k].price * c[k]; });
+    $$('[data-subtotal]').forEach(function (el) { el.textContent = tk(sub); });
+
+    var list = $('[data-cart-list]');
+    if (list) {
+      list.innerHTML = ids.length ? ids.map(function (k) {
+        var p = products[k];
+        return '<div class="flex items-center gap-4 p-3 bg-white border border-line rounded-xl">' +
+          '<img src="assets/img/' + p.img + '-sm.webp" alt="" width="72" height="90" class="w-[72px] h-[90px] object-cover rounded-lg">' +
+          '<div class="flex-1"><a href="product-' + p.slug + '.html" class="text-txt">' + L(p.en, p.bn) + '</a><div class="text-[14px] font-semibold mt-1">' + tk(p.price) + '</div></div>' +
+          '<div class="flex items-center border border-line rounded-full"><button class="w-10 h-10" data-cart-qty="-1" data-id="' + k + '" aria-label="Less">−</button><span class="w-6 text-center">' + c[k] + '</span><button class="w-10 h-10" data-cart-qty="1" data-id="' + k + '" aria-label="More">+</button></div></div>';
+      }).join('') : '<div class="p-10 text-center bg-sand rounded-2xl"><p class="font-serif text-2xl">' + L('Your bag is empty', 'আপনার ব্যাগ খালি') + '</p><a href="index.html" class="btn-ink mt-4">' + L('START SHOPPING', 'কেনাকাটা শুরু করুন') + '</a></div>';
+    }
+    var sug = $('[data-cart-suggest]');
+    if (sug) {
+      var seen = {}, out = [];
+      ids.forEach(function (k) { products[k].pairs.forEach(function (x) { if (!c[x] && !seen[x]) { seen[x] = 1; out.push(x); } }); });
+      if (!out.length) out = Object.keys(products).filter(function (k) { return !c[k]; }).slice(0, 4);
+      sug.innerHTML = out.slice(0, 4).map(function (k) { return card(k, products[k]); }).join('');
+    }
+    var sum = $('[data-summary]');
+    if (sum) {
+      sum.innerHTML = ids.map(function (k) {
+        return '<div class="flex justify-between gap-3"><span>' + L(products[k].en, products[k].bn) + ' × ' + c[k] + '</span><span>' + tk(products[k].price * c[k]) + '</span></div>';
+      }).join('') || '<span class="text-mute">' + L('Your bag is empty', 'আপনার ব্যাগ খালি') + '</span>';
+      var ship = +($('[data-ship]:checked') || { value: 60 }).value;
+      $('[data-shipping]').textContent = tk(ship);
+      $('[data-total]').textContent = tk(sub + (ids.length ? ship : 0));
+    }
+  }
+  $$('[data-ship]').forEach(function (r) { r.addEventListener('change', renderCart); });
+  var form = $('[data-checkout]');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      setCart({});
+      form.classList.add('hidden');
+      $('[data-done]').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+  if ($('[data-cart-list]') || $('[data-summary]')) {
+    fetch('assets/js/products.json').then(function (r) { return r.json(); }).then(function (d) { products = d; renderCart(); });
+  }
+
+  updateCount();
+  if (lang === 'bn') applyLang();
+})();

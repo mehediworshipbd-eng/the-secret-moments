@@ -1,0 +1,17 @@
+{
+  "name": "the-secret-moments",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build:html": "python3 tools/build.py",
+    "build:css": "tailwindcss -i src/input.css -o assets/css/style.css --minify",
+    "build": "npm run build:html && npm run build:css"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  },
+  "private": true
+}
