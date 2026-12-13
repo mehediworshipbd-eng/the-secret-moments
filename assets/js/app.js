@@ -37,7 +37,7 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
   var path = location.pathname.split('/').pop() || 'index.html';
   $$('[data-tab]').forEach(function (a) {
-    var on = (a.dataset.tab === 'home' && path === 'index.html') || (a.dataset.tab === 'cart' && path === 'cart.html');
+    var on = (a.dataset.tab === 'home' && path === 'index.html') || (a.dataset.tab === 'cart' && path === 'cart.html') || (a.dataset.tab === 'wishlist' && path === 'wishlist.html') || (a.dataset.tab === 'account' && path === 'account.html');
     a.classList.toggle('text-goldd', on);
     a.classList.toggle('font-semibold', on);
     a.classList.toggle('text-mute', !on);
@@ -95,10 +95,12 @@
     }
     var w = e.target.closest('[data-wish]');
     if (w) {
-      var svgEl = w.querySelector('svg');
-      var filled = svgEl.getAttribute('fill') === 'currentColor';
-      svgEl.setAttribute('fill', filled ? 'none' : 'currentColor');
-      toast(filled ? L('Removed from wishlist', 'উইশলিস্ট থেকে সরানো হয়েছে') : L('Saved to wishlist ♡', 'উইশলিস্টে সেভ হয়েছে ♡'));
+      var wl = getWish(), id = w.dataset.wish, i = wl.indexOf(id);
+      if (i > -1) wl.splice(i, 1); else wl.push(id);
+      localStorage.setItem('tsm_wish', JSON.stringify(wl));
+      paintWish();
+      toast(i > -1 ? 'Removed from wishlist' : 'Saved to wishlist ♡');
+      if ($('[data-wish-list]')) renderWish();
       return;
     }
     var ch = e.target.closest('[data-cart-qty]');
@@ -206,6 +208,31 @@
     sl.addEventListener('touchend', play, { passive: true });
     play();
   });
+
+  /* ---------- wishlist + search (saved in the browser) ---------- */
+  function getWish() { try { return JSON.parse(localStorage.getItem('tsm_wish')) || []; } catch (e) { return []; } }
+  function paintWish() {
+    var wl = getWish();
+    $$('[data-wish]').forEach(function (b) { var s = b.querySelector('svg'); if (s) s.setAttribute('fill', wl.indexOf(b.dataset.wish) > -1 ? 'currentColor' : 'none'); });
+  }
+  function grid(ids, el, emptyMsg) {
+    el.innerHTML = ids.length ? ids.map(function (k) { return card(k, products[k]); }).join('')
+      : '<div class="col-span-full p-10 text-center bg-sand rounded-2xl text-mute">' + emptyMsg + '</div>';
+  }
+  function renderWish() { var el = $('[data-wish-list]'); if (el && products) grid(getWish().filter(function (k) { return products[k]; }), el, 'No saved products yet. Tap the ♡ on any product.'); }
+  function renderSearch() {
+    var el = $('[data-search-results]'); if (!el || !products) return;
+    var inp = $('[data-search-input]'), q = (inp.value || '').trim().toLowerCase(), note = $('[data-search-note]');
+    var ids = Object.keys(products).filter(function (k) { var p = products[k]; return !q || (p.en + ' ' + p.cat + ' ' + (p.sub || '')).toLowerCase().indexOf(q) > -1; });
+    note.textContent = q ? ids.length + ' result' + (ids.length === 1 ? '' : 's') + ' for "' + inp.value.trim() + '"' : 'All products';
+    grid(ids, el, 'Nothing found. Try "condom", "lace" or "perfume".');
+  }
+  paintWish();
+  if ($('[data-wish-list]') || $('[data-search-results]')) {
+    var si = $('[data-search-input]');
+    if (si) { si.value = new URLSearchParams(location.search).get('q') || ''; si.addEventListener('input', renderSearch); }
+    fetch('assets/js/products.json').then(function (r) { return r.json(); }).then(function (d) { products = d; renderWish(); renderSearch(); });
+  }
 
   /* ---------- sub-category capsule filter ---------- */
   $$('[data-fscope]').forEach(function (sc) {

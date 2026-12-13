@@ -6,7 +6,7 @@
   html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
   body { @apply bg-white text-txt font-sans antialiased; }
   a { @apply text-goldd; }
-  a:hover { color: #6E4E16; }
+  :where(a:hover) { color: #6E4E16; }
   :focus-visible { outline: 2px solid #C9A24A; outline-offset: 2px; }
 }
 @layer components {

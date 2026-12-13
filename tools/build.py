@@ -173,7 +173,7 @@ def head(title, desc, canonical):
 <link rel="stylesheet" href="assets/css/style.css">
 <script defer src="assets/js/app.js"></script>
 </head>
-<body class="pb-[72px] md:pb-0">
+<body>
 <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-white p-2 z-50">Skip to content</a>
 '''
 
@@ -197,9 +197,9 @@ def header():
 </div>
 <a href="index.html" aria-label="{SITE} home" class="shrink-0"><img src="assets/img/logo.svg" alt="{SITE}" width="134" height="76" class="h-[54px] md:h-[74px] w-auto"></a>
 <div class="flex-1 flex justify-end items-center">
-<a href="#" class="md:hidden w-11 h-11 grid place-items-center text-goldl" aria-label="Order on WhatsApp">{svg(I_WA, 24)}</a>
-<a href="#search" class="hidden md:grid w-11 h-11 place-items-center text-goldl" aria-label="Search">{svg(I_SEARCH)}</a>
-<a href="#" class="hidden md:grid w-11 h-11 place-items-center text-goldl" aria-label="Wishlist">{svg(I_HEART)}</a>
+<a href="help.html#contact" class="md:hidden w-11 h-11 grid place-items-center text-goldl" aria-label="Order on WhatsApp">{svg(I_WA, 24)}</a>
+<a href="search.html" class="hidden md:grid w-11 h-11 place-items-center text-goldl" aria-label="Search">{svg(I_SEARCH)}</a>
+<a href="wishlist.html" class="hidden md:grid w-11 h-11 place-items-center text-goldl" aria-label="Wishlist">{svg(I_HEART)}</a>
 <a href="cart.html" class="relative hidden md:grid w-11 h-11 place-items-center text-goldl" aria-label="Bag">{svg(I_BAG)}<span data-cart-count class="absolute top-1 right-0 min-w-[18px] h-[18px] px-1 rounded-full bg-gold text-[#1A1008] text-[11px] font-semibold grid place-items-center">0</span></a>
 </div>
 </div>
@@ -232,21 +232,21 @@ def footer():
 <div class="max-w-[1160px] mx-auto px-6 py-12 grid gap-10 md:grid-cols-4 text-[14px]">
 <div><img src="assets/img/logo.svg" alt="{SITE}" width="200" height="114" loading="lazy" class="w-[200px] h-auto"></div>
 <div class="flex flex-col gap-2"><b class="text-[#F5ECD9] font-serif text-lg">{t("Shop", "শপ")}</b>{cats}</div>
-<div class="flex flex-col gap-2"><b class="text-[#F5ECD9] font-serif text-lg">{t("Help", "সাহায্য")}</b><a href="#" class="text-[#D9C08A]">{t("Track order", "অর্ডার ট্র্যাক")}</a><a href="#" class="text-[#D9C08A]">{t("Delivery &amp; returns", "ডেলিভারি ও রিটার্ন")}</a><a href="#" class="text-[#D9C08A]">{t("Privacy policy", "প্রাইভেসি পলিসি")}</a><a href="#" class="text-[#D9C08A]">{t("Contact", "যোগাযোগ")}</a></div>
+<div class="flex flex-col gap-2"><b class="text-[#F5ECD9] font-serif text-lg">{t("Help", "সাহায্য")}</b><a href="account.html" class="text-[#D9C08A]">{t("Track order", "অর্ডার ট্র্যাক")}</a><a href="help.html#delivery" class="text-[#D9C08A]">{t("Delivery &amp; returns", "ডেলিভারি ও রিটার্ন")}</a><a href="help.html#privacy" class="text-[#D9C08A]">{t("Privacy policy", "প্রাইভেসি পলিসি")}</a><a href="help.html#contact" class="text-[#D9C08A]">{t("Contact", "যোগাযোগ")}</a></div>
 <form class="flex flex-col gap-2" onsubmit="event.preventDefault();this.querySelector('button').textContent='✓';">
 <b class="text-[#F5ECD9] font-serif text-lg">{t("Secret offers by email", "ইমেইলে সিক্রেট অফার")}</b>
 <label for="nl" class="text-[13px]">{t("Email address", "ইমেইল ঠিকানা")}</label>
 <div class="flex gap-2"><input id="nl" type="email" required placeholder="you@example.com" class="flex-1 min-w-0 min-h-[44px] px-4 rounded-full bg-[#221A12] border border-[#6B5228] text-[#F5ECD9] placeholder:text-[#8F7E64]"><button class="btn-gold rounded-full px-5">{t("Join", "যোগ দিন")}</button></div>
 </form>
 </div>
-<div class="border-t border-[#2E2418] text-center text-[12px] text-[#A8977A] py-4">© 2026 {SITE}. {t("All rights reserved.", "সর্বস্বত্ব সংরক্ষিত।")}</div>
+<div class="border-t border-[#2E2418] text-center text-[12px] text-[#A8977A] pt-4 pb-[calc(88px+env(safe-area-inset-bottom))] md:pb-4">© 2026 {SITE}. {t("All rights reserved.", "সর্বস্বত্ব সংরক্ষিত।")}</div>
 </footer>
 <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-line grid grid-cols-5 text-[11px] pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_rgba(90,60,20,.08)]" aria-label="App" data-appnav>
 <a href="index.html" class="flex flex-col items-center gap-0.5 py-2 text-mute" data-tab="home">{svg(I_HOME)}{t("Home", "হোম")}</a>
 <button class="flex flex-col items-center gap-0.5 py-2 text-mute" data-menu-open>{svg(I_GRID)}{t("Shop", "শপ")}</button>
-<a href="#" class="flex flex-col items-center gap-0.5 py-2 text-mute">{svg(I_HEART)}{t("Wishlist", "উইশলিস্ট")}</a>
+<a href="wishlist.html" class="flex flex-col items-center gap-0.5 py-2 text-mute" data-tab="wishlist">{svg(I_HEART)}{t("Wishlist", "উইশলিস্ট")}</a>
 <a href="cart.html" class="relative flex flex-col items-center gap-0.5 py-2 text-mute" data-tab="cart">{svg(I_BAG)}<span data-cart-count class="absolute top-1 left-1/2 ml-1 min-w-[17px] h-[17px] px-1 rounded-full bg-[#B3261E] text-white text-[10px] grid place-items-center">0</span>{t("Cart", "কার্ট")}</a>
-<a href="#" class="flex flex-col items-center gap-0.5 py-2 text-mute">{svg(I_USER)}{t("Account", "অ্যাকাউন্ট")}</a>
+<a href="account.html" class="flex flex-col items-center gap-0.5 py-2 text-mute" data-tab="account">{svg(I_USER)}{t("Account", "অ্যাকাউন্ট")}</a>
 </nav>
 <div data-agegate class="hidden fixed inset-0 z-[60] bg-[#16110C]/80 backdrop-blur-sm grid place-items-center p-5" role="dialog" aria-modal="true" aria-labelledby="ag-t">
 <div class="bg-cream rounded-2xl max-w-sm w-full p-7 text-center shadow-lift">
@@ -274,7 +274,7 @@ def product_card(p, lazy=True, size="md"):
 <img src="assets/img/{p["img"]}-sm.webp" srcset="assets/img/{p["img"]}-sm.webp 420w, assets/img/{p["img"]}.webp 800w" sizes="(min-width:768px) 25vw, 50vw" alt="{p["en"]}" width="420" height="525" {'loading="lazy" decoding="async"' if lazy else 'fetchpriority="high"'} class="w-full aspect-[4/5] object-cover bg-tile transition-transform duration-500 group-hover:scale-[1.04]">
 </a>
 {tag}
-<button class="absolute top-1.5 right-1.5 w-9 h-9 rounded-full bg-white/90 text-goldd grid place-items-center" aria-label="Save {p["en"]}" data-wish>{svg(I_HEART, 17)}</button>
+<button class="absolute top-1.5 right-1.5 w-9 h-9 rounded-full bg-white/90 text-goldd grid place-items-center" aria-label="Save {p["en"]}" data-wish="{p["id"]}">{svg(I_HEART, 17)}</button>
 </div>
 <div class="px-1 pt-2 flex flex-col gap-1 flex-1">
 <span class="text-[10px] md:text-[11px] tracking-[.14em] text-[#9A7428] uppercase">{t(cat[1], cat[2])}</span>
@@ -286,7 +286,7 @@ def product_card(p, lazy=True, size="md"):
 
 
 def sec_head(en, bn, link=None):
-    right = f'<a href="{link}" class="text-[13px] font-medium text-goldd whitespace-nowrap">{t("View all", "সব দেখুন")} →</a>' if link else ''
+    right = f'<a href="{link}" class="inline-flex items-center min-h-[40px] text-[13px] font-medium text-goldd whitespace-nowrap">{t("View all", "সব দেখুন")} →</a>' if link else ''
     return f'<div class="flex items-end justify-between gap-3 mb-4 md:mb-6"><div><span class="block w-8 h-[3px] rounded bg-gold mb-2"></span><h2 class="h-sec">{t(en, bn)}</h2></div>{right}</div>'
 
 
@@ -349,7 +349,7 @@ def hero_slider():
         extra = ' aria-hidden="true" tabindex="-1" data-clone' if clone else f' role="group" aria-roledescription="slide" aria-label="{i + 1} of {n}"'
         slides.append(f'<a href="{h["href"]}" class="shrink-0 snap-center w-[88%] md:w-[76%] max-w-[1120px] block rounded-2xl md:rounded-3xl overflow-hidden" data-s{extra}>'
                       f'<img src="assets/img/{h["img"]}.webp" srcset="assets/img/{h["img"]}-sm.webp 1000w, assets/img/{h["img"]}.webp 1672w" sizes="(min-width:768px) 80vw, 88vw" alt="{"" if clone else h["alt"]}" width="1672" height="941" {load} class="w-full aspect-[2.2/1] object-cover object-[50%_15%]"></a>')
-    dots = "".join(f'<button class="h-2 rounded-full transition-all {"w-6 bg-goldd" if i == 0 else "w-2 bg-[#CDAE6E]"}" aria-label="Slide {i + 1}" data-dot="{i}"></button>' for i in range(n))
+    dots = "".join(f'<button class="relative h-2 rounded-full transition-all after:absolute after:-inset-3 after:content-[''] {"w-6 bg-goldd" if i == 0 else "w-2 bg-[#CDAE6E]"}" aria-label="Slide {i + 1}" data-dot="{i}"></button>' for i in range(n))
 
     def arrow(d, lab, p):
         path = '<path d="M9 6l6 6-6 6"/>' if p == "1" else '<path d="M15 6l-6 6 6 6"/>'
@@ -386,22 +386,17 @@ def promo_banner(img, href, alt):
             f'<img src="assets/img/{img}-sm.webp" srcset="assets/img/{img}-sm.webp 1000w, assets/img/{img}.webp 1672w" sizes="(min-width:1200px) 1130px, 92vw" alt="{alt}" width="1672" height="941" loading="lazy" class="w-full aspect-[2.4/1] object-cover object-[50%_15%]"></a></section>')
 
 
-def cat_section(slug, title, items, link_sub=False):
-    if link_sub:
-        caps = "".join(f'<a href="category-{slug}.html" class="shrink-0 px-4 min-h-[38px] inline-flex items-center rounded-full border border-line bg-white text-[13px] font-medium whitespace-nowrap">{esc(x)}</a>' for x in sorted({p["sub"] for p in items}))
-        grid = f'<div class="flex gap-2 overflow-x-auto no-sb -mx-4 px-4 md:mx-0 md:px-0 pb-4">{caps}</div><div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">{"".join(product_card(p) for p in items[:4])}</div>'
-    else:
-        grid = filter_grid(slug, items, 0)
-    return f'<section class="max-w-[1160px] mx-auto px-4 md:px-6 py-6 md:py-10">{sec_head(title, "", f"category-{slug}.html")}{grid}</section>'
+def cat_section(slug, title, items, subs=None):
+    return f'<section class="max-w-[1160px] mx-auto px-4 md:px-6 py-6 md:py-10">{sec_head(title, "", f"category-{slug}.html")}{filter_grid(slug, items, 0, subs)}</section>'
 
 
 FILTER_SUBS = {k: [x for x in v if x not in ("General", "Slimming Product")] for k, v in SUBCATS.items()}
 
 
-def filter_grid(slug, items, lazy_from=2):
+def filter_grid(slug, items, lazy_from=2, subs=None):
     on = "bg-ink text-goldl border-ink"
     off = "bg-white text-txt border-line"
-    caps = [("all", "All")] + [(x, x) for x in FILTER_SUBS[slug]]
+    caps = [("all", "All")] + [(x, x) for x in (subs or FILTER_SUBS[slug])]
     capsules = "".join(f'<button type="button" data-f="{esc(v)}" aria-pressed="{str(i == 0).lower()}" class="shrink-0 snap-start px-4 min-h-[38px] rounded-full border text-[13px] font-medium whitespace-nowrap transition-colors {on if i == 0 else off}">{esc(lab)}</button>' for i, (v, lab) in enumerate(caps))
     cards = "".join(f'<div class="flex" data-sub="{esc(p["sub"])}">{product_card(p, lazy=i >= lazy_from)}</div>' for i, p in enumerate(items))
     return (f'<div data-fscope><div class="flex gap-2 overflow-x-auto snap-x scroll-px-4 no-sb -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap pb-4" role="group" aria-label="Filter by sub-category">{capsules}</div>'
@@ -411,9 +406,9 @@ def filter_grid(slug, items, lazy_from=2):
 
 def page_index():
     mhero = f'''<div class="md:hidden px-4 pt-3" id="search">
-<form class="flex gap-2" onsubmit="event.preventDefault()" role="search"><label for="q" class="sr-only">Search</label>
-<div class="flex-1 flex items-center gap-2 bg-white border border-line rounded-full px-4 min-h-[46px] text-mute">{svg(I_SEARCH, 18)}<input id="q" type="search" placeholder="Search products…" class="flex-1 min-w-0 bg-transparent outline-none text-[15px] text-txt"></div>
-<button type="button" aria-label="Filter" class="w-[46px] h-[46px] rounded-full bg-ink text-goldl grid place-items-center">{svg('<path d="M4 6h16M7 12h10M10 18h4"/>', 20)}</button></form>
+<form class="flex gap-2" action="search.html" method="get" role="search"><label for="q" class="sr-only">Search</label>
+<div class="flex-1 flex items-center gap-2 bg-white border border-line rounded-full px-4 min-h-[46px] text-mute">{svg(I_SEARCH, 18)}<input id="q" name="q" type="search" placeholder="Search condoms, lingerie, perfume…" class="flex-1 min-w-0 bg-transparent outline-none text-[15px] text-txt"></div>
+<button type="submit" aria-label="Search" class="w-[46px] h-[46px] rounded-full bg-ink text-goldl grid place-items-center">{svg(I_SEARCH, 20)}</button></form>
 </div>
 {hero_slider()}'''
     cats = (f'<section class="max-w-[1160px] mx-auto px-4 md:px-6 pt-6 md:pt-10 pb-2">{sec_head("Shop by Category", "", None)}'
@@ -422,11 +417,11 @@ def page_index():
     hotsec = f'<section class="max-w-[1160px] mx-auto px-4 md:px-6 py-6 md:py-10">{sec_head("Hot Products", "", "category-health-care.html")}{filter_grid("health-care", by("health-care"))}</section>'
     ld = {"@context": "https://schema.org", "@type": "OnlineStore", "name": SITE, "url": "https://the-secret-moments.example/", "logo": "assets/img/logo.svg"}
     return (head(f"{SITE} | Sexual wellness, intimates & beauty in Bangladesh", "Condoms, lubricants, intimate care, lingerie, cosmetics, jewelry and pet food with discreet packaging and cash on delivery all over Bangladesh.", "index.html")
-            + header() + mhero + cats + hotsec
+            + header() + f'<h1 class="sr-only">{SITE}: condoms, lubricants, intimate care, lingerie, cosmetics, jewelry and pet food in Bangladesh</h1>' + mhero + cats + hotsec
             + promo_banner("hb-night", "category-inner-garments.html", "Premium nightwear")
             + cat_section("inner-garments", "Inner Garments", by("inner-garments"))
             + promo_banner("hb-lube", "category-health-care.html", "Personal lubricant")
-            + cat_section("health-care", "Lubricants & Protection", [p for p in PRODUCTS if p["sub"] in ("Personal Lubricant", "Condom / Contraceptive", "Secret Care")], link_sub=True)
+            + cat_section("health-care", "Lubricants & Protection", [p for p in PRODUCTS if p["sub"] in ("Personal Lubricant", "Condom / Contraceptive", "Secret Care")], subs=["Personal Lubricant", "Condom / Contraceptive", "Secret Care"])
             + cat_section("jewelry", "Jewelry", by("jewelry"))
             + cat_section("cosmetic", "Cosmetics", by("cosmetic"))
             + cat_section("pets-food", "Pets Food", by("pets-food"))
@@ -474,7 +469,7 @@ def page_product(p):
           "brand": {"@type": "Brand", "name": SITE}, "offers": {"@type": "Offer", "priceCurrency": "BDT", "price": p["price"], "availability": "https://schema.org/InStock"}}
     body = f'''<div class="max-w-[1160px] mx-auto px-4 md:px-6 pt-5 text-[12px] text-mute"><a href="index.html" class="text-mute">{t("Home", "হোম")}</a> / <a href="category-{cat[0]}.html" class="text-mute">{cat[1]}</a> / {p["en"]}</div>
 <section class="max-w-[1160px] mx-auto px-4 md:px-6 py-6 grid md:grid-cols-2 gap-8 md:gap-12">
-<div class="relative -mx-4 md:mx-0"><img src="assets/img/{p["img"]}.webp" alt="{p["en"]}" width="800" height="1000" fetchpriority="high" class="w-full aspect-[4/5] object-cover md:rounded-2xl bg-tile shadow-soft"><button class="absolute top-3 right-3 w-11 h-11 rounded-full bg-white/90 text-goldd grid place-items-center" aria-label="Save" data-wish>{svg(I_HEART, 20)}</button></div>
+<div class="relative -mx-4 md:mx-0"><img src="assets/img/{p["img"]}.webp" alt="{p["en"]}" width="800" height="1000" fetchpriority="high" class="w-full aspect-[4/5] object-cover md:rounded-2xl bg-tile shadow-soft"><button class="absolute top-3 right-3 w-11 h-11 rounded-full bg-white/90 text-goldd grid place-items-center" aria-label="Save" data-wish="{p["id"]}">{svg(I_HEART, 20)}</button></div>
 <div class="flex flex-col gap-4">
 <span class="text-[12px] tracking-[.16em] text-[#9A7428] uppercase">{t(cat[1], cat[2])}</span>
 <h1 class="font-serif font-semibold text-[32px] md:text-5xl leading-tight">{t(p["en"], p["bn"])}</h1>
@@ -505,6 +500,53 @@ def page_product(p):
 {mbar}<style>@media(max-width:767px){{[data-appnav]{{display:none}}}}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'''
     return head(f'{p["en"]} | {SITE}', f'{p["en"]}: premium {cat[1].lower()} with discreet packaging and cash on delivery in Bangladesh.', f'product-{p["slug"]}.html') + header() + body + footer()
+
+
+def simple_page(fname, title, desc, body):
+    return head(f"{title} | {SITE}", desc, fname) + header() + f'<section class="max-w-[1160px] mx-auto px-4 md:px-6 py-8 md:py-12">{body}</section>' + footer()
+
+
+def page_search():
+    body = f'''<h1 class="text-3xl md:text-4xl font-semibold mb-5">Search</h1>
+<form action="search.html" method="get" role="search" class="flex gap-2 max-w-xl"><label for="sq" class="sr-only">Search</label>
+<input id="sq" name="q" type="search" data-search-input placeholder="Search condoms, lingerie, perfume…" class="flex-1 min-w-0 min-h-[48px] px-5 rounded-full border border-line bg-white outline-none focus:border-gold">
+<button class="btn-ink">Search</button></form>
+<p class="text-mute text-[14px] mt-4" data-search-note></p>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 mt-5" data-search-results></div>'''
+    return simple_page("search.html", "Search", f"Search products at {SITE}.", body)
+
+
+def page_wishlist():
+    body = '''<h1 class="text-3xl md:text-4xl font-semibold mb-5">My wishlist</h1>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6" data-wish-list></div>'''
+    return simple_page("wishlist.html", "Wishlist", f"Your saved products at {SITE}.", body)
+
+
+def page_account():
+    body = f'''<h1 class="text-3xl md:text-4xl font-semibold mb-2">My account</h1>
+<p class="text-mute mb-6">Customer login comes with the dashboard. For now you can track an order with your phone number.</p>
+<div class="grid md:grid-cols-2 gap-6">
+<form id="track" class="bg-sand rounded-2xl p-6 grid gap-3" onsubmit="event.preventDefault();this.querySelector('[data-r]').classList.remove('hidden')">
+<h2 class="text-xl font-semibold">Track order</h2>
+<label class="text-[13px] text-mute" for="tp">Phone number</label><input id="tp" required pattern="01[0-9]{{9}}" placeholder="01XXXXXXXXX" class="min-h-[48px] px-4 rounded-xl border border-line bg-white">
+<label class="text-[13px] text-mute" for="to">Order ID</label><input id="to" required placeholder="TSM-1001" class="min-h-[48px] px-4 rounded-xl border border-line bg-white">
+<button class="btn-ink mt-1">Track</button>
+<p data-r class="hidden text-[14px] text-txt">Demo: live tracking from Steadfast, Pathao and RedX will show here after the dashboard is connected.</p>
+</form>
+<div class="rounded-2xl border border-line p-6 grid gap-3 content-start">
+<h2 class="text-xl font-semibold">Quick links</h2>
+<a href="wishlist.html" class="text-txt">My wishlist →</a><a href="cart.html" class="text-txt">My bag →</a><a href="help.html#delivery" class="text-txt">Delivery &amp; returns →</a><a href="help.html#contact" class="text-txt">Contact us →</a>
+</div></div>'''
+    return simple_page("account.html", "My account", f"Track your {SITE} order.", body)
+
+
+def page_help():
+    sec = lambda i, h, b: f'<div id="{i}" class="scroll-mt-28 py-6 border-b border-line"><h2 class="text-2xl font-semibold mb-2">{h}</h2><div class="text-[15px] leading-relaxed text-[#5A4632] grid gap-2">{b}</div></div>'
+    body = ('<h1 class="text-3xl md:text-4xl font-semibold mb-2">Help</h1><p class="text-mute">Demo text for the client preview. Final policies will be written with the client.</p>'
+            + sec("delivery", "Delivery &amp; returns", "<p>Inside Dhaka: 1 to 3 days, delivery charge ৳60. Outside Dhaka: 3 to 5 days, ৳120. Couriers: Steadfast, Pathao and RedX.</p><p>Every parcel is packed in a plain box with no product name. For hygiene, opened intimate and health products cannot be returned. Wrong or damaged items are replaced.</p>")
+            + sec("privacy", "Privacy policy", "<p>We only use your name, phone and address to deliver your order. We never share or sell your data, and the parcel never shows what is inside.</p>")
+            + sec("contact", "Contact", "<p>WhatsApp and phone: number coming soon.</p><p>Hours: 10 AM to 10 PM, every day.</p>"))
+    return simple_page("help.html", "Help", f"Delivery, returns, privacy and contact for {SITE}.", body)
 
 
 def page_cart():
@@ -578,11 +620,15 @@ def main():
         write(f"product-{p['slug']}.html", page_product(p))
     write("cart.html", page_cart())
     write("checkout.html", page_checkout())
-    data = {p["id"]: {k: p[k] for k in ("en", "bn", "price", "img", "slug", "pairs", "cat")} for p in PRODUCTS}
+    write("search.html", page_search())
+    write("wishlist.html", page_wishlist())
+    write("account.html", page_account())
+    write("help.html", page_help())
+    data = {p["id"]: {k: p[k] for k in ("en", "bn", "price", "img", "slug", "pairs", "cat", "sub")} for p in PRODUCTS}
     with open(os.path.join(ROOT, "assets/js/products.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False)
     # sitemap for SEO
-    pages = ["index.html", "cart.html"] + [f"category-{c[0]}.html" for c in CATS] + [f"product-{p['slug']}.html" for p in PRODUCTS]
+    pages = ["index.html", "cart.html", "help.html"] + [f"category-{c[0]}.html" for c in CATS] + [f"product-{p['slug']}.html" for p in PRODUCTS]
     with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{p}</loc></url>\n" for p in pages) + "</urlset>\n")
     print("built", 3 + len(CATS) + len(PRODUCTS), "pages")
