@@ -6,6 +6,9 @@ later the Laravel dashboard will replace this with database content.
 """
 import json
 import os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from icons import SUB_ICONS  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "The Secret Moments"
@@ -66,20 +69,37 @@ def mega(slug):
 
 def mobile_tree(slug, en, bn):
     inner = "".join(f'<div class="pl-3 py-1"><div class="text-[12px] tracking-[.12em] uppercase text-gold mt-2 mb-1">{esc(g)}</div>' + "".join(f'<a href="category-{slug}.html" class="block py-1.5 text-[14px] text-[#E8DCC4]">{esc(x)}</a>' for x in subs) + '</div>' for g, subs in TREE[slug])
-    return f'<details class="border-b border-[#2E2418]"><summary class="py-3 text-goldl flex justify-between items-center cursor-pointer list-none">{t(en, bn)}<span class="text-gold">+</span></summary>{inner}<a href="category-{slug}.html" class="block pl-3 py-2 text-[13px] text-gold">{t("View all", "সব দেখুন")} →</a></details>'
+    return f'<details class="group border-b border-[#2E2418]"><summary class="py-3 text-goldl flex justify-between items-center cursor-pointer list-none">{t(en, bn)}<span class="text-gold text-xl leading-none transition-transform group-open:rotate-45">+</span></summary>{inner}<a href="category-{slug}.html" class="block pl-3 py-2 text-[13px] text-gold">{t("View all", "সব দেখুন")} →</a></details>'
 
 
 # Demo products (sample names and prices for the client preview)
 PRODUCTS = [
-    dict(id=1, slug="lilac-bloom-lace-set", cat="inner-garments", en="Lilac Bloom Lace Set", bn="লাইল্যাক ব্লুম লেস সেট", price=1850, old=2200, img="p3", new=True, pairs=[4, 5, 2]),
-    dict(id=2, slug="sky-lace-bralette-set", cat="inner-garments", en="Sky Lace Bralette Set", bn="স্কাই লেস ব্রালেট সেট", price=1650, old=1990, img="p2", new=True, pairs=[8, 5, 1]),
-    dict(id=3, slug="burgundy-lace-gift-box", cat="inner-garments", en="Burgundy Lace Gift Box", bn="বারগান্ডি লেস গিফট বক্স", price=2450, old=2900, img="p4", new=False, pairs=[8, 9, 5]),
-    dict(id=4, slug="amber-attar-perfume", cat="cosmetic", en="Amber Attar Perfume", bn="অ্যাম্বার আতর পারফিউম", price=1200, old=1500, img="p1", new=True, pairs=[5, 1, 7]),
-    dict(id=5, slug="golden-argan-elixir", cat="cosmetic", en="Golden Argan Elixir", bn="গোল্ডেন আরগান এলিক্সির", price=1450, old=None, img="p5", new=False, pairs=[4, 1, 8]),
-    dict(id=6, slug="emerald-oud-perfume", cat="cosmetic", en="Emerald Oud Perfume", bn="এমারেল্ড উদ পারফিউম", price=1750, old=2100, img="p6", new=False, pairs=[7, 5, 9]),
-    dict(id=7, slug="royal-oud-eau-de-parfum", cat="cosmetic", en="Royal Oud Eau de Parfum", bn="রয়্যাল উদ ইও দ্য পারফাম", price=2200, old=None, img="p7", new=True, pairs=[6, 9, 5]),
-    dict(id=8, slug="rose-heer-eau-de-parfum", cat="cosmetic", en="Rose Heer Eau de Parfum", bn="রোজ হির ইও দ্য পারফাম", price=2650, old=3100, img="p8", new=False, pairs=[3, 1, 5]),
-    dict(id=9, slug="noir-gold-eau-de-parfum", cat="cosmetic", en="Noir Gold Eau de Parfum", bn="নোয়া গোল্ড ইও দ্য পারফাম", price=2950, old=None, img="p9", new=False, pairs=[7, 3, 5]),
+    dict(id=1, slug="lilac-bloom-lace-set", cat="inner-garments", en="Lilac Bloom Lace Set", bn="", price=1850, old=2200, img="p3", new=True, pairs=[4, 13, 2]),
+    dict(id=2, slug="sky-lace-bralette-set", cat="inner-garments", en="Sky Lace Bralette Set", bn="", price=1650, old=1990, img="p2", new=True, pairs=[8, 13, 1]),
+    dict(id=3, slug="burgundy-lace-gift-box", cat="inner-garments", en="Burgundy Lace Gift Box", bn="", price=2450, old=2900, img="p4", new=False, pairs=[8, 11, 10]),
+    dict(id=4, slug="amber-attar-perfume", cat="cosmetic", en="Amber Attar Perfume", bn="", price=1200, old=1500, img="p1", new=True, pairs=[5, 1, 7]),
+    dict(id=5, slug="golden-argan-elixir", cat="cosmetic", en="Golden Argan Elixir", bn="", price=1450, old=None, img="p5", new=False, pairs=[4, 1, 8]),
+    dict(id=6, slug="emerald-oud-perfume", cat="cosmetic", en="Emerald Oud Perfume", bn="", price=1750, old=2100, img="p6", new=False, pairs=[7, 5, 9]),
+    dict(id=7, slug="royal-oud-eau-de-parfum", cat="cosmetic", en="Royal Oud Eau de Parfum", bn="", price=2200, old=None, img="p7", new=True, pairs=[6, 9, 5]),
+    dict(id=8, slug="rose-heer-eau-de-parfum", cat="cosmetic", en="Rose Heer Eau de Parfum", bn="", price=2650, old=3100, img="p8", new=False, pairs=[3, 1, 5]),
+    dict(id=9, slug="noir-gold-eau-de-parfum", cat="cosmetic", en="Noir Gold Eau de Parfum", bn="", price=2950, old=None, img="p9", new=False, pairs=[7, 3, 5]),
+    dict(id=10, slug="durex-extra-safe-condoms-12", cat="health-care", en="Durex Extra Safe Condoms (12 pcs)", bn="", price=650, old=750, img="hc-durex", new=True, pairs=[11, 12, 13]),
+    dict(id=11, slug="silk-touch-personal-lubricant", cat="health-care", en="Silk Touch Personal Lubricant 100 ml", bn="", price=890, old=1050, img="hc-lube", new=True, pairs=[10, 12, 13]),
+    dict(id=12, slug="gentle-intimate-wash", cat="health-care", en="Gentle Intimate Wash (Secret Care)", bn="", price=550, old=None, img="ph-secret-care", new=True, pairs=[11, 10, 15]),
+    dict(id=13, slug="dotted-strawberry-condoms", cat="health-care", en="Dotted Strawberry Condoms (10 pcs)", bn="", price=420, old=500, img="ph-condom", new=False, pairs=[11, 10, 12]),
+    dict(id=14, slug="breast-firming-cream", cat="health-care", en="Breast Firming Cream 100 g", bn="", price=980, old=1200, img="ph-breast-cream", new=False, pairs=[12, 1, 11]),
+    dict(id=15, slug="emergency-contraceptive-pill", cat="health-care", en="Emergency Contraceptive Pill", bn="", price=180, old=None, img="ph-emergency-pill", new=False, pairs=[16, 10, 12]),
+    dict(id=16, slug="pregnancy-test-strip", cat="health-care", en="Pregnancy Test Strip", bn="", price=120, old=None, img="ph-pregnancy-strip", new=False, pairs=[15, 12, 10]),
+    dict(id=17, slug="personal-body-massager", cat="health-care", en="Personal Body Massager", bn="", price=2490, old=2990, img="ph-personal-toy", new=True, pairs=[11, 10, 12]),
+    dict(id=18, slug="satin-lace-babydoll", cat="inner-garments", en="Satin Lace Babydoll", bn="", price=1950, old=2400, img="ig-babydoll", new=True, pairs=[11, 10, 8]),
+    dict(id=19, slug="bridal-necklace-ring-set", cat="jewelry", en="Bridal Necklace & Ring Set", bn="", price=3450, old=3990, img="x-jewelry", new=True, pairs=[20, 21, 8]),
+    dict(id=20, slug="crystal-drop-earrings", cat="jewelry", en="Crystal Drop Earrings", bn="", price=890, old=1100, img="ph-earrings", new=False, pairs=[19, 21, 4]),
+    dict(id=21, slug="gold-plated-bangle-pair", cat="jewelry", en="Gold Plated Bangle Pair", bn="", price=1290, old=None, img="ph-bangles", new=False, pairs=[19, 20, 8]),
+    dict(id=26, slug="golden-heart-pendant", cat="jewelry", en="Golden Heart Pendant", bn="", price=1150, old=1400, img="ph-pendant", new=True, pairs=[19, 20, 21]),
+    dict(id=22, slug="premium-pet-food-combo", cat="pets-food", en="Premium Dog & Cat Food Combo", bn="", price=2200, old=2500, img="x-pets-food", new=True, pairs=[23, 24, 25]),
+    dict(id=23, slug="ocean-fish-cat-food", cat="pets-food", en="Ocean Fish Cat Food 1.2 kg", bn="", price=950, old=None, img="ph-cat-food", new=False, pairs=[22, 24, 25]),
+    dict(id=24, slug="chicken-adult-dog-food", cat="pets-food", en="Chicken Adult Dog Food 3 kg", bn="", price=1650, old=1850, img="ph-dog-food", new=False, pairs=[22, 23, 25]),
+    dict(id=25, slug="mixed-seed-bird-food", cat="pets-food", en="Mixed Seed Bird Food 1 kg", bn="", price=380, old=None, img="ph-bird-food", new=False, pairs=[22, 23, 24]),
 ]
 P = {p["id"]: p for p in PRODUCTS}
 
@@ -89,8 +109,8 @@ def tk(n):
 
 
 def t(en, bn):
-    """English text with Bangla translation for the language switch."""
-    return f'<span data-bn="{bn}">{en}</span>'
+    """English only (client decision Dec 14). Bangla kept in data for later, not shown."""
+    return en
 
 
 # ---------- icons ----------
@@ -158,32 +178,40 @@ def head(title, desc, canonical):
 '''
 
 
+I_WA = '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9.5 8.5c0 3 2.5 6 6 6l1-1.5-2-1-1 .8c-1-.5-2-1.5-2.3-2.3l.8-1-1-2z"/>'
+I_X = '<path d="M6 6l12 12M18 6L6 18"/>'
+
+
 def header():
-    nav = "".join(f'<div class="group"><a href="category-{c[0]}.html" class="inline-block py-3 text-goldl hover:text-[#F9E380]">{t(c[1], c[2])}</a>{mega(c[0])}</div>' for c in CATS)
+    nav = "".join(f'<div class="group"><a href="category-{c[0]}.html" class="inline-block py-3 text-goldl hover:text-[#F9E380]">{c[1]}</a>{mega(c[0])}</div>' for c in CATS)
     return f'''<div class="bg-sand text-[11px] md:text-[12px] text-[#5A4632] py-1.5 md:py-2 px-4 flex flex-wrap justify-center gap-x-8 gap-y-1">
-<span>{t("Discreet packaging, always", "সবসময় গোপন প্যাকেজিং")}</span>
-<span class="hidden sm:inline">{t("Cash on delivery all over Bangladesh", "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি")}</span>
-<span class="hidden sm:inline">{t("100% privacy guaranteed", "গোপনীয়তা ১০০% নিশ্চিত")}</span>
+<span>Discreet packaging, always</span>
+<span class="hidden sm:inline">Cash on delivery all over Bangladesh</span>
+<span class="hidden sm:inline">100% privacy guaranteed</span>
 </div>
 <header class="sticky top-0 z-40 bg-ink">
 <div class="max-w-[1240px] mx-auto px-3 md:px-6 py-2 flex items-center gap-3">
-<div class="md:flex-1 flex items-center gap-2">
-<button class="md:hidden w-10 h-11 grid place-items-center text-goldl" aria-label="Open menu" data-menu-open>{svg(I_MENU)}</button>
+<div class="flex-1 flex items-center gap-2">
+<button class="md:hidden w-11 h-11 grid place-items-center text-goldl" aria-label="Open menu" data-menu-open>{svg(I_MENU)}</button>
 <nav class="hidden md:flex flex-wrap gap-x-6 text-[14px]" aria-label="Main">{nav}</nav>
 </div>
-<a href="index.html" aria-label="{SITE} home" class="shrink-0 mr-auto md:mr-0"><img src="assets/img/logo.svg" alt="{SITE}" width="134" height="76" class="h-[54px] md:h-[74px] w-auto"></a>
-<div class="md:flex-1 flex justify-end items-center">
-<button class="hidden sm:inline-flex items-center min-h-[44px] px-3 whitespace-nowrap text-[12px] text-goldl border border-[#6B5228] rounded-full mr-1" data-lang-toggle aria-label="Switch language">বাংলা | EN</button>
-<a href="#search" class="w-10 md:w-11 h-11 grid place-items-center text-goldl" aria-label="Search">{svg(I_SEARCH)}</a>
-<a href="#" class="w-10 md:w-11 h-11 grid place-items-center text-goldl" aria-label="Wishlist">{svg(I_HEART)}</a>
-<a href="cart.html" class="relative w-11 h-11 grid place-items-center text-goldl" aria-label="Bag">{svg(I_BAG)}<span data-cart-count class="absolute top-1 right-0 min-w-[18px] h-[18px] px-1 rounded-full bg-gold text-[#1A1008] text-[11px] font-semibold grid place-items-center">0</span></a>
+<a href="index.html" aria-label="{SITE} home" class="shrink-0"><img src="assets/img/logo.svg" alt="{SITE}" width="134" height="76" class="h-[54px] md:h-[74px] w-auto"></a>
+<div class="flex-1 flex justify-end items-center">
+<a href="#" class="md:hidden w-11 h-11 grid place-items-center text-goldl" aria-label="Order on WhatsApp">{svg(I_WA, 24)}</a>
+<a href="#search" class="hidden md:grid w-11 h-11 place-items-center text-goldl" aria-label="Search">{svg(I_SEARCH)}</a>
+<a href="#" class="hidden md:grid w-11 h-11 place-items-center text-goldl" aria-label="Wishlist">{svg(I_HEART)}</a>
+<a href="cart.html" class="relative hidden md:grid w-11 h-11 place-items-center text-goldl" aria-label="Bag">{svg(I_BAG)}<span data-cart-count class="absolute top-1 right-0 min-w-[18px] h-[18px] px-1 rounded-full bg-gold text-[#1A1008] text-[11px] font-semibold grid place-items-center">0</span></a>
 </div>
 </div>
 <div class="gold-line"></div>
-<div class="md:hidden hidden bg-ink border-t border-[#3A2A17] px-4 pb-4" data-menu>
-<nav class="flex flex-col text-[15px]" aria-label="Mobile">{"".join(mobile_tree(c[0], c[1], c[2]) for c in CATS)}<a href="cart.html" class="py-3 border-b border-[#2E2418] text-goldl">{t("My bag", "আমার ব্যাগ")}</a><button class="py-3 text-left text-goldl" data-lang-toggle>বাংলা | English</button></nav>
-</div>
 </header>
+<div class="md:hidden fixed inset-0 z-50 hidden" data-menu>
+<div class="absolute inset-0 bg-black/50" data-menu-close></div>
+<aside class="absolute left-0 top-0 h-full w-[86%] max-w-[360px] bg-ink overflow-y-auto overscroll-contain shadow-lift" aria-label="Menu">
+<div class="flex items-center justify-between px-4 py-3 border-b border-[#2E2418]"><img src="assets/img/logo.svg" alt="{SITE}" width="110" height="63" class="h-[46px] w-auto"><button class="w-11 h-11 grid place-items-center text-goldl" aria-label="Close menu" data-menu-close>{svg(I_X)}</button></div>
+<nav class="flex flex-col text-[15px] px-4 pb-24" aria-label="Mobile"><a href="index.html" class="py-3 border-b border-[#2E2418] text-goldl">Home</a>{"".join(mobile_tree(c[0], c[1], c[2]) for c in CATS)}<a href="cart.html" class="py-3 border-b border-[#2E2418] text-goldl">My bag</a></nav>
+</aside>
+</div>
 <main id="main">
 '''
 
@@ -270,7 +298,7 @@ def cat_tile(slug, en, bn, cls=""):
     return (f'<a href="category-{slug}.html" class="group flex flex-col items-center gap-2 text-center {cls}">'
             f'<span class="block w-full aspect-square rounded-2xl p-[2px] bg-gradient-to-br from-[#F9E380] via-[#B27E2B] to-[#F3D98B] shadow-soft">'
             f'<img src="assets/img/cat-{slug}.webp" alt="{en}" width="480" height="480" loading="lazy" class="w-full h-full object-cover rounded-[14px] transition-transform duration-500 group-hover:scale-[1.03]"></span>'
-            f'<span class="font-display font-semibold text-[14px] md:text-[20px] leading-tight text-txt">{t(en, bn)}</span></a>')
+            f'<span class="font-medium text-[14px] md:text-[17px] leading-tight text-txt">{t(en, bn)}</span></a>')
 
 
 def mcat_cards():
@@ -335,25 +363,60 @@ def hero_slider():
 </section>'''
 
 # ---------- pages ----------
+HC_FOCUS = [("lubricant", "Personal Lubricant"), ("secret-care", "Secret Care"), ("condom", "Condoms"), ("breast-cream", "Breast Cream"),
+            ("emergency-pill", "Emergency Pill"), ("pregnancy-strip", "Pregnancy Strip"), ("personal-toy", "Personal Toy")]
+IG_FOCUS = [("bras", "Bras"), ("panties", "Panties"), ("nightwear", "Nightwear"), ("swim", "Swimwear"), ("shape", "Shapewear")]
+
+
+def sub_tile(icon, name, href):
+    return (f'<a href="{href}" class="shrink-0 w-[23%] md:w-[132px] snap-start flex flex-col items-center gap-2 text-center group">'
+            f'<span class="w-full aspect-square rounded-2xl grid place-items-center border border-[#E2C98F] shadow-soft transition-transform group-hover:-translate-y-1" style="background:radial-gradient(circle at 50% 35%,#FFFBF2,#F3E4C6)">'
+            f'<span class="w-[64%] aspect-square rounded-full bg-ink grid place-items-center ring-1 ring-gold ring-offset-2 ring-offset-[#F8EDD8]">'
+            f'<svg aria-hidden="true" class="w-[58%] h-[58%]" viewBox="0 0 24 24" fill="none" stroke="#E9C979" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">{SUB_ICONS[icon]}</svg></span></span>'
+            f'<span class="text-[12px] md:text-[14px] font-medium leading-tight text-txt">{name}</span></a>')
+
+
+def sub_row(title, link, items, href):
+    return (f'<div class="mt-6 md:mt-8 first:mt-0"><div class="flex items-end justify-between mb-3"><h3 class="text-[17px] md:text-[22px] font-semibold text-txt">{title}</h3><a href="{link}" class="text-[13px] font-medium text-goldd">View all →</a></div>'
+            f'<div class="flex gap-2.5 md:gap-5 overflow-x-auto snap-x scroll-px-4 no-sb -mx-4 px-4 pb-2 md:mx-0 md:px-0 md:flex-wrap md:overflow-visible">{"".join(sub_tile(i, n, href) for i, n in items)}</div></div>')
+
+
+def promo_banner(img, href, alt):
+    return (f'<section class="max-w-[1180px] mx-auto px-4 md:px-6 py-3 md:py-6"><a href="{href}" class="block rounded-2xl md:rounded-3xl overflow-hidden">'
+            f'<img src="assets/img/{img}-sm.webp" srcset="assets/img/{img}-sm.webp 1000w, assets/img/{img}.webp 1672w" sizes="(min-width:1200px) 1130px, 92vw" alt="{alt}" width="1672" height="941" loading="lazy" class="w-full aspect-[1672/941] object-cover"></a></section>')
+
+
+def cat_section(slug, title, items, n=4):
+    chips = "".join(f'<a href="category-{slug}.html" class="shrink-0 px-4 min-h-[36px] inline-flex items-center rounded-full border border-line text-[13px] text-txt bg-white hover:border-gold">{esc(x)}</a>' for x in SUBCATS[slug])
+    return (f'<section class="max-w-[1160px] mx-auto px-4 md:px-6 py-6 md:py-10">{sec_head(title, "", f"category-{slug}.html")}'
+            f'<div class="flex gap-2 overflow-x-auto no-sb -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap pb-4">{chips}</div>'
+            f'<div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">{"".join(product_card(p) for p in items[:n])}</div></section>')
+
+
 def page_index():
     mhero = f'''<div class="md:hidden px-4 pt-3" id="search">
 <form class="flex gap-2" onsubmit="event.preventDefault()" role="search"><label for="q" class="sr-only">Search</label>
 <div class="flex-1 flex items-center gap-2 bg-white border border-line rounded-full px-4 min-h-[46px] text-mute">{svg(I_SEARCH, 18)}<input id="q" type="search" placeholder="Search products…" class="flex-1 min-w-0 bg-transparent outline-none text-[15px] text-txt"></div>
 <button type="button" aria-label="Filter" class="w-[46px] h-[46px] rounded-full bg-ink text-goldl grid place-items-center">{svg('<path d="M4 6h16M7 12h10M10 18h4"/>', 20)}</button></form>
 </div>
-{hero_slider()}
-<div class="md:hidden px-4">
-<div class="mt-5 flex items-baseline justify-between"><h2 class="text-[18px] font-semibold">{t("Shop by Category", "ক্যাটাগরি")}</h2><a href="#" data-menu-open class="text-[12px] text-goldd">{t("View all", "সব দেখুন")}</a></div>
-<div class="flex gap-3 overflow-x-auto snap-x scroll-px-4 no-sb -mx-4 px-4 pt-3 pb-2">{mcat_cards()}</div>
-</div>'''
-    cats = f'<section class="hidden md:block max-w-[1160px] mx-auto px-6 pt-10 pb-2">{sec_head("Shop by Category", "ক্যাটাগরি")}<div class="grid grid-cols-5 gap-5">{cat_cards()}</div></section>'
-    new = [p for p in PRODUCTS if p["new"]][:4]
-    best = [P[i] for i in (5, 3, 9, 6, 8)]
-    newsec = f'<section class="max-w-[1160px] mx-auto px-4 md:px-6 py-7 md:py-10">{sec_head("New Arrivals", "নতুন পণ্য", "category-inner-garments.html")}<div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">{"".join(product_card(p) for p in new)}</div></section>'
-    bestsec = f'<section class="max-w-[1240px] mx-auto px-4 md:px-6 py-6">{sec_head("Bestsellers", "বেস্ট সেলার", "category-cosmetic.html")}<div class="flex gap-3 overflow-x-auto snap-x -mx-4 px-4 pb-2 md:mx-0 md:px-0 md:grid md:grid-cols-5 md:gap-5 md:overflow-visible">{"".join('<div class="shrink-0 w-[46%] snap-start md:w-auto flex">' + product_card(p) + "</div>" for p in best)}</div></section>'
+{hero_slider()}'''
+    focus = (f'<section class="max-w-[1160px] mx-auto px-4 md:px-6 pt-6 md:pt-10 pb-2">'
+             + sub_row("Health Care", "category-health-care.html", HC_FOCUS, "category-health-care.html")
+             + sub_row("Inner Garments", "category-inner-garments.html", IG_FOCUS, "category-inner-garments.html") + '</section>')
+    by = lambda c: [p for p in PRODUCTS if p["cat"] == c]
+    hot = by("health-care")
+    hotsec = f'<section class="max-w-[1160px] mx-auto px-4 md:px-6 py-6 md:py-10">{sec_head("Hot Products", "", "category-health-care.html")}<div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">{"".join(product_card(p, lazy=i > 1) for i, p in enumerate(hot))}</div></section>'
     ld = {"@context": "https://schema.org", "@type": "OnlineStore", "name": SITE, "url": "https://the-secret-moments.example/", "logo": "assets/img/logo.svg"}
-    return (head(f"{SITE} | Luxury care, intimates & beauty in Bangladesh", "Premium health care, inner garments, cosmetics and jewelry with discreet packaging and cash on delivery all over Bangladesh.", "index.html")
-            + header() + mhero + cats + newsec + bestsec + discreet_band() + secret_box()
+    return (head(f"{SITE} | Sexual wellness, intimates & beauty in Bangladesh", "Condoms, lubricants, intimate care, lingerie, cosmetics, jewelry and pet food with discreet packaging and cash on delivery all over Bangladesh.", "index.html")
+            + header() + mhero + focus + hotsec
+            + promo_banner("hb-night", "category-inner-garments.html", "Premium nightwear")
+            + cat_section("inner-garments", "Inner Garments", by("inner-garments"))
+            + promo_banner("hb-lube", "category-health-care.html", "Personal lubricant")
+            + cat_section("jewelry", "Jewelry", by("jewelry"))
+            + cat_section("cosmetic", "Cosmetics", by("cosmetic"))
+            + promo_banner("hb-durex", "category-health-care.html", "Durex condoms")
+            + cat_section("pets-food", "Pets Food", by("pets-food"))
+            + discreet_band()
             + f'<script type="application/ld+json">{json.dumps(ld)}</script>' + footer())
 
 
@@ -389,8 +452,10 @@ def page_product(p):
         f'<label class="flex items-center gap-3 p-2 rounded-xl border border-line bg-white cursor-pointer"><input type="checkbox" checked class="w-5 h-5 accent-[#8A6420]" data-bundle="{P[i]["id"]}" data-price="{P[i]["price"]}"><img src="assets/img/{P[i]["img"]}-sm.webp" alt="" width="56" height="70" loading="lazy" class="w-14 h-[70px] object-cover rounded-md"><span class="flex-1 text-[14px]">{t(P[i]["en"], P[i]["bn"])}</span><span class="text-[14px] font-semibold">{tk(P[i]["price"])}</span></label>'
         for i in bundle_ids)
     old = f'<s class="text-mute text-lg ml-3">{tk(p["old"])}</s>' if p["old"] else ""
-    opts = ["S", "M", "L", "XL"] if p["cat"] == "inner-garments" else ["50 ml", "100 ml"]
+    opts = ["S", "M", "L", "XL"] if p["cat"] == "inner-garments" else (["50 ml", "100 ml"] if "parfum" in p["slug"] or "perfume" in p["slug"] else [])
     sizes = '<div><span class="text-[13px] text-mute">' + t("Size", "সাইজ") + '</span><div class="flex gap-2 mt-2" role="radiogroup">' + "".join(f'<button type="button" role="radio" aria-checked="{str(i == 1).lower()}" data-size class="min-w-[56px] min-h-[42px] px-4 rounded-full border text-[14px] ' + ('bg-ink text-goldl border-ink' if i == 1 else 'border-line text-txt bg-white') + f'">{o}</button>' for i, o in enumerate(opts)) + '</div></div>'
+    if not opts:
+        sizes = ''
     mbar = f'<div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-line p-3 pb-[calc(12px+env(safe-area-inset-bottom))] flex gap-2"><button class="flex-1 min-h-[48px] rounded-full border border-ink text-ink text-[14px] font-medium flex items-center justify-center gap-2" data-add="{p["id"]}" data-with-qty>{svg(I_BAG, 18)}{t("Add to Cart", "কার্টে যোগ")}</button><a href="checkout.html" class="flex-1 min-h-[48px] rounded-full bg-ink text-goldl text-[14px] font-medium grid place-items-center" data-buy="{p["id"]}">{t("Buy Now", "এখনই কিনুন")}</a></div>'
     ld = {"@context": "https://schema.org", "@type": "Product", "name": p["en"], "image": f'assets/img/{p["img"]}.webp', "category": cat[1],
           "brand": {"@type": "Brand", "name": SITE}, "offers": {"@type": "Offer", "priceCurrency": "BDT", "price": p["price"], "availability": "https://schema.org/InStock"}}

@@ -4,7 +4,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var tk = function (n) { return '৳' + Number(n).toLocaleString('en-US'); };
-  var lang = localStorage.getItem('tsm_lang') || 'en';
+  var lang = 'en'; /* English only */
   var products = null;
 
   /* ---------- language (English / Bangla) ---------- */
@@ -25,15 +25,16 @@
     });
   });
 
-  /* ---------- mobile menu ---------- */
-  $$('[data-menu-open]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var m = $('[data-menu]');
-      if (!m) return;
-      m.classList.toggle('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  });
+  /* ---------- mobile menu (drawer) ---------- */
+  var menu = $('[data-menu]');
+  function setMenu(open) {
+    if (!menu) return;
+    menu.classList.toggle('hidden', !open);
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+  }
+  $$('[data-menu-open]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); setMenu(menu.classList.contains('hidden')); }); });
+  $$('[data-menu-close]').forEach(function (b) { b.addEventListener('click', function () { setMenu(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
   var path = location.pathname.split('/').pop() || 'index.html';
   $$('[data-tab]').forEach(function (a) {
     var on = (a.dataset.tab === 'home' && path === 'index.html') || (a.dataset.tab === 'cart' && path === 'cart.html');
