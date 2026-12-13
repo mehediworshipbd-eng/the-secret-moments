@@ -74,32 +74,32 @@ def mobile_tree(slug, en, bn):
 
 # Demo products (sample names and prices for the client preview)
 PRODUCTS = [
-    dict(id=1, slug="lilac-bloom-lace-set", cat="inner-garments", en="Lilac Bloom Lace Set", bn="", price=1850, old=2200, img="p3", new=True, pairs=[4, 13, 2]),
-    dict(id=2, slug="sky-lace-bralette-set", cat="inner-garments", en="Sky Lace Bralette Set", bn="", price=1650, old=1990, img="p2", new=True, pairs=[8, 13, 1]),
-    dict(id=3, slug="burgundy-lace-gift-box", cat="inner-garments", en="Burgundy Lace Gift Box", bn="", price=2450, old=2900, img="p4", new=False, pairs=[8, 11, 10]),
-    dict(id=4, slug="amber-attar-perfume", cat="cosmetic", en="Amber Attar Perfume", bn="", price=1200, old=1500, img="p1", new=True, pairs=[5, 1, 7]),
-    dict(id=5, slug="golden-argan-elixir", cat="cosmetic", en="Golden Argan Elixir", bn="", price=1450, old=None, img="p5", new=False, pairs=[4, 1, 8]),
-    dict(id=6, slug="emerald-oud-perfume", cat="cosmetic", en="Emerald Oud Perfume", bn="", price=1750, old=2100, img="p6", new=False, pairs=[7, 5, 9]),
-    dict(id=7, slug="royal-oud-eau-de-parfum", cat="cosmetic", en="Royal Oud Eau de Parfum", bn="", price=2200, old=None, img="p7", new=True, pairs=[6, 9, 5]),
-    dict(id=8, slug="rose-heer-eau-de-parfum", cat="cosmetic", en="Rose Heer Eau de Parfum", bn="", price=2650, old=3100, img="p8", new=False, pairs=[3, 1, 5]),
-    dict(id=9, slug="noir-gold-eau-de-parfum", cat="cosmetic", en="Noir Gold Eau de Parfum", bn="", price=2950, old=None, img="p9", new=False, pairs=[7, 3, 5]),
-    dict(id=10, slug="durex-extra-safe-condoms-12", cat="health-care", en="Durex Extra Safe Condoms (12 pcs)", bn="", price=650, old=750, img="hc-durex", new=True, pairs=[11, 12, 13]),
-    dict(id=11, slug="silk-touch-personal-lubricant", cat="health-care", en="Silk Touch Personal Lubricant 100 ml", bn="", price=890, old=1050, img="hc-lube", new=True, pairs=[10, 12, 13]),
-    dict(id=12, slug="gentle-intimate-wash", cat="health-care", en="Gentle Intimate Wash (Secret Care)", bn="", price=550, old=None, img="ph-secret-care", new=True, pairs=[11, 10, 15]),
-    dict(id=13, slug="dotted-strawberry-condoms", cat="health-care", en="Dotted Strawberry Condoms (10 pcs)", bn="", price=420, old=500, img="ph-condom", new=False, pairs=[11, 10, 12]),
-    dict(id=14, slug="breast-firming-cream", cat="health-care", en="Breast Firming Cream 100 g", bn="", price=980, old=1200, img="ph-breast-cream", new=False, pairs=[12, 1, 11]),
-    dict(id=15, slug="emergency-contraceptive-pill", cat="health-care", en="Emergency Contraceptive Pill", bn="", price=180, old=None, img="ph-emergency-pill", new=False, pairs=[16, 10, 12]),
-    dict(id=16, slug="pregnancy-test-strip", cat="health-care", en="Pregnancy Test Strip", bn="", price=120, old=None, img="ph-pregnancy-strip", new=False, pairs=[15, 12, 10]),
-    dict(id=17, slug="personal-body-massager", cat="health-care", en="Personal Body Massager", bn="", price=2490, old=2990, img="ph-personal-toy", new=True, pairs=[11, 10, 12]),
-    dict(id=18, slug="satin-lace-babydoll", cat="inner-garments", en="Satin Lace Babydoll", bn="", price=1950, old=2400, img="ig-babydoll", new=True, pairs=[11, 10, 8]),
-    dict(id=19, slug="bridal-necklace-ring-set", cat="jewelry", en="Bridal Necklace & Ring Set", bn="", price=3450, old=3990, img="x-jewelry", new=True, pairs=[20, 21, 8]),
-    dict(id=20, slug="crystal-drop-earrings", cat="jewelry", en="Crystal Drop Earrings", bn="", price=890, old=1100, img="ph-earrings", new=False, pairs=[19, 21, 4]),
-    dict(id=21, slug="gold-plated-bangle-pair", cat="jewelry", en="Gold Plated Bangle Pair", bn="", price=1290, old=None, img="ph-bangles", new=False, pairs=[19, 20, 8]),
-    dict(id=26, slug="golden-heart-pendant", cat="jewelry", en="Golden Heart Pendant", bn="", price=1150, old=1400, img="ph-pendant", new=True, pairs=[19, 20, 21]),
-    dict(id=22, slug="premium-pet-food-combo", cat="pets-food", en="Premium Dog & Cat Food Combo", bn="", price=2200, old=2500, img="x-pets-food", new=True, pairs=[23, 24, 25]),
-    dict(id=23, slug="ocean-fish-cat-food", cat="pets-food", en="Ocean Fish Cat Food 1.2 kg", bn="", price=950, old=None, img="ph-cat-food", new=False, pairs=[22, 24, 25]),
-    dict(id=24, slug="chicken-adult-dog-food", cat="pets-food", en="Chicken Adult Dog Food 3 kg", bn="", price=1650, old=1850, img="ph-dog-food", new=False, pairs=[22, 23, 25]),
-    dict(id=25, slug="mixed-seed-bird-food", cat="pets-food", en="Mixed Seed Bird Food 1 kg", bn="", price=380, old=None, img="ph-bird-food", new=False, pairs=[22, 23, 24]),
+    dict(id=1, sub="Bras", slug="lilac-bloom-lace-set", cat="inner-garments", en="Lilac Bloom Lace Set", bn="", price=1850, old=2200, img="p3", new=True, pairs=[4, 13, 2]),
+    dict(id=2, sub="Bras", slug="sky-lace-bralette-set", cat="inner-garments", en="Sky Lace Bralette Set", bn="", price=1650, old=1990, img="p2", new=True, pairs=[8, 13, 1]),
+    dict(id=3, sub="Panties", slug="burgundy-lace-gift-box", cat="inner-garments", en="Burgundy Lace Gift Box", bn="", price=2450, old=2900, img="p4", new=False, pairs=[8, 11, 10]),
+    dict(id=4, sub="Fragrance", slug="amber-attar-perfume", cat="cosmetic", en="Amber Attar Perfume", bn="", price=1200, old=1500, img="p1", new=True, pairs=[5, 1, 7]),
+    dict(id=5, sub="Skin Care", slug="golden-argan-elixir", cat="cosmetic", en="Golden Argan Elixir", bn="", price=1450, old=None, img="p5", new=False, pairs=[4, 1, 8]),
+    dict(id=6, sub="Fragrance", slug="emerald-oud-perfume", cat="cosmetic", en="Emerald Oud Perfume", bn="", price=1750, old=2100, img="p6", new=False, pairs=[7, 5, 9]),
+    dict(id=7, sub="Fragrance", slug="royal-oud-eau-de-parfum", cat="cosmetic", en="Royal Oud Eau de Parfum", bn="", price=2200, old=None, img="p7", new=True, pairs=[6, 9, 5]),
+    dict(id=8, sub="Fragrance", slug="rose-heer-eau-de-parfum", cat="cosmetic", en="Rose Heer Eau de Parfum", bn="", price=2650, old=3100, img="p8", new=False, pairs=[3, 1, 5]),
+    dict(id=9, sub="Fragrance", slug="noir-gold-eau-de-parfum", cat="cosmetic", en="Noir Gold Eau de Parfum", bn="", price=2950, old=None, img="p9", new=False, pairs=[7, 3, 5]),
+    dict(id=10, sub="Condom / Contraceptive", slug="durex-extra-safe-condoms-12", cat="health-care", en="Durex Extra Safe Condoms (12 pcs)", bn="", price=650, old=750, img="hc-durex", new=True, pairs=[11, 12, 13]),
+    dict(id=11, sub="Personal Lubricant", slug="silk-touch-personal-lubricant", cat="health-care", en="Silk Touch Personal Lubricant 100 ml", bn="", price=890, old=1050, img="hc-lube", new=True, pairs=[10, 12, 13]),
+    dict(id=12, sub="Secret Care", slug="gentle-intimate-wash", cat="health-care", en="Gentle Intimate Wash (Secret Care)", bn="", price=550, old=None, img="ph-secret-care", new=True, pairs=[11, 10, 15]),
+    dict(id=13, sub="Condom / Contraceptive", slug="dotted-strawberry-condoms", cat="health-care", en="Dotted Strawberry Condoms (10 pcs)", bn="", price=420, old=500, img="ph-condom", new=False, pairs=[11, 10, 12]),
+    dict(id=14, sub="Breast Care", slug="breast-firming-cream", cat="health-care", en="Breast Firming Cream 100 g", bn="", price=980, old=1200, img="ph-breast-cream", new=False, pairs=[12, 1, 11]),
+    dict(id=15, sub="Emergency Pill", slug="emergency-contraceptive-pill", cat="health-care", en="Emergency Contraceptive Pill", bn="", price=180, old=None, img="ph-emergency-pill", new=False, pairs=[16, 10, 12]),
+    dict(id=16, sub="Pregnancy Strip", slug="pregnancy-test-strip", cat="health-care", en="Pregnancy Test Strip", bn="", price=120, old=None, img="ph-pregnancy-strip", new=False, pairs=[15, 12, 10]),
+    dict(id=17, sub="Personal Toy", slug="personal-body-massager", cat="health-care", en="Personal Body Massager", bn="", price=2490, old=2990, img="ph-personal-toy", new=True, pairs=[11, 10, 12]),
+    dict(id=18, sub="Nightwear", slug="satin-lace-babydoll", cat="inner-garments", en="Satin Lace Babydoll", bn="", price=1950, old=2400, img="ig-babydoll", new=True, pairs=[11, 10, 8]),
+    dict(id=19, sub="Necklaces", slug="bridal-necklace-ring-set", cat="jewelry", en="Bridal Necklace & Ring Set", bn="", price=3450, old=3990, img="x-jewelry", new=True, pairs=[20, 21, 8]),
+    dict(id=20, sub="Earrings", slug="crystal-drop-earrings", cat="jewelry", en="Crystal Drop Earrings", bn="", price=890, old=1100, img="ph-earrings", new=False, pairs=[19, 21, 4]),
+    dict(id=21, sub="Bangles & Bracelets", slug="gold-plated-bangle-pair", cat="jewelry", en="Gold Plated Bangle Pair", bn="", price=1290, old=None, img="ph-bangles", new=False, pairs=[19, 20, 8]),
+    dict(id=26, sub="Pendants", slug="golden-heart-pendant", cat="jewelry", en="Golden Heart Pendant", bn="", price=1150, old=1400, img="ph-pendant", new=True, pairs=[19, 20, 21]),
+    dict(id=22, sub="Pet Food", slug="premium-pet-food-combo", cat="pets-food", en="Premium Dog & Cat Food Combo", bn="", price=2200, old=2500, img="x-pets-food", new=True, pairs=[23, 24, 25]),
+    dict(id=23, sub="Cats", slug="ocean-fish-cat-food", cat="pets-food", en="Ocean Fish Cat Food 1.2 kg", bn="", price=950, old=None, img="ph-cat-food", new=False, pairs=[22, 24, 25]),
+    dict(id=24, sub="Dogs", slug="chicken-adult-dog-food", cat="pets-food", en="Chicken Adult Dog Food 3 kg", bn="", price=1650, old=1850, img="ph-dog-food", new=False, pairs=[22, 23, 25]),
+    dict(id=25, sub="Birds", slug="mixed-seed-bird-food", cat="pets-food", en="Mixed Seed Bird Food 1 kg", bn="", price=380, old=None, img="ph-bird-food", new=False, pairs=[22, 23, 24]),
 ]
 P = {p["id"]: p for p in PRODUCTS}
 
@@ -347,8 +347,8 @@ def hero_slider():
         h = HERO_SLIDES[i]
         load = 'fetchpriority="high"' if (k == 1) else 'loading="lazy" decoding="async"'
         extra = ' aria-hidden="true" tabindex="-1" data-clone' if clone else f' role="group" aria-roledescription="slide" aria-label="{i + 1} of {n}"'
-        slides.append(f'<a href="{h["href"]}" class="shrink-0 snap-center w-[88%] md:w-[80%] max-w-[1180px] block rounded-2xl md:rounded-3xl overflow-hidden" data-s{extra}>'
-                      f'<img src="assets/img/{h["img"]}.webp" srcset="assets/img/{h["img"]}-sm.webp 1000w, assets/img/{h["img"]}.webp 1672w" sizes="(min-width:768px) 80vw, 88vw" alt="{"" if clone else h["alt"]}" width="1672" height="941" {load} class="w-full aspect-[1672/941] object-cover"></a>')
+        slides.append(f'<a href="{h["href"]}" class="shrink-0 snap-center w-[88%] md:w-[76%] max-w-[1120px] block rounded-2xl md:rounded-3xl overflow-hidden" data-s{extra}>'
+                      f'<img src="assets/img/{h["img"]}.webp" srcset="assets/img/{h["img"]}-sm.webp 1000w, assets/img/{h["img"]}.webp 1672w" sizes="(min-width:768px) 80vw, 88vw" alt="{"" if clone else h["alt"]}" width="1672" height="941" {load} class="w-full aspect-[2.2/1] object-cover object-[50%_15%]"></a>')
     dots = "".join(f'<button class="h-2 rounded-full transition-all {"w-6 bg-goldd" if i == 0 else "w-2 bg-[#CDAE6E]"}" aria-label="Slide {i + 1}" data-dot="{i}"></button>' for i in range(n))
 
     def arrow(d, lab, p):
@@ -383,14 +383,30 @@ def sub_row(title, link, items, href):
 
 def promo_banner(img, href, alt):
     return (f'<section class="max-w-[1180px] mx-auto px-4 md:px-6 py-3 md:py-6"><a href="{href}" class="block rounded-2xl md:rounded-3xl overflow-hidden">'
-            f'<img src="assets/img/{img}-sm.webp" srcset="assets/img/{img}-sm.webp 1000w, assets/img/{img}.webp 1672w" sizes="(min-width:1200px) 1130px, 92vw" alt="{alt}" width="1672" height="941" loading="lazy" class="w-full aspect-[1672/941] object-cover"></a></section>')
+            f'<img src="assets/img/{img}-sm.webp" srcset="assets/img/{img}-sm.webp 1000w, assets/img/{img}.webp 1672w" sizes="(min-width:1200px) 1130px, 92vw" alt="{alt}" width="1672" height="941" loading="lazy" class="w-full aspect-[2.4/1] object-cover object-[50%_15%]"></a></section>')
 
 
-def cat_section(slug, title, items, n=4):
-    chips = "".join(f'<a href="category-{slug}.html" class="shrink-0 px-4 min-h-[36px] inline-flex items-center rounded-full border border-line text-[13px] text-txt bg-white hover:border-gold">{esc(x)}</a>' for x in SUBCATS[slug])
-    return (f'<section class="max-w-[1160px] mx-auto px-4 md:px-6 py-6 md:py-10">{sec_head(title, "", f"category-{slug}.html")}'
-            f'<div class="flex gap-2 overflow-x-auto no-sb -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap pb-4">{chips}</div>'
-            f'<div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">{"".join(product_card(p) for p in items[:n])}</div></section>')
+def cat_section(slug, title, items, link_sub=False):
+    if link_sub:
+        caps = "".join(f'<a href="category-{slug}.html" class="shrink-0 px-4 min-h-[38px] inline-flex items-center rounded-full border border-line bg-white text-[13px] font-medium whitespace-nowrap">{esc(x)}</a>' for x in sorted({p["sub"] for p in items}))
+        grid = f'<div class="flex gap-2 overflow-x-auto no-sb -mx-4 px-4 md:mx-0 md:px-0 pb-4">{caps}</div><div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">{"".join(product_card(p) for p in items[:4])}</div>'
+    else:
+        grid = filter_grid(slug, items, 0)
+    return f'<section class="max-w-[1160px] mx-auto px-4 md:px-6 py-6 md:py-10">{sec_head(title, "", f"category-{slug}.html")}{grid}</section>'
+
+
+FILTER_SUBS = {k: [x for x in v if x not in ("General", "Slimming Product")] for k, v in SUBCATS.items()}
+
+
+def filter_grid(slug, items, lazy_from=2):
+    on = "bg-ink text-goldl border-ink"
+    off = "bg-white text-txt border-line"
+    caps = [("all", "All")] + [(x, x) for x in FILTER_SUBS[slug]]
+    capsules = "".join(f'<button type="button" data-f="{esc(v)}" aria-pressed="{str(i == 0).lower()}" class="shrink-0 snap-start px-4 min-h-[38px] rounded-full border text-[13px] font-medium whitespace-nowrap transition-colors {on if i == 0 else off}">{esc(lab)}</button>' for i, (v, lab) in enumerate(caps))
+    cards = "".join(f'<div class="flex" data-sub="{esc(p["sub"])}">{product_card(p, lazy=i >= lazy_from)}</div>' for i, p in enumerate(items))
+    return (f'<div data-fscope><div class="flex gap-2 overflow-x-auto snap-x scroll-px-4 no-sb -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap pb-4" role="group" aria-label="Filter by sub-category">{capsules}</div>'
+            f'<div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">{cards}</div>'
+            f'<div data-fempty class="hidden text-center py-10 rounded-2xl bg-sand text-mute text-[14px]">New products in this category are coming soon.</div></div>')
 
 
 def page_index():
@@ -400,21 +416,19 @@ def page_index():
 <button type="button" aria-label="Filter" class="w-[46px] h-[46px] rounded-full bg-ink text-goldl grid place-items-center">{svg('<path d="M4 6h16M7 12h10M10 18h4"/>', 20)}</button></form>
 </div>
 {hero_slider()}'''
-    focus = (f'<section class="max-w-[1160px] mx-auto px-4 md:px-6 pt-6 md:pt-10 pb-2">'
-             + sub_row("Health Care", "category-health-care.html", HC_FOCUS, "category-health-care.html")
-             + sub_row("Inner Garments", "category-inner-garments.html", IG_FOCUS, "category-inner-garments.html") + '</section>')
+    cats = (f'<section class="max-w-[1160px] mx-auto px-4 md:px-6 pt-6 md:pt-10 pb-2">{sec_head("Shop by Category", "", None)}'
+            f'<div class="flex gap-3 overflow-x-auto snap-x scroll-px-4 no-sb -mx-4 px-4 pb-2 md:mx-0 md:px-0 md:grid md:grid-cols-5 md:gap-5 md:overflow-visible">{"".join(cat_tile(c[0], c[1], c[2], "shrink-0 w-[30%] snap-start md:w-auto") for c in CATS)}</div></section>')
     by = lambda c: [p for p in PRODUCTS if p["cat"] == c]
-    hot = by("health-care")
-    hotsec = f'<section class="max-w-[1160px] mx-auto px-4 md:px-6 py-6 md:py-10">{sec_head("Hot Products", "", "category-health-care.html")}<div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">{"".join(product_card(p, lazy=i > 1) for i, p in enumerate(hot))}</div></section>'
+    hotsec = f'<section class="max-w-[1160px] mx-auto px-4 md:px-6 py-6 md:py-10">{sec_head("Hot Products", "", "category-health-care.html")}{filter_grid("health-care", by("health-care"))}</section>'
     ld = {"@context": "https://schema.org", "@type": "OnlineStore", "name": SITE, "url": "https://the-secret-moments.example/", "logo": "assets/img/logo.svg"}
     return (head(f"{SITE} | Sexual wellness, intimates & beauty in Bangladesh", "Condoms, lubricants, intimate care, lingerie, cosmetics, jewelry and pet food with discreet packaging and cash on delivery all over Bangladesh.", "index.html")
-            + header() + mhero + focus + hotsec
+            + header() + mhero + cats + hotsec
             + promo_banner("hb-night", "category-inner-garments.html", "Premium nightwear")
             + cat_section("inner-garments", "Inner Garments", by("inner-garments"))
             + promo_banner("hb-lube", "category-health-care.html", "Personal lubricant")
+            + cat_section("health-care", "Lubricants & Protection", [p for p in PRODUCTS if p["sub"] in ("Personal Lubricant", "Condom / Contraceptive", "Secret Care")], link_sub=True)
             + cat_section("jewelry", "Jewelry", by("jewelry"))
             + cat_section("cosmetic", "Cosmetics", by("cosmetic"))
-            + promo_banner("hb-durex", "category-health-care.html", "Durex condoms")
             + cat_section("pets-food", "Pets Food", by("pets-food"))
             + discreet_band()
             + f'<script type="application/ld+json">{json.dumps(ld)}</script>' + footer())
@@ -426,7 +440,7 @@ def page_category(slug):
     chips = "".join(f'<a href="#" class="shrink-0 px-4 min-h-[40px] inline-flex items-center rounded-full border border-line text-[13px] text-txt bg-white hover:border-gold">{esc(x)}</a>' for x in SUBCATS[slug])
     groups = "" if len(TREE[slug]) == 1 else '<div class="max-w-[1160px] mx-auto px-4 md:px-6 pb-2 grid grid-cols-2 md:grid-cols-5 gap-x-6 gap-y-4">' + "".join(f'<div><div class="text-[12px] font-semibold tracking-[.12em] uppercase text-goldd mb-1">{esc(g)}</div>' + "".join(f'<a href="#" class="block py-0.5 text-[13px] text-txt">{esc(x)}</a>' for x in subs) + '</div>' for g, subs in TREE[slug]) + '</div>'
     if items:
-        grid = f'<div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">{"".join(product_card(p, lazy=i > 3) for i, p in enumerate(items))}</div>'
+        grid = filter_grid(slug, items, 4)
     else:
         grid = f'<div class="text-center py-16 bg-sand rounded-2xl"><div class="flex justify-center mb-4">{badge(key, 9, 80)}</div><p class="font-serif text-2xl">{t("New products arriving soon", "শীঘ্রই নতুন পণ্য আসছে")}</p><p class="text-mute text-sm mt-2">{t("Products will be added from the dashboard.", "ড্যাশবোর্ড থেকে পণ্য যোগ করা হবে।")}</p></div>'
     body = f'''<section class="bg-gradient-to-b from-cream to-white">
@@ -435,7 +449,6 @@ def page_category(slug):
 <div><nav class="text-[12px] text-mute mb-1" aria-label="Breadcrumb"><a href="index.html" class="text-mute">{t("Home", "হোম")}</a> / {en}</nav>
 <h1 class="font-serif font-semibold text-4xl md:text-5xl">{t(en, bn)}</h1></div>
 </div>
-<div class="max-w-[1160px] mx-auto px-4 md:px-6 pb-4 flex gap-2 overflow-x-auto no-sb">{chips}</div>
 {groups}
 </section>
 <section class="max-w-[1160px] mx-auto px-4 md:px-6 py-8">{grid}</section>'''

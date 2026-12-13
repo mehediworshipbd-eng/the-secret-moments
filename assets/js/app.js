@@ -207,6 +207,24 @@
     play();
   });
 
+  /* ---------- sub-category capsule filter ---------- */
+  $$('[data-fscope]').forEach(function (sc) {
+    var caps = $$('[data-f]', sc), cards = $$('[data-sub]', sc), empty = $('[data-fempty]', sc);
+    caps.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = b.dataset.f, shown = 0;
+        caps.forEach(function (c) {
+          var on = c === b;
+          c.setAttribute('aria-pressed', on);
+          ['bg-ink', 'text-goldl', 'border-ink'].forEach(function (k) { c.classList.toggle(k, on); });
+          ['bg-white', 'text-txt', 'border-line'].forEach(function (k) { c.classList.toggle(k, !on); });
+        });
+        cards.forEach(function (el) { var ok = f === 'all' || el.dataset.sub === f; el.classList.toggle('hidden', !ok); if (ok) shown++; });
+        if (empty) empty.classList.toggle('hidden', shown > 0);
+      });
+    });
+  });
+
   var gate = $('[data-agegate]');
   if (gate && localStorage.getItem('tsm_age18') !== '1') {
     gate.classList.remove('hidden');
