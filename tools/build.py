@@ -546,7 +546,7 @@ def page_help():
     body = ('<h1 class="text-3xl md:text-4xl font-semibold mb-2">Help</h1><p class="text-mute">Demo text for the client preview. Final policies will be written with the client.</p>'
             + sec("delivery", "Delivery &amp; returns", "<p>Inside Dhaka: 1 to 3 days, delivery charge ৳60. Outside Dhaka: 3 to 5 days, ৳120. Couriers: Steadfast, Pathao and RedX.</p><p>Every parcel is packed in a plain box with no product name. For hygiene, opened intimate and health products cannot be returned. Wrong or damaged items are replaced.</p>")
             + sec("privacy", "Privacy policy", "<p>We only use your name, phone and address to deliver your order. We never share or sell your data, and the parcel never shows what is inside.</p>")
-            + sec("contact", "Contact", "<p>Customer care (call or WhatsApp): <a href="tel:+8801669242140" class="font-semibold">01669242140</a></p><p>Email: <a href="mailto:thesecretmoments.ko@gmail.com" class="font-semibold">thesecretmoments.ko@gmail.com</a></p><p>Hours: 10 AM to 10 PM, every day.</p>"))
+            + sec("contact", "Contact", '<p>Customer care (call or WhatsApp): <a href="tel:+8801669242140" class="font-semibold">01669242140</a></p><p>Email: <a href="mailto:thesecretmoments.ko@gmail.com" class="font-semibold">thesecretmoments.ko@gmail.com</a></p><p>Hours: 10 AM to 10 PM, every day.</p>'))
     return simple_page("help.html", "Help", f"Delivery, returns, privacy and contact for {SITE}.", body)
 
 
