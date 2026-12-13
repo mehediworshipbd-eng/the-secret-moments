@@ -124,11 +124,12 @@
 
   /* ---------- cart & checkout pages ---------- */
   function card(id, p) {
-    return '<article class="flex flex-col gap-2"><a href="product-' + p.slug + '.html" class="block overflow-hidden rounded-[10px]">' +
-      '<img src="assets/img/' + p.img + '-sm.webp" alt="' + p.en + '" width="420" height="525" loading="lazy" class="card-img"></a>' +
-      '<a href="product-' + p.slug + '.html" class="text-[15px] text-txt">' + L(p.en, p.bn) + '</a>' +
-      '<div class="flex items-center justify-between"><span class="font-semibold">' + tk(p.price) + '</span>' +
-      '<button class="w-11 h-11 rounded-full bg-ink text-goldl grid place-items-center" aria-label="Add to bag" data-add="' + id + '">+</button></div></article>';
+    var bag = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';
+    return '<article class="w-full flex flex-col bg-white border border-line rounded-2xl p-2 md:p-2.5 shadow-soft"><div class="relative">' +
+      '<a href="product-' + p.slug + '.html" class="block overflow-hidden rounded-xl" tabindex="-1" aria-hidden="true"><img src="assets/img/' + p.img + '-sm.webp" alt="" width="420" height="525" loading="lazy" class="w-full aspect-[4/5] object-cover bg-tile"></a>' +
+      '<button class="absolute bottom-2 right-2 w-11 h-11 rounded-full grid place-items-center text-[#1A1008] shadow-lift ring-2 ring-white" style="background:linear-gradient(135deg,#C9A24A,#F3D98B 50%,#C9A24A)" aria-label="Add ' + p.en + ' to cart" data-add="' + id + '">' + bag + '</button></div>' +
+      '<a href="product-' + p.slug + '.html" class="px-1 pt-2 pb-1 flex flex-col gap-1 text-txt"><span class="text-[14px] md:text-[15px] leading-snug font-medium">' + p.en + '</span>' +
+      '<span class="text-[15px] font-semibold text-[#8A2A2A]">' + tk(p.price) + '</span></a></article>';
   }
   function renderCart() {
     if (!products) return;

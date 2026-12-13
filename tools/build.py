@@ -271,18 +271,18 @@ def product_card(p, lazy=True, size="md"):
     old = f'<s class="text-mute text-[12px] md:text-[13px] font-normal ml-1.5">{tk(p["old"])}</s>' if p["old"] else ""
     return f'''<article class="group w-full flex flex-col bg-white border border-line rounded-2xl p-2 md:p-2.5 shadow-soft">
 <div class="relative">
-<a href="product-{p["slug"]}.html" class="block overflow-hidden rounded-xl">
-<img src="assets/img/{p["img"]}-sm.webp" srcset="assets/img/{p["img"]}-sm.webp 420w, assets/img/{p["img"]}.webp 800w" sizes="(min-width:768px) 25vw, 50vw" alt="{p["en"]}" width="420" height="525" {'loading="lazy" decoding="async"' if lazy else 'fetchpriority="high"'} class="w-full aspect-[4/5] object-cover bg-tile transition-transform duration-500 group-hover:scale-[1.04]">
+<a href="product-{p["slug"]}.html" class="block overflow-hidden rounded-xl" tabindex="-1" aria-hidden="true">
+<img src="assets/img/{p["img"]}-sm.webp" srcset="assets/img/{p["img"]}-sm.webp 420w, assets/img/{p["img"]}.webp 800w" sizes="(min-width:768px) 25vw, 50vw" alt="" width="420" height="525" {'loading="lazy" decoding="async"' if lazy else 'fetchpriority="high"'} class="w-full aspect-[4/5] object-cover bg-tile transition-transform duration-500 group-hover:scale-[1.04]">
 </a>
 {tag}
 <button class="absolute top-1.5 right-1.5 w-9 h-9 rounded-full bg-white/90 text-goldd grid place-items-center" aria-label="Save {p["en"]}" data-wish="{p["id"]}">{svg(I_HEART, 17)}</button>
+<button class="absolute bottom-2 right-2 w-11 h-11 rounded-full grid place-items-center text-[#1A1008] shadow-lift ring-2 ring-white active:scale-95 transition-transform" style="background:linear-gradient(135deg,#C9A24A,#F3D98B 50%,#C9A24A)" aria-label="Add {p["en"]} to cart" data-add="{p["id"]}">{svg(I_BAG, 20, 1.8)}</button>
 </div>
-<div class="px-1 pt-2 flex flex-col gap-1 flex-1">
-<span class="text-[10px] md:text-[11px] tracking-[.14em] text-[#9A7428] uppercase">{t(cat[1], cat[2])}</span>
-<a href="product-{p["slug"]}.html" class="text-[14px] md:text-[15px] text-txt leading-snug font-medium">{t(p["en"], p["bn"])}</a>
+<a href="product-{p["slug"]}.html" class="px-1 pt-2 pb-1 flex flex-col gap-1 flex-1 text-txt">
+<span class="text-[10px] md:text-[11px] tracking-[.14em] text-[#9A7428] uppercase">{cat[1]}</span>
+<span class="text-[14px] md:text-[15px] leading-snug font-medium">{p["en"]}</span>
 <span class="text-[15px] font-semibold text-[#8A2A2A] mt-auto">{tk(p["price"])}{old}</span>
-</div>
-<button class="mt-2 min-h-[40px] rounded-full text-[13px] font-medium text-[#1A1008] flex items-center justify-center gap-1.5 shadow-soft" style="background:linear-gradient(135deg,#C9A24A,#F3D98B 50%,#C9A24A)" aria-label="Add {p["en"]} to bag" data-add="{p["id"]}">{svg(I_BAG, 16, 1.8)}{t("Add to Cart", "কার্টে যোগ")}</button>
+</a>
 </article>'''
 
 
