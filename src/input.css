@@ -10,12 +10,12 @@
   :focus-visible { outline: 2px solid #C9A24A; outline-offset: 2px; }
 }
 @layer components {
-  .btn-gold { @apply inline-flex items-center justify-center min-h-[44px] px-7 rounded-md font-medium tracking-[.12em] text-sm text-[#1A1008] shadow-soft; background: linear-gradient(135deg,#9A6E26,#F3D98B 50%,#9A6E26); }
+  .btn-gold { @apply inline-flex items-center justify-center min-h-[44px] px-7 rounded-full font-medium tracking-[.08em] text-sm text-[#1A1008] shadow-soft; background: linear-gradient(135deg,#9A6E26,#F3D98B 50%,#9A6E26); }
   .btn-gold:hover { color: #000; filter: brightness(1.04); }
-  .btn-ink { @apply inline-flex items-center justify-center min-h-[44px] px-7 rounded-md bg-ink text-goldl tracking-[.12em] text-sm; }
+  .btn-ink { @apply inline-flex items-center justify-center min-h-[44px] px-7 rounded-full bg-ink text-goldl tracking-[.08em] text-sm; }
   .btn-ink:hover { color: #F9E380; }
   .gold-line { height: 2px; background: linear-gradient(90deg,#996B28,#F9E380,#FFF18D,#B27E2B); }
   .card-img { @apply w-full aspect-[4/5] object-cover rounded-[10px] bg-tile; }
-  .h-sec { @apply font-serif font-semibold text-3xl md:text-4xl text-txt; }
+  .h-sec { @apply font-semibold text-[22px] md:text-3xl tracking-tight text-txt; }
 }
 @layer utilities { .no-sb{scrollbar-width:none} .no-sb::-webkit-scrollbar{display:none} }

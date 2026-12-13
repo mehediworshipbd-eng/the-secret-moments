@@ -82,16 +82,11 @@ def svg_gold(key, n, w=40):
 
 
 def badge(key, n, w=92):
-    h = round(w * 120 / 104)
-    return (f'<svg aria-hidden="true" width="{w}" height="{h}" viewBox="0 0 104 120"><defs><linearGradient id="gg{n}" x1="0" y1="0" x2="1" y2="1">'
-            f'<stop offset="0" stop-color="#B27E2B"/><stop offset=".35" stop-color="#F9E380"/><stop offset=".65" stop-color="#FFF18D"/><stop offset="1" stop-color="#996B28"/></linearGradient></defs>'
-            f'<path d="M52 4 L56 10 L52 16 L48 10 Z" fill="url(#gg{n})"/><path d="M6 116 V52 Q6 22 52 16 Q98 22 98 52 V116 Z" fill="#16110C" stroke="url(#gg{n})" stroke-width="2.5"/>'
-            f'<path d="M13 110 V54 Q13 30 52 24 Q91 30 91 54 V110 Z" fill="none" stroke="url(#gg{n})" stroke-width=".8" opacity=".8"/>'
-            f'<g transform="translate(22 38)" fill="none" stroke="url(#gg{n})" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{BADGE_ICONS[key]}</g></svg>')
+    return (f'<svg aria-hidden="true" width="{w}" height="{w}" viewBox="0 0 100 100"><defs><linearGradient id="gg{n}" x1="0" y1="0" x2="1" y2="1">'
+            f'<stop offset="0" stop-color="#B27E2B"/><stop offset=".45" stop-color="#F9E380"/><stop offset="1" stop-color="#996B28"/></linearGradient></defs>'
+            f'<circle cx="50" cy="50" r="48" fill="#16110C"/><circle cx="50" cy="50" r="47" fill="none" stroke="url(#gg{n})" stroke-width="1.5" opacity=".7"/>'
+            f'<g transform="translate(29 29) scale(.7)" fill="none" stroke="url(#gg{n})" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">{BADGE_ICONS[key]}</g></svg>')
 
-LANTERN = '<svg aria-hidden="true" width="70" height="150" viewBox="0 0 70 150" fill="none" stroke="#B8913F" stroke-width="1.2"><path d="M35 0v34"/><circle cx="35" cy="38" r="4"/><path d="M24 50h22l-4-8H28z"/><path d="M22 50c-6 10-6 50 0 64h26c6-14 6-54 0-64z"/><path d="M35 54v56M27 58c-3 12-3 36 0 50M43 58c3 12 3 36 0 50"/><path d="M26 114h18l-3 10H29z"/><path d="M35 124v10"/><path d="M35 134l-3 6h6z"/></svg>'
-ARCH = '<svg aria-hidden="true" width="260" height="360" viewBox="0 0 260 360" fill="none" stroke="#B8913F" stroke-width="1" opacity=".5"><path d="M10 360V140Q10 40 130 6Q250 40 250 140V360"/><path d="M26 360V146Q26 56 130 24Q234 56 234 146V360"/></svg>'
-STAR = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20"><path d="M10 0l2.4 7.6L20 10l-7.6 2.4L10 20l-2.4-7.6L0 10l7.6-2.4z" fill="#B8913F" opacity=".75"/></svg>'
 
 
 # ---------- layout ----------
@@ -102,7 +97,7 @@ def head(title, desc, canonical):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
-<meta name="claude:search" content="A luxury e-commerce website preview for The Secret Moments, a Bangladeshi shop for health care, inner garments, cosmetics, jewelry and pet food. Shoppers browse categories, open products, add items and Secret Box bundles to a bag and check out with cash on delivery. Black and gold header, cream pages, gold Arabian line art and serif type.">
+<meta name="claude:search" content="A luxury e-commerce website preview for The Secret Moments, a Bangladeshi shop for health care, inner garments, cosmetics, jewelry and pet food. Shoppers browse categories, open products, add items and Secret Box bundles to a bag and check out with cash on delivery. Black and gold header, cream pages, clean modern sans-serif type and product photography.">
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#16110C">
 <link rel="canonical" href="{canonical}">
@@ -112,7 +107,7 @@ def head(title, desc, canonical):
 <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Pinyon+Script&family=Jost:wght@400;500;600&family=Hind+Siliguri:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Hind+Siliguri:wght@400;600&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
 <script defer src="assets/js/app.js"></script>
 </head>
@@ -212,38 +207,28 @@ def product_card(p, lazy=True, size="md"):
 
 
 def sec_head(en, bn, link=None):
-    right = f'<a href="{link}" class="text-[14px] text-txt">{t("View all →", "সব দেখুন →")}</a>' if link else '<span></span>'
-    return f'<div class="flex items-center justify-between gap-3 mb-4 md:mb-6"><span class="hidden md:block w-24"></span><div class="flex items-center gap-3">{STAR}<h2 class="h-sec">{t(en, bn)}</h2>{STAR}</div>{right}</div>'
-
-
-ARCH_OUT = "M4 125V52C4 42 10 37 20 36C18 28 22 22 32 21C34 14 42 10 50 1C58 10 66 14 68 21C78 22 82 28 80 36C90 37 96 42 96 52V125Z"
-ARCH_IN = "M12 125V55C12 48 16 44 25 44C24 36 28 30 37 29C39 22 45 18 50 12C55 18 61 22 63 29C72 30 76 36 75 44C84 44 88 48 88 55V125Z"
+    right = f'<a href="{link}" class="text-[13px] font-medium text-goldd whitespace-nowrap">{t("View all", "সব দেখুন")} →</a>' if link else ''
+    return f'<div class="flex items-end justify-between gap-3 mb-4 md:mb-6"><div><span class="block w-8 h-[3px] rounded bg-gold mb-2"></span><h2 class="h-sec">{t(en, bn)}</h2></div>{right}</div>'
 
 
 def arch_tile(key, n):
-    return (f'<svg aria-hidden="true" viewBox="0 0 100 125" class="w-full h-auto drop-shadow-[0_8px_12px_rgba(90,60,20,.35)]"><defs>'
-            f'<linearGradient id="ao{n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C6320"/><stop offset=".3" stop-color="#F9E380"/><stop offset=".55" stop-color="#B88A35"/><stop offset=".8" stop-color="#FFF0B0"/><stop offset="1" stop-color="#8C6320"/></linearGradient>'
-            f'<radialGradient id="ai{n}" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#3A2A17"/><stop offset=".6" stop-color="#16110C"/><stop offset="1" stop-color="#0B0805"/></radialGradient></defs>'
-            f'<path d="{ARCH_OUT}" fill="url(#ao{n})"/><path d="M8 125V53C8 45 13 40 22 40C21 32 25 26 34.5 25C36.5 18 43.5 14 50 6.5C56.5 14 63.5 18 65.5 25C75 26 79 32 78 40C87 40 92 45 92 53V125" fill="none" stroke="#5A3E14" stroke-width=".8" opacity=".6"/>'
-            f'<path d="{ARCH_IN}" fill="url(#ai{n})" stroke="#F3D98B" stroke-width="1"/>'
-            f'<path d="M50 0l2 3-2 3-2-3z" fill="#FFF0B0"/>'
-            f'<g transform="translate(29 60) scale(.7)" fill="none" stroke="url(#ao{n})" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">{BADGE_ICONS[key]}</g></svg>')
+    return badge(key, n, 60).replace('width="60" height="60"', 'class="w-full h-auto"')
 
 
 def mcat_cards():
     out = []
     for i, c in enumerate(CATS):
         out.append(f'<a href="category-{c[0]}.html" class="flex flex-col items-center gap-1.5 text-center">'
-                   f'<span class="block w-full max-w-[66px]">{arch_tile(c[3], 30 + i)}</span>'
-                   f'<span class="font-serif text-[13px] font-semibold leading-[1.1] text-txt">{c[1]}</span></a>')
+                   f'<span class="block w-full max-w-[58px] rounded-full shadow-soft">{arch_tile(c[3], 30 + i)}</span>'
+                   f'<span class="text-[12px] font-medium leading-[1.15] text-txt">{c[1]}</span></a>')
     return "".join(out)
 
 
 def cat_cards():
     out = []
     for i, (slug, en, bn, key) in enumerate(CATS):
-        out.append(f'<a href="category-{slug}.html" class="shrink-0 w-[150px] snap-start lg:w-auto bg-white border border-line rounded-2xl px-3 pt-6 pb-5 flex flex-col items-center gap-2 text-center shadow-soft text-txt hover:-translate-y-1 transition-transform">'
-                   f'{badge(key, i)}<span class="font-serif text-[21px] md:text-[23px] font-semibold leading-tight mt-1">{en}</span><span class="text-[13px] text-mute">{bn}</span>'
+        out.append(f'<a href="category-{slug}.html" class="shrink-0 w-[150px] snap-start lg:w-auto bg-white border border-line rounded-2xl px-3 pt-6 pb-5 flex flex-col items-center gap-2 hover:border-gold text-center shadow-soft text-txt hover:-translate-y-1 transition-transform">'
+                   f'{badge(key, i, 76)}<span class="text-[17px] md:text-[18px] font-semibold leading-tight mt-2">{en}</span><span class="text-[13px] text-mute">{bn}</span>'
                    f'<span class="text-[11px] tracking-[.16em] text-goldd">{t("SHOP NOW →", "এখনই কিনুন →")}</span></a>')
     return "".join(out)
 
@@ -253,7 +238,6 @@ def discreet_band():
 <div class="relative overflow-hidden rounded-2xl bg-ink text-[#F5ECD9] flex items-center gap-4 p-5 md:p-8">
 <svg aria-hidden="true" width="64" height="72" viewBox="0 0 64 72" class="shrink-0"><defs><linearGradient id="gdb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B27E2B"/><stop offset=".5" stop-color="#F9E380"/><stop offset="1" stop-color="#996B28"/></linearGradient></defs><path d="M32 3l26 9v22c0 18-12 30-26 35C18 64 6 52 6 34V12z" fill="none" stroke="url(#gdb)" stroke-width="2.5"/><rect x="21" y="33" width="22" height="17" rx="3" fill="url(#gdb)"/><path d="M25 33v-5a7 7 0 0 1 14 0v5" fill="none" stroke="url(#gdb)" stroke-width="2.5"/></svg>
 <div class="flex-1"><h2 class="font-serif text-[24px] md:text-3xl font-semibold text-goldl leading-tight">{t("Discreet Packaging", "গোপন প্যাকেজিং")}</h2><p class="text-[13px] md:text-[15px] text-[#D9C08A]">{t("Your privacy, our priority. No product name on the box.", "আপনার গোপনীয়তাই আমাদের অগ্রাধিকার। বক্সে কোনো নাম থাকে না।")}</p></div>
-<div class="absolute -right-6 -bottom-8 opacity-30 hidden sm:block">{LANTERN}</div>
 </div>
 </section>'''
 
@@ -263,10 +247,9 @@ def secret_box():
 <div class="flex flex-col md:flex-row rounded-2xl overflow-hidden bg-sand">
 <img src="assets/img/p4.webp" alt="Gold Secret Box gift set" width="800" height="1000" loading="lazy" class="md:w-1/2 h-[300px] md:h-[400px] object-cover object-[50%_40%]">
 <div class="relative md:w-1/2 p-8 md:p-12 flex flex-col gap-3 justify-center">
-<div class="absolute right-6 top-4 hidden sm:block">{LANTERN}</div>
-<span class="font-script text-[32px] text-[#A27A2E]">{t("Our signature", "আমাদের সিগনেচার")}</span>
-<h2 class="font-serif font-semibold text-4xl text-txt">The Secret Box</h2>
-<p class="text-[15px] text-[#5A4632] max-w-sm">{t("Pick an item, we add its perfect pairs and wrap it in gold. A plain outer box, a palace inside.", "একটি পণ্য বাছুন, আমরা তার সাথে মানানসই পণ্য যোগ করে সোনালি বক্সে মুড়িয়ে দেব। একসাথে কিনুন, বেশি সাশ্রয়।")}</p>
+<span class="text-[11px] md:text-[12px] font-semibold tracking-[.2em] uppercase text-goldd">{t("Our signature", "আমাদের সিগনেচার")}</span>
+<h2 class="font-serif font-semibold text-3xl md:text-4xl text-txt">The Secret Box</h2>
+<p class="text-[15px] text-[#5A4632] max-w-sm">{t("Pick an item, we add its perfect pairs and wrap it in gold. Plain outer box, premium inside.", "একটি পণ্য বাছুন, আমরা তার সাথে মানানসই পণ্য যোগ করে সোনালি বক্সে মুড়িয়ে দেব। একসাথে কিনুন, বেশি সাশ্রয়।")}</p>
 <a href="product-lilac-bloom-lace-set.html#together" class="btn-gold self-start mt-2">{t("BUILD MY BOX · SAVE 10%", "আমার বক্স বানান · ১০% সাশ্রয়")}</a>
 </div>
 </div>
@@ -274,20 +257,17 @@ def secret_box():
 
 
 HERO_SLIDES = [
-    dict(img="riad", pos="50% 45%", eyebrow=("Welcome to the palace", "প্রাসাদে স্বাগতম"), title="Where Secrets<br>Feel Royal",
-         text=("Premium care, intimates and beauty, delivered privately to your door.", "প্রিমিয়াম কেয়ার, ইনার আর বিউটি, গোপনে পৌঁছে যাবে আপনার দরজায়।"),
+    dict(img="p3", pos="50% 30%", eyebrow=("New season", "নতুন কালেকশন"), title="Comfort That<br>Feels Premium",
+         text=("Soft lace intimates, delivered privately to your door.", "নরম লেস ইনার, গোপনে পৌঁছে যাবে আপনার দরজায়।"),
          cta=("SHOP NOW", "এখনই কিনুন"), href="category-inner-garments.html"),
-    dict(img="p8", pos="50% 40%", eyebrow=("Arabian fragrance", "অ্যারাবিয়ান সুগন্ধি"), title="Scents of<br>a Golden Night",
-         text=("Oud, amber and rose, bottled like treasure.", "উদ, অ্যাম্বার আর গোলাপ, গুপ্তধনের মতো বোতলে।"),
-         cta=("DISCOVER PERFUMES", "পারফিউম দেখুন"), href="category-cosmetic.html"),
-    dict(img="p4", pos="50% 45%", eyebrow=("Secret nights", "সিক্রেট নাইটস"), title="Lace, Wrapped<br>in Gold",
-         text=("Elegant intimates in a gift box, with no name on the parcel.", "গিফট বক্সে এলিগ্যান্ট ইনার, পার্সেলে কোনো নাম থাকে না।"),
-         cta=("SHOP INTIMATES", "ইনার দেখুন"), href="category-inner-garments.html"),
+    dict(img="p8", pos="50% 40%", eyebrow=("Signature perfumes", "সিগনেচার পারফিউম"), title="Find Your<br>Signature Scent",
+         text=("Long-lasting perfumes for every moment.", "প্রতিটি মুহূর্তের জন্য দীর্ঘস্থায়ী পারফিউম।"),
+         cta=("SHOP PERFUMES", "পারফিউম দেখুন"), href="category-cosmetic.html"),
+    dict(img="p5", pos="50% 45%", eyebrow=("Beauty &amp; care", "বিউটি ও কেয়ার"), title="Glow Every<br>Day",
+         text=("Skin and hair care picks, 100% original.", "স্কিন ও হেয়ার কেয়ার, ১০০% অরিজিনাল।"),
+         cta=("SHOP BEAUTY", "বিউটি দেখুন"), href="category-cosmetic.html"),
 ]
 
-ARCH_FRAME = '<svg aria-hidden="true" class="absolute -inset-y-3 md:-inset-y-6 -left-4 md:-left-10 h-[calc(100%+24px)] md:h-[calc(100%+48px)] w-auto pointer-events-none" viewBox="0 0 300 420" preserveAspectRatio="xMinYMid meet" fill="none" stroke="#B8913F"><path d="M8 420V150Q8 52 150 8Q292 52 292 150V420" stroke-width="1.4" opacity=".55"/><path d="M22 420V156Q22 66 150 26Q278 66 278 156V420" stroke-width=".8" opacity=".4"/><path d="M150 8V-4" stroke-width="1.4" opacity=".55"/><path d="M150 -10l4 6-4 6-4-6z" fill="#B8913F" opacity=".7"/></svg>'
-PATTERN = '<svg aria-hidden="true" class="absolute inset-y-0 left-0 w-full md:w-1/2 h-full opacity-[.07] pointer-events-none"><defs><pattern id="hp" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M28 4l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" fill="none" stroke="#8A6420" stroke-width="1"/><rect x="18" y="18" width="20" height="20" transform="rotate(45 28 28)" fill="none" stroke="#8A6420" stroke-width=".8"/></pattern></defs><rect width="100%" height="100%" fill="url(#hp)"/></svg>'
-DIVIDER = '<div aria-hidden="true" class="flex items-center gap-2"><span class="w-10 h-px bg-gradient-to-r from-transparent to-[#B8913F]"></span><svg width="14" height="14" viewBox="0 0 20 20"><path d="M10 0l2.4 7.6L20 10l-7.6 2.4L10 20l-2.4-7.6L0 10l7.6-2.4z" fill="#B8913F"/></svg><span class="w-10 h-px bg-gradient-to-l from-transparent to-[#B8913F]"></span></div>'
 
 
 def hero_slider():
@@ -295,55 +275,31 @@ def hero_slider():
     for i, h in enumerate(HERO_SLIDES):
         load = 'fetchpriority="high"' if i == 0 else 'loading="lazy" decoding="async"'
         tag = "h1" if i == 0 else "h2"
-        slides.append(f'''<div class="relative shrink-0 w-full snap-start h-[230px] md:h-[600px] overflow-hidden bg-cream" role="group" aria-roledescription="slide" aria-label="{i + 1} of {len(HERO_SLIDES)}">
-<img src="assets/img/{h["img"]}.webp" srcset="assets/img/{h["img"]}-sm.webp 420w, assets/img/{h["img"]}.webp 800w" sizes="(min-width:768px) 65vw, 90vw" alt="" width="800" height="1000" {load} class="absolute right-0 top-0 h-full w-[88%] md:w-[66%] object-cover" style="object-position:{h["pos"]}">
-<div class="absolute inset-0 md:hidden" style="background:linear-gradient(90deg,#FBF6EC 0%,#FBF6EC 34%,rgba(251,246,236,.9) 52%,rgba(251,246,236,.35) 78%,rgba(251,246,236,0) 100%)"></div>
-<div class="absolute inset-0 hidden md:block" style="background:linear-gradient(90deg,#FBF6EC 0%,#FBF6EC 34%,rgba(251,246,236,.92) 44%,rgba(251,246,236,.45) 58%,rgba(251,246,236,0) 72%)"></div>
-<div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#FBF6EC]/70 to-transparent"></div>
-{PATTERN}
-<div class="absolute left-3 top-0 hidden md:block">{LANTERN}</div>
-<div class="relative h-full max-w-[1240px] mx-auto px-5 md:px-16 flex items-center">
-<div class="relative w-[62%] md:w-[40%] py-4 md:py-10 pl-1 md:pl-8 flex flex-col gap-1.5 md:gap-4">
-{ARCH_FRAME}
-<span class="relative font-script text-[18px] md:text-[38px] leading-none text-[#A27A2E]">{t(*h["eyebrow"])}</span>
-<{tag} class="relative font-serif font-semibold text-[24px] md:text-[60px] leading-[1.02] text-txt">{h["title"]}</{tag}>
-<div class="relative hidden md:block">{DIVIDER}</div>
-<p class="relative hidden md:block text-[13px] md:text-[16px] leading-relaxed text-[#5A4632] max-w-sm">{t(*h["text"])}</p>
-<a href="{h["href"]}" class="relative btn-gold self-start whitespace-nowrap rounded-full min-h-[36px] md:min-h-[44px] px-4 md:px-7 tracking-[.08em] md:tracking-[.12em] text-[11px] md:text-sm mt-1">{t(*h["cta"])}</a>
+        slides.append(f'''<div class="relative shrink-0 w-full snap-start h-[230px] md:h-[560px] overflow-hidden bg-ink" role="group" aria-roledescription="slide" aria-label="{i + 1} of {len(HERO_SLIDES)}">
+<img src="assets/img/{h["img"]}.webp" srcset="assets/img/{h["img"]}-sm.webp 420w, assets/img/{h["img"]}.webp 800w" sizes="(min-width:768px) 60vw, 90vw" alt="" width="800" height="1000" {load} class="absolute right-0 top-0 h-full w-[75%] md:w-[60%] object-cover" style="object-position:{h["pos"]}">
+<div class="absolute inset-0" style="background:linear-gradient(90deg,#16110C 0%,#16110C 30%,rgba(22,17,12,.85) 45%,rgba(22,17,12,.2) 75%,rgba(22,17,12,0) 100%)"></div>
+<div class="relative h-full max-w-[1240px] mx-auto px-5 md:px-12 flex items-center">
+<div class="w-[60%] md:w-[42%] flex flex-col gap-2 md:gap-4">
+<span class="text-[10px] md:text-[13px] font-semibold tracking-[.22em] uppercase text-gold">{t(*h["eyebrow"])}</span>
+<{tag} class="font-serif font-semibold text-[22px] md:text-[56px] leading-[1.08] text-white">{h["title"]}</{tag}>
+<p class="hidden md:block text-[16px] leading-relaxed text-[#D9CFC0] max-w-sm">{t(*h["text"])}</p>
+<a href="{h["href"]}" class="btn-gold self-start whitespace-nowrap rounded-full min-h-[34px] md:min-h-[48px] px-4 md:px-8 tracking-[.08em] text-[11px] md:text-sm mt-1">{t(*h["cta"])}</a>
 </div>
 </div>
 </div>''')
-    dots = "".join(f'<button class="h-2 rounded-full transition-all {"w-6 bg-goldd" if i == 0 else "w-2 bg-[#CDAE6E]"}" aria-label="Slide {i + 1}" data-dot="{i}"></button>' for i in range(len(HERO_SLIDES)))
+    dots = "".join(f'<button class="h-2 rounded-full transition-all {"w-6 bg-gold" if i == 0 else "w-2 bg-white/50"}" aria-label="Slide {i + 1}" data-dot="{i}"></button>' for i in range(len(HERO_SLIDES)))
     def arrow(d, lab, p):
         path = '<path d="M9 6l6 6-6 6"/>' if p == "1" else '<path d="M15 6l-6 6 6 6"/>'
-        return f'<button class="hidden md:grid absolute top-1/2 -translate-y-1/2 {d} w-12 h-12 rounded-full bg-white/90 border border-[#CDAE6E] text-goldd place-items-center shadow-soft z-10" aria-label="{lab}" data-slide="{p}">{svg(path, 20)}</button>'
-    return f'''<section class="relative mx-4 mt-3 md:mx-0 md:mt-0 rounded-3xl md:rounded-none overflow-hidden shadow-lift md:shadow-none" aria-roledescription="carousel" aria-label="Featured" data-slider>
+        return f'<button class="hidden md:grid absolute top-1/2 -translate-y-1/2 {d} w-12 h-12 rounded-full bg-white/15 backdrop-blur border border-white/30 text-white place-items-center shadow-soft z-10" aria-label="{lab}" data-slide="{p}">{svg(path, 20)}</button>'
+    return f'''<section class="relative mx-4 mt-3 md:mx-0 md:mt-0 rounded-2xl md:rounded-none overflow-hidden shadow-lift md:shadow-none" aria-roledescription="carousel" aria-label="Featured" data-slider>
 <div class="flex overflow-x-auto snap-x snap-mandatory no-sb" data-track>{"".join(slides)}</div>
 {arrow("left-5", "Previous slide", "-1")}{arrow("right-5", "Next slide", "1")}
 <div class="absolute bottom-2.5 md:bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">{dots}</div>
-<div class="absolute bottom-0 inset-x-0 gold-line hidden md:block"></div>
 </section>'''
 
 
 # ---------- pages ----------
 def page_index():
-    hero = f'''<section class="hidden md:block relative overflow-hidden bg-gradient-to-b from-cream to-[#F2E6CF]">
-<div class="absolute left-4 top-4 hidden md:block">{LANTERN}</div>
-<div class="absolute right-8 top-0 hidden md:block">{LANTERN}</div>
-<div class="absolute right-24 -bottom-3 hidden lg:block">{ARCH}</div>
-<div class="relative max-w-[1240px] mx-auto px-5 md:px-6 py-10 md:py-16 flex flex-col md:flex-row items-center gap-10">
-<div class="md:w-1/2 md:pl-14 flex flex-col gap-4 text-center md:text-left items-center md:items-start">
-<span class="font-script text-[32px] md:text-[40px] text-[#A27A2E] leading-none">{t("Arabian Nights Collection", "অ্যারাবিয়ান নাইটস কালেকশন")}</span>
-<h1 class="font-serif font-semibold text-[44px] md:text-[64px] leading-[1.05] text-txt">Secret Nights,<br>Golden Moments</h1>
-<p class="text-[16px] leading-relaxed text-[#5A4632] max-w-md">{t("Soft lace, gentle care and gold details, delivered privately to your door.", "নরম লেস, যত্নের পণ্য আর সোনালি ছোঁয়া, গোপনে পৌঁছে যাবে আপনার দরজায়।")}</p>
-<a href="category-inner-garments.html" class="btn-gold mt-2">{t("SHOP NOW", "এখনই কিনুন")}</a>
-</div>
-<div class="md:w-1/2 relative h-[360px] md:h-[440px] w-full max-w-[460px]">
-<div class="absolute left-[4%] top-0 w-[56%] bg-white p-2.5 pb-8 shadow-lift -rotate-[4deg]"><img src="assets/img/p8.webp" alt="Rose Heer perfume" width="800" height="993" fetchpriority="high" class="w-full aspect-[4/5] object-cover"></div>
-<div class="absolute right-[2%] top-[22%] w-[50%] bg-white p-2.5 pb-7 shadow-lift rotate-[5deg]"><img src="assets/img/p3-sm.webp" alt="Lilac lace set" width="420" height="530" class="w-full aspect-[4/5] object-cover"></div>
-</div>
-</div>
-</section>'''
     mhero = f'''<div class="md:hidden px-4 pt-3" id="search">
 <form class="flex gap-2" onsubmit="event.preventDefault()" role="search"><label for="q" class="sr-only">Search</label>
 <div class="flex-1 flex items-center gap-2 bg-white border border-line rounded-full px-4 min-h-[46px] text-mute">{svg(I_SEARCH, 18)}<input id="q" type="search" placeholder="Search products…" class="flex-1 min-w-0 bg-transparent outline-none text-[15px] text-txt"></div>
@@ -351,7 +307,7 @@ def page_index():
 </div>
 {hero_slider()}
 <div class="md:hidden px-4">
-<div class="mt-5 flex items-baseline justify-between"><h2 class="font-serif text-[22px] font-semibold">{t("Shop by Category", "ক্যাটাগরি")}</h2><a href="#" data-menu-open class="text-[12px] text-goldd">{t("View all", "সব দেখুন")}</a></div>
+<div class="mt-5 flex items-baseline justify-between"><h2 class="text-[18px] font-semibold">{t("Shop by Category", "ক্যাটাগরি")}</h2><a href="#" data-menu-open class="text-[12px] text-goldd">{t("View all", "সব দেখুন")}</a></div>
 <div class="grid grid-cols-5 gap-2 pt-3">{mcat_cards()}</div>
 </div>'''
     cats = f'<section class="hidden md:block max-w-[1160px] mx-auto px-4 md:px-6 pt-10 pb-4"><h2 class="sr-only">{t("Categories", "ক্যাটাগরি")}</h2><div class="flex gap-3 overflow-x-auto snap-x pb-2 -mx-4 px-4 lg:mx-0 lg:px-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible">{cat_cards()}</div></section>'
@@ -414,12 +370,12 @@ def page_product(p):
 <button class="btn-ink flex-1" data-add="{p["id"]}" data-with-qty>{t("ADD TO BAG", "ব্যাগে যোগ করুন")}</button>
 </div>
 <a href="checkout.html" class="btn-gold" data-buy="{p["id"]}">{t("BUY NOW · CASH ON DELIVERY", "এখনই কিনুন · ক্যাশ অন ডেলিভারি")}</a>
-<ul class="text-[13px] text-mute grid gap-1 mt-2"><li>✦ {t("Discreet packaging", "গোপন প্যাকেজিং")}</li><li>✦ {t("Delivery in 1–3 days in Dhaka, 3–5 days outside", "ঢাকায় ১–৩ দিন, ঢাকার বাইরে ৩–৫ দিনে ডেলিভারি")}</li><li>✦ {t("Pay by cash on delivery or SSLCommerz", "ক্যাশ অন ডেলিভারি বা SSLCommerz দিয়ে পেমেন্ট")}</li></ul>
+<ul class="text-[13px] text-mute grid gap-1 mt-2"><li>✓ {t("Discreet packaging", "গোপন প্যাকেজিং")}</li><li>✓ {t("Delivery in 1–3 days in Dhaka, 3–5 days outside", "ঢাকায় ১–৩ দিন, ঢাকার বাইরে ৩–৫ দিনে ডেলিভারি")}</li><li>✓ {t("Pay by cash on delivery or SSLCommerz", "ক্যাশ অন ডেলিভারি বা SSLCommerz দিয়ে পেমেন্ট")}</li></ul>
 </div>
 </section>
 <section id="together" class="max-w-[1160px] mx-auto px-4 md:px-6 py-8">
 <div class="rounded-2xl bg-sand p-5 md:p-8 grid md:grid-cols-[1fr_320px] gap-6 items-start">
-<div><span class="font-script text-[28px] text-[#A27A2E]">{t("Complete the moment", "মুহূর্তটি পূর্ণ করুন")}</span>
+<div><span class="text-[11px] md:text-[12px] font-semibold tracking-[.2em] uppercase text-goldd">{t("Complete the moment", "মুহূর্তটি পূর্ণ করুন")}</span>
 <h2 class="font-serif font-semibold text-3xl mb-4">{t("Frequently bought together", "একসাথে বেশি কেনা হয়")}</h2>
 <div class="grid gap-2">{together}</div></div>
 <div class="bg-white rounded-xl border border-line p-5 flex flex-col gap-3">
