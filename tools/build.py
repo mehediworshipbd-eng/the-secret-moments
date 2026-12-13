@@ -19,13 +19,55 @@ CATS = [
 ]
 CAT = {c[0]: c for c in CATS}
 
-SUBCATS = {
-    "health-care": ["General", "Slimming Product", "Personal Lubricant", "Secret Care", "Condom / Contraceptive", "Breast Care", "Emergency Pill", "Pregnancy Strip", "Female Hygiene Care", "Personal Toy"],
-    "inner-garments": ["Bras", "Panties", "Push Up", "Lace", "Strapless / Convertible", "Full Cover", "Balconette / Demi", "Wireless", "Thong / G-String", "Bikini", "Seamless"],
-    "cosmetic": ["Eye Makeup", "Face Makeup", "Lips", "Brushes", "Fragrance", "Skin Care", "Bath & Body", "Hair Care", "Grooming Tools"],
-    "jewelry": ["Pendants", "Earrings", "Rings", "Mangalsutra", "Bangles & Bracelets", "Necklaces", "Occasional"],
-    "pets-food": ["Cat Food", "Dog Food", "Treats"],
+# Full category tree from the client's "Product Categories" doc: {main: [(group, [sub, ...]), ...]}
+TREE = {
+    "health-care": [("Health Care", ["General", "Slimming Product", "Personal Lubricant", "Secret Care", "Condom / Contraceptive", "Breast Care", "Emergency Pill", "Pregnancy Strip", "Female Hygiene Care", "Personal Toy"])],
+    "inner-garments": [
+        ("Bras", ["T-Shirt", "Push Up", "Lace", "Strapless / Convertible", "Full Cover", "Balconette / Demi", "Wireless"]),
+        ("Panties", ["Thong / G-String", "Bikini", "Lace", "Seamless", "Brief / Hipster", "Boy Shorts"]),
+        ("Nightwear", ["Baby Dolls", "Pajamas", "Short Nightdress", "Nightwear Sets", "Long Nightdress", "Shorts", "Lace", "Wraps / Gowns", "Sleep Shirt", "Camis / Tanks / Tops", "Cotton", "Leggings"]),
+        ("Swim", ["Two Piece Bikini", "One Piece Swimsuit", "Two Piece Tankini", "Skirted Swimsuit", "Sarong / Cover-Ups", "Beachwear"]),
+        ("Shape", ["Tummy Tucker", "Corset", "Hip & Thigh Cover"]),
+    ],
+    "cosmetic": [
+        ("Eye Makeup", ["Eye Shadow", "Eyeliner", "Eyebrows", "Mascara", "Concealers & Primer"]),
+        ("Face Makeup", ["Foundation", "Blush", "Concealers", "Primer", "Bronzer"]),
+        ("Lips", ["Lipstick", "Lip Gloss & Lip Lacquer", "Lip Liner"]),
+        ("Brushes", ["Face Brushes", "Eye Brushes", "Blending Brushes"]),
+        ("Health & Beauty", ["Health Products"]),
+        ("Fragrance", ["Deodorants & Anti-perspirants", "Perfumes"]),
+        ("Skin Care", ["Day Cream", "Night Cream"]),
+        ("Bath & Body", ["Shampoo & Conditioner", "Beauty Soap", "Face Wash", "Shower Gel"]),
+        ("Hair Care", ["Dry Shampoo", "Hair Color", "Hair Dryers", "Hair Straightener", "Hair Spray", "Hair Styling Mousse", "Hair Oil"]),
+        ("Grooming Tools", ["Electric & Nose", "Electric Shaver & Trimmer", "Men's Care"]),
+    ],
+    "jewelry": [("Artificial & Fashion", ["Pendants", "Earrings", "Rings", "Mangalsutra", "Bangles & Bracelets", "Necklaces", "Occasional"])],
+    "pets-food": [("Pets Food", ["Birds", "Cats", "Dogs", "Fish", "Pet Food", "Small Animals"])],
 }
+SUBCATS = {k: [g for g, _ in v] if len(v) > 1 else v[0][1] for k, v in TREE.items()}
+
+
+def esc(x):
+    return x.replace("&", "&amp;")
+
+
+def mega(slug):
+    cols = "".join(f'<div class="break-inside-avoid mb-5"><a href="category-{slug}.html" class="block text-[13px] font-semibold tracking-[.12em] uppercase text-goldd mb-2">{esc(g)}</a>'
+                   + "".join(f'<a href="category-{slug}.html" class="block py-1 text-[14px] text-txt hover:text-goldd">{esc(x)}</a>' for x in subs) + '</div>'
+                   for g, subs in TREE[slug])
+    n = len(TREE[slug])
+    cc = "columns-4" if n > 4 else ("columns-3" if n > 1 else "columns-3")
+    if n == 1:
+        g, subs = TREE[slug][0]
+        cols = f'<div class="text-[13px] font-semibold tracking-[.12em] uppercase text-goldd mb-2">{esc(g)}</div>' + "".join(f'<a href="category-{slug}.html" class="block py-1 text-[14px] text-txt hover:text-goldd">{esc(x)}</a>' for x in subs)
+    img = f'<a href="category-{slug}.html" class="shrink-0 w-[220px]"><img src="assets/img/cat-{slug}.webp" alt="" width="480" height="480" loading="lazy" class="w-full aspect-square object-cover rounded-2xl border border-gold"></a>'
+    return f'<div class="absolute left-0 right-0 top-full hidden group-hover:block group-focus-within:block bg-white border-t border-gold shadow-lift"><div class="max-w-[1240px] mx-auto px-6 py-7 flex gap-10"><div class="flex-1 {cc} gap-8">{cols}</div>{img}</div></div>'
+
+
+def mobile_tree(slug, en, bn):
+    inner = "".join(f'<div class="pl-3 py-1"><div class="text-[12px] tracking-[.12em] uppercase text-gold mt-2 mb-1">{esc(g)}</div>' + "".join(f'<a href="category-{slug}.html" class="block py-1.5 text-[14px] text-[#E8DCC4]">{esc(x)}</a>' for x in subs) + '</div>' for g, subs in TREE[slug])
+    return f'<details class="border-b border-[#2E2418]"><summary class="py-3 text-goldl flex justify-between items-center cursor-pointer list-none">{t(en, bn)}<span class="text-gold">+</span></summary>{inner}<a href="category-{slug}.html" class="block pl-3 py-2 text-[13px] text-gold">{t("View all", "সব দেখুন")} →</a></details>'
+
 
 # Demo products (sample names and prices for the client preview)
 PRODUCTS = [
@@ -117,7 +159,7 @@ def head(title, desc, canonical):
 
 
 def header():
-    nav = "".join(f'<a href="category-{c[0]}.html" class="text-goldl hover:text-[#F9E380]">{t(c[1], c[2])}</a>' for c in CATS)
+    nav = "".join(f'<div class="group"><a href="category-{c[0]}.html" class="inline-block py-3 text-goldl hover:text-[#F9E380]">{t(c[1], c[2])}</a>{mega(c[0])}</div>' for c in CATS)
     return f'''<div class="bg-sand text-[11px] md:text-[12px] text-[#5A4632] py-1.5 md:py-2 px-4 flex flex-wrap justify-center gap-x-8 gap-y-1">
 <span>{t("Discreet packaging, always", "সবসময় গোপন প্যাকেজিং")}</span>
 <span class="hidden sm:inline">{t("Cash on delivery all over Bangladesh", "সারা বাংলাদেশে ক্যাশ অন ডেলিভারি")}</span>
@@ -127,7 +169,7 @@ def header():
 <div class="max-w-[1240px] mx-auto px-3 md:px-6 py-2 flex items-center gap-3">
 <div class="md:flex-1 flex items-center gap-2">
 <button class="md:hidden w-10 h-11 grid place-items-center text-goldl" aria-label="Open menu" data-menu-open>{svg(I_MENU)}</button>
-<nav class="hidden md:flex flex-wrap gap-x-6 gap-y-1 text-[14px]" aria-label="Main">{nav}</nav>
+<nav class="hidden md:flex flex-wrap gap-x-6 text-[14px]" aria-label="Main">{nav}</nav>
 </div>
 <a href="index.html" aria-label="{SITE} home" class="shrink-0 mr-auto md:mr-0"><img src="assets/img/logo.svg" alt="{SITE}" width="134" height="76" class="h-[54px] md:h-[74px] w-auto"></a>
 <div class="md:flex-1 flex justify-end items-center">
@@ -139,7 +181,7 @@ def header():
 </div>
 <div class="gold-line"></div>
 <div class="md:hidden hidden bg-ink border-t border-[#3A2A17] px-4 pb-4" data-menu>
-<nav class="flex flex-col text-[15px]" aria-label="Mobile">{"".join(f'<a href="category-{c[0]}.html" class="py-3 border-b border-[#2E2418] text-goldl">{t(c[1], c[2])}</a>' for c in CATS)}<a href="cart.html" class="py-3 border-b border-[#2E2418] text-goldl">{t("My bag", "আমার ব্যাগ")}</a><button class="py-3 text-left text-goldl" data-lang-toggle>বাংলা | English</button></nav>
+<nav class="flex flex-col text-[15px]" aria-label="Mobile">{"".join(mobile_tree(c[0], c[1], c[2]) for c in CATS)}<a href="cart.html" class="py-3 border-b border-[#2E2418] text-goldl">{t("My bag", "আমার ব্যাগ")}</a><button class="py-3 text-left text-goldl" data-lang-toggle>বাংলা | English</button></nav>
 </div>
 </header>
 <main id="main">
@@ -318,18 +360,20 @@ def page_index():
 def page_category(slug):
     _, en, bn, key = CAT[slug]
     items = [p for p in PRODUCTS if p["cat"] == slug]
-    chips = "".join(f'<a href="#" class="shrink-0 px-4 min-h-[40px] inline-flex items-center rounded-full border border-line text-[13px] text-txt bg-white">{s}</a>' for s in SUBCATS[slug])
+    chips = "".join(f'<a href="#" class="shrink-0 px-4 min-h-[40px] inline-flex items-center rounded-full border border-line text-[13px] text-txt bg-white hover:border-gold">{esc(x)}</a>' for x in SUBCATS[slug])
+    groups = "" if len(TREE[slug]) == 1 else '<div class="max-w-[1160px] mx-auto px-4 md:px-6 pb-2 grid grid-cols-2 md:grid-cols-5 gap-x-6 gap-y-4">' + "".join(f'<div><div class="text-[12px] font-semibold tracking-[.12em] uppercase text-goldd mb-1">{esc(g)}</div>' + "".join(f'<a href="#" class="block py-0.5 text-[13px] text-txt">{esc(x)}</a>' for x in subs) + '</div>' for g, subs in TREE[slug]) + '</div>'
     if items:
         grid = f'<div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">{"".join(product_card(p, lazy=i > 3) for i, p in enumerate(items))}</div>'
     else:
         grid = f'<div class="text-center py-16 bg-sand rounded-2xl"><div class="flex justify-center mb-4">{badge(key, 9, 80)}</div><p class="font-serif text-2xl">{t("New products arriving soon", "শীঘ্রই নতুন পণ্য আসছে")}</p><p class="text-mute text-sm mt-2">{t("Products will be added from the dashboard.", "ড্যাশবোর্ড থেকে পণ্য যোগ করা হবে।")}</p></div>'
     body = f'''<section class="bg-gradient-to-b from-cream to-white">
 <div class="max-w-[1160px] mx-auto px-4 md:px-6 pt-8 pb-6 flex items-center gap-5">
-<div class="shrink-0 hidden sm:block">{badge(key, 8, 70)}</div>
+<img src="assets/img/cat-{slug}.webp" alt="" width="80" height="80" class="shrink-0 w-16 h-16 md:w-20 md:h-20 rounded-2xl object-cover border border-gold">
 <div><nav class="text-[12px] text-mute mb-1" aria-label="Breadcrumb"><a href="index.html" class="text-mute">{t("Home", "হোম")}</a> / {en}</nav>
 <h1 class="font-serif font-semibold text-4xl md:text-5xl">{t(en, bn)}</h1></div>
 </div>
-<div class="max-w-[1160px] mx-auto px-4 md:px-6 pb-4 flex gap-2 overflow-x-auto">{chips}</div>
+<div class="max-w-[1160px] mx-auto px-4 md:px-6 pb-4 flex gap-2 overflow-x-auto no-sb">{chips}</div>
+{groups}
 </section>
 <section class="max-w-[1160px] mx-auto px-4 md:px-6 py-8">{grid}</section>'''
     return head(f"{en} | {SITE}", f"Shop {en} at {SITE}: premium quality, discreet packaging, cash on delivery in Bangladesh.", f"category-{slug}.html") + header() + body + footer()
@@ -441,7 +485,14 @@ def write(name, html):
         f.write(html)
 
 
+def write_tree():
+    out = [{"slug": c[0], "name": c[1], "name_bn": c[2], "groups": [{"name": g, "children": subs} for g, subs in TREE[c[0]]]} for c in CATS]
+    with open(os.path.join(ROOT, "assets/js/categories.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+
+
 def main():
+    write_tree()
     write("index.html", page_index())
     for c in CATS:
         write(f"category-{c[0]}.html", page_category(c[0]))

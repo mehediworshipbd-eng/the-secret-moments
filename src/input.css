@@ -19,3 +19,4 @@
   .h-sec { @apply font-semibold text-[22px] md:text-3xl tracking-tight text-txt; }
 }
 @layer utilities { .no-sb{scrollbar-width:none} .no-sb::-webkit-scrollbar{display:none} }
+summary::-webkit-details-marker{display:none}
