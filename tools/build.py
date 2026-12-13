@@ -280,7 +280,7 @@ def hero_slider():
         h = HERO_SLIDES[i]
         load = 'fetchpriority="high"' if (k == 1) else 'loading="lazy" decoding="async"'
         extra = ' aria-hidden="true" tabindex="-1" data-clone' if clone else f' role="group" aria-roledescription="slide" aria-label="{i + 1} of {n}"'
-        slides.append(f'<a href="{h["href"]}" class="shrink-0 snap-center w-[88%] md:w-[80%] max-w-[1180px] block rounded-2xl md:rounded-3xl overflow-hidden shadow-lift bg-tile" data-s{extra}>'
+        slides.append(f'<a href="{h["href"]}" class="shrink-0 snap-center w-[88%] md:w-[80%] max-w-[1180px] block rounded-2xl md:rounded-3xl overflow-hidden" data-s{extra}>'
                       f'<img src="assets/img/{h["img"]}.webp" srcset="assets/img/{h["img"]}-sm.webp 1000w, assets/img/{h["img"]}.webp 1672w" sizes="(min-width:768px) 80vw, 88vw" alt="{"" if clone else h["alt"]}" width="1672" height="941" {load} class="w-full aspect-[1672/941] object-cover"></a>')
     dots = "".join(f'<button class="h-2 rounded-full transition-all {"w-6 bg-goldd" if i == 0 else "w-2 bg-[#CDAE6E]"}" aria-label="Slide {i + 1}" data-dot="{i}"></button>' for i in range(n))
 
@@ -289,7 +289,7 @@ def hero_slider():
         return f'<button class="absolute top-1/2 -translate-y-1/2 {d} w-8 h-8 md:w-12 md:h-12 rounded-full bg-white text-txt grid place-items-center shadow-soft z-10" aria-label="{lab}" data-slide="{p}">{svg(path, 18)}</button>'
     return f'''<section class="relative pt-3 md:pt-6" aria-roledescription="carousel" aria-label="Featured" data-slider>
 <div class="relative">
-<div class="flex gap-2.5 md:gap-5 overflow-x-auto snap-x snap-mandatory no-sb px-[6%] md:px-[10%] py-2" data-track>{"".join(slides)}</div>
+<div class="flex gap-2.5 md:gap-5 overflow-x-auto snap-x snap-mandatory no-sb px-[6%] md:px-[10%]" data-track>{"".join(slides)}</div>
 {arrow("left-1 md:left-[4%]", "Previous slide", "-1")}{arrow("right-1 md:right-[4%]", "Next slide", "1")}
 </div>
 <div class="flex justify-center gap-2 mt-2 md:mt-3">{dots}</div>
