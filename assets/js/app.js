@@ -199,6 +199,11 @@
     play();
   });
 
+  var gate = $('[data-agegate]');
+  if (gate && localStorage.getItem('tsm_age18') !== '1') {
+    gate.classList.remove('hidden');
+    $('[data-age-yes]', gate).addEventListener('click', function () { localStorage.setItem('tsm_age18', '1'); gate.classList.add('hidden'); });
+  }
   updateCount();
   if (lang === 'bn') applyLang();
 })();

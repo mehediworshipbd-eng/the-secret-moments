@@ -9,6 +9,7 @@ module.exports = {
       },
       fontFamily: {
         serif: ['Jost', '"Hind Siliguri"', 'system-ui', 'sans-serif'],
+        display: ['"Playfair Display"', 'Georgia', 'serif'],
         sans: ['Jost', '"Hind Siliguri"', 'system-ui', 'sans-serif'],
       },
       boxShadow: { soft: '0 14px 30px rgba(120,90,40,.10)', lift: '0 18px 40px rgba(90,60,20,.20)' },

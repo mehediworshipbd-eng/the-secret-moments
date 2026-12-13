@@ -107,7 +107,7 @@ def head(title, desc, canonical):
 <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Hind+Siliguri:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Hind+Siliguri:wght@400;600&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
 <script defer src="assets/js/app.js"></script>
 </head>
@@ -178,6 +178,15 @@ def footer():
 <a href="cart.html" class="relative flex flex-col items-center gap-0.5 py-2 text-mute" data-tab="cart">{svg(I_BAG)}<span data-cart-count class="absolute top-1 left-1/2 ml-1 min-w-[17px] h-[17px] px-1 rounded-full bg-[#B3261E] text-white text-[10px] grid place-items-center">0</span>{t("Cart", "কার্ট")}</a>
 <a href="#" class="flex flex-col items-center gap-0.5 py-2 text-mute">{svg(I_USER)}{t("Account", "অ্যাকাউন্ট")}</a>
 </nav>
+<div data-agegate class="hidden fixed inset-0 z-[60] bg-[#16110C]/80 backdrop-blur-sm grid place-items-center p-5" role="dialog" aria-modal="true" aria-labelledby="ag-t">
+<div class="bg-cream rounded-2xl max-w-sm w-full p-7 text-center shadow-lift">
+<img src="assets/img/logo-light.svg" alt="{SITE}" width="160" height="91" class="w-[160px] h-auto mx-auto">
+<div class="mx-auto mt-4 w-14 h-14 rounded-full bg-ink text-goldl grid place-items-center font-semibold text-lg">18+</div>
+<h2 id="ag-t" class="mt-3 text-xl font-semibold">{t("Adults only", "শুধুমাত্র প্রাপ্তবয়স্কদের জন্য")}</h2>
+<p class="text-[14px] text-mute mt-1">{t("This website has adult products. Please confirm you are 18 or older.", "এই ওয়েবসাইটে প্রাপ্তবয়স্কদের পণ্য আছে। দয়া করে নিশ্চিত করুন আপনার বয়স ১৮ বা তার বেশি।")}</p>
+<div class="mt-5 grid gap-2"><button class="btn-gold" data-age-yes>{t("I AM 18 OR OLDER", "আমার বয়স ১৮+")}</button><a href="https://www.google.com" class="btn-ink" rel="nofollow">{t("I am under 18", "আমার বয়স ১৮ এর কম")}</a></div>
+</div>
+</div>
 <div data-toast class="fixed left-1/2 -translate-x-1/2 bottom-24 md:bottom-8 z-50 bg-ink text-goldl px-5 py-3 rounded-full shadow-lift text-sm opacity-0 pointer-events-none transition-opacity"></div>
 </body>
 </html>
@@ -256,18 +265,30 @@ def secret_box():
 </section>'''
 
 
-HERO_SLIDES = [
-    dict(img="p3", pos="50% 30%", eyebrow=("New season", "নতুন কালেকশন"), title="Comfort That<br>Feels Premium",
-         text=("Soft lace intimates, delivered privately to your door.", "নরম লেস ইনার, গোপনে পৌঁছে যাবে আপনার দরজায়।"),
-         cta=("SHOP NOW", "এখনই কিনুন"), href="category-inner-garments.html"),
-    dict(img="p8", pos="50% 40%", eyebrow=("Signature perfumes", "সিগনেচার পারফিউম"), title="Find Your<br>Signature Scent",
-         text=("Long-lasting perfumes for every moment.", "প্রতিটি মুহূর্তের জন্য দীর্ঘস্থায়ী পারফিউম।"),
-         cta=("SHOP PERFUMES", "পারফিউম দেখুন"), href="category-cosmetic.html"),
-    dict(img="p5", pos="50% 45%", eyebrow=("Beauty &amp; care", "বিউটি ও কেয়ার"), title="Glow Every<br>Day",
-         text=("Skin and hair care picks, 100% original.", "স্কিন ও হেয়ার কেয়ার, ১০০% অরিজিনাল।"),
-         cta=("SHOP BEAUTY", "বিউটি দেখুন"), href="category-cosmetic.html"),
-]
+FEAT_ICONS = {
+    "shield": '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    "feather": '<path d="M20 4C11 4 6 10 6 18"/><path d="M6 18l-2 2"/><path d="M10 14h5M8 10h7c2-2 4-4 5-6"/>',
+    "lock": '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+    "drop": '<path d="M12 3c3 4.5 6 8 6 11a6 6 0 0 1-12 0c0-3 3-6.5 6-11z"/>',
+    "gem": '<path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 16 3-16"/>',
+    "heart": '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    "clock": '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+}
 
+HERO_SLIDES = [
+    dict(img="bn-durex", pos="30% 40%", eyebrow=("Premium protection", "প্রিমিয়াম প্রোটেকশন"), title='Durex <span class="text-[#1F3FA8]">Condoms</span>',
+         text=("Be safe. Be confident. 100% original, delivered discreetly.", "নিরাপদ থাকুন, আত্মবিশ্বাসী থাকুন। ১০০% অরিজিনাল, গোপনে ডেলিভারি।"),
+         feats=[("shield", "Trusted protection", "নির্ভরযোগ্য সুরক্ষা"), ("feather", "Ultra comfort", "আল্ট্রা কমফোর্ট"), ("lock", "Discreet packaging", "গোপন প্যাকেজিং")],
+         cta=("SHOP NOW", "এখনই কিনুন"), href="category-health-care.html"),
+    dict(img="bn-night", pos="35% 30%", eyebrow=("Premium", "প্রিমিয়াম"), title='<span class="text-[#7A1424]">Nightwear</span>',
+         text=("Sleep in style. Wake in confidence.", "স্টাইলে ঘুমান, আত্মবিশ্বাসে জাগুন।"),
+         feats=[("feather", "Ultra soft fabric", "নরম ফ্যাব্রিক"), ("gem", "Premium quality", "প্রিমিয়াম কোয়ালিটি"), ("heart", "Feel confident", "আত্মবিশ্বাস")],
+         cta=("SHOP NIGHTWEAR", "নাইটওয়্যার দেখুন"), href="category-inner-garments.html"),
+    dict(img="bn-lube", pos="30% 40%", eyebrow=("Personal care", "পার্সোনাল কেয়ার"), title='Personal <span class="text-goldd">Lubricant</span>',
+         text=("More comfort. More pleasure. Skin safe and pH balanced.", "আরও আরাম, আরও আনন্দ। স্কিন সেফ, pH ব্যালান্সড।"),
+         feats=[("drop", "Ultra smooth", "আল্ট্রা স্মুথ"), ("shield", "Skin safe", "স্কিন সেফ"), ("clock", "Long lasting", "দীর্ঘস্থায়ী")],
+         cta=("SHOP NOW", "এখনই কিনুন"), href="category-health-care.html"),
+]
 
 
 def hero_slider():
@@ -275,22 +296,25 @@ def hero_slider():
     for i, h in enumerate(HERO_SLIDES):
         load = 'fetchpriority="high"' if i == 0 else 'loading="lazy" decoding="async"'
         tag = "h1" if i == 0 else "h2"
-        slides.append(f'''<div class="relative shrink-0 w-full snap-start h-[230px] md:h-[560px] overflow-hidden bg-ink" role="group" aria-roledescription="slide" aria-label="{i + 1} of {len(HERO_SLIDES)}">
-<img src="assets/img/{h["img"]}.webp" srcset="assets/img/{h["img"]}-sm.webp 420w, assets/img/{h["img"]}.webp 800w" sizes="(min-width:768px) 60vw, 90vw" alt="" width="800" height="1000" {load} class="absolute right-0 top-0 h-full w-[75%] md:w-[60%] object-cover" style="object-position:{h["pos"]}">
-<div class="absolute inset-0" style="background:linear-gradient(90deg,#16110C 0%,#16110C 30%,rgba(22,17,12,.85) 45%,rgba(22,17,12,.2) 75%,rgba(22,17,12,0) 100%)"></div>
-<div class="relative h-full max-w-[1240px] mx-auto px-5 md:px-12 flex items-center">
-<div class="w-[60%] md:w-[42%] flex flex-col gap-2 md:gap-4">
-<span class="text-[10px] md:text-[13px] font-semibold tracking-[.22em] uppercase text-gold">{t(*h["eyebrow"])}</span>
-<{tag} class="font-serif font-semibold text-[22px] md:text-[56px] leading-[1.08] text-white">{h["title"]}</{tag}>
-<p class="hidden md:block text-[16px] leading-relaxed text-[#D9CFC0] max-w-sm">{t(*h["text"])}</p>
-<a href="{h["href"]}" class="btn-gold self-start whitespace-nowrap rounded-full min-h-[34px] md:min-h-[48px] px-4 md:px-8 tracking-[.08em] text-[11px] md:text-sm mt-1">{t(*h["cta"])}</a>
+        feats = "".join(f'<div class="flex flex-col items-center gap-1.5 text-center w-[92px]"><span class="w-12 h-12 rounded-full border border-gold bg-white/60 grid place-items-center text-goldd">{svg(FEAT_ICONS[k], 22, 1.6)}</span><span class="text-[12px] leading-tight text-txt">{t(en, bn)}</span></div>' for k, en, bn in h["feats"])
+        slides.append(f'''<div class="relative shrink-0 w-full snap-start h-[230px] md:h-[540px] lg:h-[600px] overflow-hidden bg-[#F6ECDC]" role="group" aria-roledescription="slide" aria-label="{i + 1} of {len(HERO_SLIDES)}">
+<img src="assets/img/{h["img"]}.webp" srcset="assets/img/{h["img"]}-sm.webp 900w, assets/img/{h["img"]}.webp 1190w" sizes="(min-width:768px) 70vw, 100vw" alt="" width="1190" height="941" {load} class="absolute left-0 top-0 h-full w-[84%] md:w-[74%] object-cover" style="object-position:{h["pos"]}">
+<div class="absolute inset-0 md:hidden" style="background:linear-gradient(270deg,#F6ECDC 0%,#F6ECDC 18%,rgba(246,236,220,.85) 32%,rgba(246,236,220,0) 52%)"></div><div class="absolute inset-0 hidden md:block" style="background:linear-gradient(270deg,#F6ECDC 0%,#F6ECDC 26%,rgba(246,236,220,.9) 32%,rgba(246,236,220,0) 44%)"></div>
+<div class="relative h-full max-w-[1280px] mx-auto px-4 md:px-12 flex items-center justify-end">
+<div class="w-[40%] md:w-[38%] flex flex-col items-center text-center gap-1.5 md:gap-4">
+<span class="flex items-center gap-2 md:gap-3 font-display italic text-[13px] md:text-[30px] text-txt"><span class="hidden md:block w-14 h-px bg-gold"></span>{t(*h["eyebrow"])}<span class="hidden md:block w-14 h-px bg-gold"></span></span>
+<{tag} class="font-display font-bold text-[21px] md:text-[56px] lg:text-[66px] leading-[1] text-txt">{h["title"]}</{tag}>
+<p class="hidden md:block font-display italic text-[22px] leading-snug text-txt">{t(*h["text"])}</p>
+<span class="hidden md:block w-56 h-[2px] rounded-full bg-gradient-to-r from-transparent via-goldd to-transparent"></span>
+<div class="hidden md:flex gap-4 justify-center">{feats}</div>
+<a href="{h["href"]}" class="btn-gold whitespace-nowrap min-h-[32px] md:min-h-[52px] px-4 md:px-9 tracking-[.06em] text-[11px] md:text-[16px] md:mt-1">{t(*h["cta"])} →</a>
 </div>
 </div>
 </div>''')
-    dots = "".join(f'<button class="h-2 rounded-full transition-all {"w-6 bg-gold" if i == 0 else "w-2 bg-white/50"}" aria-label="Slide {i + 1}" data-dot="{i}"></button>' for i in range(len(HERO_SLIDES)))
+    dots = "".join(f'<button class="h-2 rounded-full transition-all {"w-6 bg-goldd" if i == 0 else "w-2 bg-[#CDAE6E]"}" aria-label="Slide {i + 1}" data-dot="{i}"></button>' for i in range(len(HERO_SLIDES)))
     def arrow(d, lab, p):
         path = '<path d="M9 6l6 6-6 6"/>' if p == "1" else '<path d="M15 6l-6 6 6 6"/>'
-        return f'<button class="hidden md:grid absolute top-1/2 -translate-y-1/2 {d} w-12 h-12 rounded-full bg-white/15 backdrop-blur border border-white/30 text-white place-items-center shadow-soft z-10" aria-label="{lab}" data-slide="{p}">{svg(path, 20)}</button>'
+        return f'<button class="hidden md:grid absolute top-1/2 -translate-y-1/2 {d} w-12 h-12 rounded-full bg-white/80 border border-[#CDAE6E] text-goldd place-items-center shadow-soft z-10" aria-label="{lab}" data-slide="{p}">{svg(path, 20)}</button>'
     return f'''<section class="relative mx-4 mt-3 md:mx-0 md:mt-0 rounded-2xl md:rounded-none overflow-hidden shadow-lift md:shadow-none" aria-roledescription="carousel" aria-label="Featured" data-slider>
 <div class="flex overflow-x-auto snap-x snap-mandatory no-sb" data-track>{"".join(slides)}</div>
 {arrow("left-5", "Previous slide", "-1")}{arrow("right-5", "Next slide", "1")}
