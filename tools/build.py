@@ -265,62 +265,35 @@ def secret_box():
 </section>'''
 
 
-FEAT_ICONS = {
-    "shield": '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
-    "feather": '<path d="M20 4C11 4 6 10 6 18"/><path d="M6 18l-2 2"/><path d="M10 14h5M8 10h7c2-2 4-4 5-6"/>',
-    "lock": '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
-    "drop": '<path d="M12 3c3 4.5 6 8 6 11a6 6 0 0 1-12 0c0-3 3-6.5 6-11z"/>',
-    "gem": '<path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 16 3-16"/>',
-    "heart": '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
-    "clock": '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
-}
-
 HERO_SLIDES = [
-    dict(img="bn-durex", pos="30% 40%", eyebrow=("Premium protection", "প্রিমিয়াম প্রোটেকশন"), title='Durex <span class="text-[#1F3FA8]">Condoms</span>',
-         text=("Be safe. Be confident. 100% original, delivered discreetly.", "নিরাপদ থাকুন, আত্মবিশ্বাসী থাকুন। ১০০% অরিজিনাল, গোপনে ডেলিভারি।"),
-         feats=[("shield", "Trusted protection", "নির্ভরযোগ্য সুরক্ষা"), ("feather", "Ultra comfort", "আল্ট্রা কমফোর্ট"), ("lock", "Discreet packaging", "গোপন প্যাকেজিং")],
-         cta=("SHOP NOW", "এখনই কিনুন"), href="category-health-care.html"),
-    dict(img="bn-night", pos="35% 30%", eyebrow=("Premium", "প্রিমিয়াম"), title='<span class="text-[#7A1424]">Nightwear</span>',
-         text=("Sleep in style. Wake in confidence.", "স্টাইলে ঘুমান, আত্মবিশ্বাসে জাগুন।"),
-         feats=[("feather", "Ultra soft fabric", "নরম ফ্যাব্রিক"), ("gem", "Premium quality", "প্রিমিয়াম কোয়ালিটি"), ("heart", "Feel confident", "আত্মবিশ্বাস")],
-         cta=("SHOP NIGHTWEAR", "নাইটওয়্যার দেখুন"), href="category-inner-garments.html"),
-    dict(img="bn-lube", pos="30% 40%", eyebrow=("Personal care", "পার্সোনাল কেয়ার"), title='Personal <span class="text-goldd">Lubricant</span>',
-         text=("More comfort. More pleasure. Skin safe and pH balanced.", "আরও আরাম, আরও আনন্দ। স্কিন সেফ, pH ব্যালান্সড।"),
-         feats=[("drop", "Ultra smooth", "আল্ট্রা স্মুথ"), ("shield", "Skin safe", "স্কিন সেফ"), ("clock", "Long lasting", "দীর্ঘস্থায়ী")],
-         cta=("SHOP NOW", "এখনই কিনুন"), href="category-health-care.html"),
+    dict(img="hb-durex", alt="Durex condoms, premium protection", href="category-health-care.html"),
+    dict(img="hb-night", alt="Premium nightwear", href="category-inner-garments.html"),
+    dict(img="hb-lube", alt="Personal lubricant", href="category-health-care.html"),
 ]
 
 
 def hero_slider():
+    n = len(HERO_SLIDES)
+    order = [(n - 1, True)] + [(i, False) for i in range(n)] + [(0, True)]
     slides = []
-    for i, h in enumerate(HERO_SLIDES):
-        load = 'fetchpriority="high"' if i == 0 else 'loading="lazy" decoding="async"'
-        tag = "h1" if i == 0 else "h2"
-        feats = "".join(f'<div class="flex flex-col items-center gap-1.5 text-center w-[92px]"><span class="w-12 h-12 rounded-full border border-gold bg-white/60 grid place-items-center text-goldd">{svg(FEAT_ICONS[k], 22, 1.6)}</span><span class="text-[12px] leading-tight text-txt">{t(en, bn)}</span></div>' for k, en, bn in h["feats"])
-        slides.append(f'''<div class="relative shrink-0 w-full snap-start h-[230px] md:h-[540px] lg:h-[600px] overflow-hidden bg-[#F6ECDC]" role="group" aria-roledescription="slide" aria-label="{i + 1} of {len(HERO_SLIDES)}">
-<img src="assets/img/{h["img"]}.webp" srcset="assets/img/{h["img"]}-sm.webp 900w, assets/img/{h["img"]}.webp 1190w" sizes="(min-width:768px) 70vw, 100vw" alt="" width="1190" height="941" {load} class="absolute left-0 top-0 h-full w-[84%] md:w-[74%] object-cover" style="object-position:{h["pos"]}">
-<div class="absolute inset-0 md:hidden" style="background:linear-gradient(270deg,#F6ECDC 0%,#F6ECDC 18%,rgba(246,236,220,.85) 32%,rgba(246,236,220,0) 52%)"></div><div class="absolute inset-0 hidden md:block" style="background:linear-gradient(270deg,#F6ECDC 0%,#F6ECDC 26%,rgba(246,236,220,.9) 32%,rgba(246,236,220,0) 44%)"></div>
-<div class="relative h-full max-w-[1280px] mx-auto px-4 md:px-12 flex items-center justify-end">
-<div class="w-[40%] md:w-[38%] flex flex-col items-center text-center gap-1.5 md:gap-4">
-<span class="flex items-center gap-2 md:gap-3 font-display italic text-[13px] md:text-[30px] text-txt"><span class="hidden md:block w-14 h-px bg-gold"></span>{t(*h["eyebrow"])}<span class="hidden md:block w-14 h-px bg-gold"></span></span>
-<{tag} class="font-display font-bold text-[21px] md:text-[56px] lg:text-[66px] leading-[1] text-txt">{h["title"]}</{tag}>
-<p class="hidden md:block font-display italic text-[22px] leading-snug text-txt">{t(*h["text"])}</p>
-<span class="hidden md:block w-56 h-[2px] rounded-full bg-gradient-to-r from-transparent via-goldd to-transparent"></span>
-<div class="hidden md:flex gap-4 justify-center">{feats}</div>
-<a href="{h["href"]}" class="btn-gold whitespace-nowrap min-h-[32px] md:min-h-[52px] px-4 md:px-9 tracking-[.06em] text-[11px] md:text-[16px] md:mt-1">{t(*h["cta"])} →</a>
-</div>
-</div>
-</div>''')
-    dots = "".join(f'<button class="h-2 rounded-full transition-all {"w-6 bg-goldd" if i == 0 else "w-2 bg-[#CDAE6E]"}" aria-label="Slide {i + 1}" data-dot="{i}"></button>' for i in range(len(HERO_SLIDES)))
+    for k, (i, clone) in enumerate(order):
+        h = HERO_SLIDES[i]
+        load = 'fetchpriority="high"' if (k == 1) else 'loading="lazy" decoding="async"'
+        extra = ' aria-hidden="true" tabindex="-1" data-clone' if clone else f' role="group" aria-roledescription="slide" aria-label="{i + 1} of {n}"'
+        slides.append(f'<a href="{h["href"]}" class="shrink-0 snap-center w-[88%] md:w-[80%] max-w-[1180px] block rounded-2xl md:rounded-3xl overflow-hidden shadow-lift bg-tile" data-s{extra}>'
+                      f'<img src="assets/img/{h["img"]}.webp" srcset="assets/img/{h["img"]}-sm.webp 1000w, assets/img/{h["img"]}.webp 1672w" sizes="(min-width:768px) 80vw, 88vw" alt="{"" if clone else h["alt"]}" width="1672" height="941" {load} class="w-full aspect-[1672/941] object-cover"></a>')
+    dots = "".join(f'<button class="h-2 rounded-full transition-all {"w-6 bg-goldd" if i == 0 else "w-2 bg-[#CDAE6E]"}" aria-label="Slide {i + 1}" data-dot="{i}"></button>' for i in range(n))
+
     def arrow(d, lab, p):
         path = '<path d="M9 6l6 6-6 6"/>' if p == "1" else '<path d="M15 6l-6 6 6 6"/>'
-        return f'<button class="hidden md:grid absolute top-1/2 -translate-y-1/2 {d} w-12 h-12 rounded-full bg-white/80 border border-[#CDAE6E] text-goldd place-items-center shadow-soft z-10" aria-label="{lab}" data-slide="{p}">{svg(path, 20)}</button>'
-    return f'''<section class="relative mx-4 mt-3 md:mx-0 md:mt-0 rounded-2xl md:rounded-none overflow-hidden shadow-lift md:shadow-none" aria-roledescription="carousel" aria-label="Featured" data-slider>
-<div class="flex overflow-x-auto snap-x snap-mandatory no-sb" data-track>{"".join(slides)}</div>
-{arrow("left-5", "Previous slide", "-1")}{arrow("right-5", "Next slide", "1")}
-<div class="absolute bottom-2.5 md:bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">{dots}</div>
+        return f'<button class="absolute top-1/2 -translate-y-1/2 {d} w-8 h-8 md:w-12 md:h-12 rounded-full bg-white text-txt grid place-items-center shadow-soft z-10" aria-label="{lab}" data-slide="{p}">{svg(path, 18)}</button>'
+    return f'''<section class="relative pt-3 md:pt-6" aria-roledescription="carousel" aria-label="Featured" data-slider>
+<div class="relative">
+<div class="flex gap-2.5 md:gap-5 overflow-x-auto snap-x snap-mandatory no-sb px-[6%] md:px-[10%] py-2" data-track>{"".join(slides)}</div>
+{arrow("left-1 md:left-[4%]", "Previous slide", "-1")}{arrow("right-1 md:right-[4%]", "Next slide", "1")}
+</div>
+<div class="flex justify-center gap-2 mt-2 md:mt-3">{dots}</div>
 </section>'''
-
 
 # ---------- pages ----------
 def page_index():

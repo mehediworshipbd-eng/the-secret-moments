@@ -177,22 +177,29 @@
 
   /* ---------- hero slider (native swipe + auto play) ---------- */
   $$('[data-slider]').forEach(function (sl) {
-    var tr = $('[data-track]', sl), dots = $$('[data-dot]', sl), n = dots.length, cur = 0, timer;
-    function go(i) { cur = (i + n) % n; tr.scrollTo({ left: cur * tr.clientWidth, behavior: 'smooth' }); }
+    var tr = $('[data-track]', sl), dots = $$('[data-dot]', sl), sl_ = $$('[data-s]', sl), n = dots.length, cur = 1, timer, settle;
+    function left(k) { var e = sl_[k]; return e.offsetLeft - (tr.clientWidth - e.clientWidth) / 2; }
+    function jump(k) { tr.style.scrollSnapType = 'none'; tr.scrollLeft = left(k); tr.offsetHeight; tr.style.scrollSnapType = ''; cur = k; }
+    function go(k) { cur = k; tr.scrollTo({ left: left(k), behavior: 'smooth' }); }
+    function nearest() { var best = 0, d = 1e9; sl_.forEach(function (e, k) { var x = Math.abs(left(k) - tr.scrollLeft); if (x < d) { d = x; best = k; } }); return best; }
     function mark() {
-      cur = Math.round(tr.scrollLeft / tr.clientWidth);
+      var k = nearest(), real = (k - 1 + n) % n; cur = k;
       dots.forEach(function (d, i) {
-        d.classList.toggle('w-6', i === cur); d.classList.toggle('bg-goldd', i === cur);
-        d.classList.toggle('w-2', i !== cur); d.classList.toggle('bg-[#CDAE6E]', i !== cur);
+        d.classList.toggle('w-6', i === real); d.classList.toggle('bg-goldd', i === real);
+        d.classList.toggle('w-2', i !== real); d.classList.toggle('bg-[#CDAE6E]', i !== real);
       });
+      clearTimeout(settle);
+      settle = setTimeout(function () { var k2 = nearest(); if (k2 === 0) jump(n); else if (k2 === n + 1) jump(1); }, 160);
     }
     function play() {
       clearInterval(timer);
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      timer = setInterval(function () { go(cur + 1); }, 5500);
+      timer = setInterval(function () { go(cur + 1); }, 5000);
     }
+    jump(1);
+    window.addEventListener('resize', function () { jump(cur); });
     var raf; tr.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(mark); }, { passive: true });
-    dots.forEach(function (d) { d.addEventListener('click', function () { go(+d.dataset.dot); play(); }); });
+    dots.forEach(function (d) { d.addEventListener('click', function () { go(+d.dataset.dot + 1); play(); }); });
     $$('[data-slide]', sl).forEach(function (b) { b.addEventListener('click', function () { go(cur + (+b.dataset.slide)); play(); }); });
     sl.addEventListener('touchstart', function () { clearInterval(timer); }, { passive: true });
     sl.addEventListener('touchend', play, { passive: true });
