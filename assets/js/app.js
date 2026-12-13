@@ -124,10 +124,10 @@
 
   /* ---------- cart & checkout pages ---------- */
   function card(id, p) {
-    var bag = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';
+    var bag = '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18l-2 10H5z"/><path d="M7 10l4-6M17 10l-4-6"/><path d="M9 14v3M12 14v3M15 14v3"/></svg>';
     return '<article class="w-full flex flex-col bg-white border border-line rounded-2xl p-2 md:p-2.5 shadow-soft"><div class="relative">' +
       '<a href="product-' + p.slug + '.html" class="block overflow-hidden rounded-xl" tabindex="-1" aria-hidden="true"><img src="assets/img/' + p.img + '-sm.webp" alt="" width="420" height="525" loading="lazy" class="w-full aspect-[4/5] object-cover bg-tile"></a>' +
-      '<button class="absolute bottom-2 right-2 w-11 h-11 rounded-full grid place-items-center text-[#1A1008] shadow-lift ring-2 ring-white" style="background:linear-gradient(135deg,#C9A24A,#F3D98B 50%,#C9A24A)" aria-label="Add ' + p.en + ' to cart" data-add="' + id + '">' + bag + '</button></div>' +
+      '<button class="absolute bottom-1.5 right-1.5 w-9 h-9 rounded-full bg-white/90 text-goldd grid place-items-center" aria-label="Add ' + p.en + ' to cart" data-add="' + id + '">' + bag + '</button></div>' +
       '<a href="product-' + p.slug + '.html" class="px-1 pt-2 pb-1 flex flex-col gap-1 text-txt"><span class="text-[14px] md:text-[15px] leading-snug font-medium">' + p.en + '</span>' +
       '<span class="text-[15px] font-semibold text-[#8A2A2A]">' + tk(p.price) + '</span></a></article>';
   }

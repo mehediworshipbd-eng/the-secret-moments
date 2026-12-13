@@ -120,6 +120,7 @@ def svg(path, size=22, sw=1.5, cls=""):
 I_SEARCH = '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'
 I_USER = '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'
 I_HEART = '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'
+I_BASKET = '<path d="M3 10h18l-2 10H5z"/><path d="M7 10l4-6M17 10l-4-6"/><path d="M9 14v3M12 14v3M15 14v3"/>'
 I_BAG = '<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'
 I_HOME = '<path d="M4 11l8-7 8 7v9H4z"/>'
 I_GRID = '<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/>'
@@ -276,7 +277,7 @@ def product_card(p, lazy=True, size="md"):
 </a>
 {tag}
 <button class="absolute top-1.5 right-1.5 w-9 h-9 rounded-full bg-white/90 text-goldd grid place-items-center" aria-label="Save {p["en"]}" data-wish="{p["id"]}">{svg(I_HEART, 17)}</button>
-<button class="absolute bottom-2 right-2 w-11 h-11 rounded-full grid place-items-center text-[#1A1008] shadow-lift ring-2 ring-white active:scale-95 transition-transform" style="background:linear-gradient(135deg,#C9A24A,#F3D98B 50%,#C9A24A)" aria-label="Add {p["en"]} to cart" data-add="{p["id"]}">{svg(I_BAG, 20, 1.8)}</button>
+<button class="absolute bottom-1.5 right-1.5 w-9 h-9 rounded-full bg-white/90 text-goldd grid place-items-center active:scale-95 transition-transform" aria-label="Add {p["en"]} to cart" data-add="{p["id"]}">{svg(I_BASKET, 17)}</button>
 </div>
 <a href="product-{p["slug"]}.html" class="px-1 pt-2 pb-1 flex flex-col gap-1 flex-1 text-txt">
 <span class="text-[10px] md:text-[11px] tracking-[.14em] text-[#9A7428] uppercase">{cat[1]}</span>
