@@ -224,22 +224,19 @@ def arch_tile(key, n):
     return badge(key, n, 60).replace('width="60" height="60"', 'class="w-full h-auto"')
 
 
+def cat_tile(slug, en, bn, cls=""):
+    return (f'<a href="category-{slug}.html" class="group flex flex-col items-center gap-2 text-center {cls}">'
+            f'<span class="block w-full aspect-square rounded-2xl p-[2px] bg-gradient-to-br from-[#F9E380] via-[#B27E2B] to-[#F3D98B] shadow-soft">'
+            f'<img src="assets/img/cat-{slug}.webp" alt="{en}" width="480" height="480" loading="lazy" class="w-full h-full object-cover rounded-[14px] transition-transform duration-500 group-hover:scale-[1.03]"></span>'
+            f'<span class="font-display font-semibold text-[14px] md:text-[20px] leading-tight text-txt">{t(en, bn)}</span></a>')
+
+
 def mcat_cards():
-    out = []
-    for i, c in enumerate(CATS):
-        out.append(f'<a href="category-{c[0]}.html" class="flex flex-col items-center gap-1.5 text-center">'
-                   f'<span class="block w-full max-w-[58px] rounded-full shadow-soft">{arch_tile(c[3], 30 + i)}</span>'
-                   f'<span class="text-[12px] font-medium leading-[1.15] text-txt">{c[1]}</span></a>')
-    return "".join(out)
+    return "".join(cat_tile(c[0], c[1], c[2], "shrink-0 w-[30%] snap-start") for c in CATS)
 
 
 def cat_cards():
-    out = []
-    for i, (slug, en, bn, key) in enumerate(CATS):
-        out.append(f'<a href="category-{slug}.html" class="shrink-0 w-[150px] snap-start lg:w-auto bg-white border border-line rounded-2xl px-3 pt-6 pb-5 flex flex-col items-center gap-2 hover:border-gold text-center shadow-soft text-txt hover:-translate-y-1 transition-transform">'
-                   f'{badge(key, i, 76)}<span class="text-[17px] md:text-[18px] font-semibold leading-tight mt-2">{en}</span><span class="text-[13px] text-mute">{bn}</span>'
-                   f'<span class="text-[11px] tracking-[.16em] text-goldd">{t("SHOP NOW →", "এখনই কিনুন →")}</span></a>')
-    return "".join(out)
+    return "".join(cat_tile(slug, en, bn) for slug, en, bn, key in CATS)
 
 
 def discreet_band():
@@ -305,9 +302,9 @@ def page_index():
 {hero_slider()}
 <div class="md:hidden px-4">
 <div class="mt-5 flex items-baseline justify-between"><h2 class="text-[18px] font-semibold">{t("Shop by Category", "ক্যাটাগরি")}</h2><a href="#" data-menu-open class="text-[12px] text-goldd">{t("View all", "সব দেখুন")}</a></div>
-<div class="grid grid-cols-5 gap-2 pt-3">{mcat_cards()}</div>
+<div class="flex gap-3 overflow-x-auto snap-x scroll-px-4 no-sb -mx-4 px-4 pt-3 pb-2">{mcat_cards()}</div>
 </div>'''
-    cats = f'<section class="hidden md:block max-w-[1160px] mx-auto px-4 md:px-6 pt-10 pb-4"><h2 class="sr-only">{t("Categories", "ক্যাটাগরি")}</h2><div class="flex gap-3 overflow-x-auto snap-x pb-2 -mx-4 px-4 lg:mx-0 lg:px-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible">{cat_cards()}</div></section>'
+    cats = f'<section class="hidden md:block max-w-[1160px] mx-auto px-6 pt-10 pb-2">{sec_head("Shop by Category", "ক্যাটাগরি")}<div class="grid grid-cols-5 gap-5">{cat_cards()}</div></section>'
     new = [p for p in PRODUCTS if p["new"]][:4]
     best = [P[i] for i in (5, 3, 9, 6, 8)]
     newsec = f'<section class="max-w-[1160px] mx-auto px-4 md:px-6 py-7 md:py-10">{sec_head("New Arrivals", "নতুন পণ্য", "category-inner-garments.html")}<div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">{"".join(product_card(p) for p in new)}</div></section>'
