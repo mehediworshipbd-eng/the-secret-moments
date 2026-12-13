@@ -186,6 +186,7 @@ def header():
     nav = "".join(f'<div class="group"><a href="category-{c[0]}.html" class="inline-block py-3 text-goldl hover:text-[#F9E380]">{c[1]}</a>{mega(c[0])}</div>' for c in CATS)
     return f'''<div class="bg-sand text-[11px] md:text-[12px] text-[#5A4632] py-1.5 md:py-2 px-4 flex flex-wrap justify-center gap-x-8 gap-y-1">
 <span>Discreet packaging, always</span>
+<span class="hidden md:inline">Customer care: <a href="tel:+8801669242140" class="text-[#5A4632] font-medium">01669242140</a></span>
 <span class="hidden sm:inline">Cash on delivery all over Bangladesh</span>
 <span class="hidden sm:inline">100% privacy guaranteed</span>
 </div>
@@ -197,7 +198,7 @@ def header():
 </div>
 <a href="index.html" aria-label="{SITE} home" class="shrink-0"><img src="assets/img/logo.svg" alt="{SITE}" width="134" height="76" class="h-[54px] md:h-[74px] w-auto"></a>
 <div class="flex-1 flex justify-end items-center">
-<a href="help.html#contact" class="md:hidden w-11 h-11 grid place-items-center text-goldl" aria-label="Order on WhatsApp">{svg(I_WA, 24)}</a>
+<a href="https://wa.me/8801669242140" target="_blank" rel="noopener" class="md:hidden w-11 h-11 grid place-items-center text-goldl" aria-label="Order on WhatsApp">{svg(I_WA, 24)}</a>
 <a href="search.html" class="hidden md:grid w-11 h-11 place-items-center text-goldl" aria-label="Search">{svg(I_SEARCH)}</a>
 <a href="wishlist.html" class="hidden md:grid w-11 h-11 place-items-center text-goldl" aria-label="Wishlist">{svg(I_HEART)}</a>
 <a href="cart.html" class="relative hidden md:grid w-11 h-11 place-items-center text-goldl" aria-label="Bag">{svg(I_BAG)}<span data-cart-count class="absolute top-1 right-0 min-w-[18px] h-[18px] px-1 rounded-full bg-gold text-[#1A1008] text-[11px] font-semibold grid place-items-center">0</span></a>
@@ -232,7 +233,7 @@ def footer():
 <div class="max-w-[1160px] mx-auto px-6 py-12 grid gap-10 md:grid-cols-4 text-[14px]">
 <div><img src="assets/img/logo.svg" alt="{SITE}" width="200" height="114" loading="lazy" class="w-[200px] h-auto"></div>
 <div class="flex flex-col gap-2"><b class="text-[#F5ECD9] font-serif text-lg">{t("Shop", "শপ")}</b>{cats}</div>
-<div class="flex flex-col gap-2"><b class="text-[#F5ECD9] font-serif text-lg">{t("Help", "সাহায্য")}</b><a href="account.html" class="text-[#D9C08A]">{t("Track order", "অর্ডার ট্র্যাক")}</a><a href="help.html#delivery" class="text-[#D9C08A]">{t("Delivery &amp; returns", "ডেলিভারি ও রিটার্ন")}</a><a href="help.html#privacy" class="text-[#D9C08A]">{t("Privacy policy", "প্রাইভেসি পলিসি")}</a><a href="help.html#contact" class="text-[#D9C08A]">{t("Contact", "যোগাযোগ")}</a></div>
+<div class="flex flex-col gap-2"><b class="text-[#F5ECD9] font-serif text-lg">{t("Help", "সাহায্য")}</b><a href="account.html" class="text-[#D9C08A]">{t("Track order", "অর্ডার ট্র্যাক")}</a><a href="help.html#delivery" class="text-[#D9C08A]">{t("Delivery &amp; returns", "ডেলিভারি ও রিটার্ন")}</a><a href="help.html#privacy" class="text-[#D9C08A]">{t("Privacy policy", "প্রাইভেসি পলিসি")}</a><a href="help.html#contact" class="text-[#D9C08A]">{t("Contact", "যোগাযোগ")}</a><a href="tel:+8801669242140" class="text-[#D9C08A]">Call: 01669242140</a><a href="mailto:thesecretmoments.ko@gmail.com" class="text-[#D9C08A] break-all">thesecretmoments.ko@gmail.com</a></div>
 <form class="flex flex-col gap-2" onsubmit="event.preventDefault();this.querySelector('button').textContent='✓';">
 <b class="text-[#F5ECD9] font-serif text-lg">{t("Secret offers by email", "ইমেইলে সিক্রেট অফার")}</b>
 <label for="nl" class="text-[13px]">{t("Email address", "ইমেইল ঠিকানা")}</label>
@@ -545,7 +546,7 @@ def page_help():
     body = ('<h1 class="text-3xl md:text-4xl font-semibold mb-2">Help</h1><p class="text-mute">Demo text for the client preview. Final policies will be written with the client.</p>'
             + sec("delivery", "Delivery &amp; returns", "<p>Inside Dhaka: 1 to 3 days, delivery charge ৳60. Outside Dhaka: 3 to 5 days, ৳120. Couriers: Steadfast, Pathao and RedX.</p><p>Every parcel is packed in a plain box with no product name. For hygiene, opened intimate and health products cannot be returned. Wrong or damaged items are replaced.</p>")
             + sec("privacy", "Privacy policy", "<p>We only use your name, phone and address to deliver your order. We never share or sell your data, and the parcel never shows what is inside.</p>")
-            + sec("contact", "Contact", "<p>WhatsApp and phone: number coming soon.</p><p>Hours: 10 AM to 10 PM, every day.</p>"))
+            + sec("contact", "Contact", "<p>Customer care (call or WhatsApp): <a href="tel:+8801669242140" class="font-semibold">01669242140</a></p><p>Email: <a href="mailto:thesecretmoments.ko@gmail.com" class="font-semibold">thesecretmoments.ko@gmail.com</a></p><p>Hours: 10 AM to 10 PM, every day.</p>"))
     return simple_page("help.html", "Help", f"Delivery, returns, privacy and contact for {SITE}.", body)
 
 
