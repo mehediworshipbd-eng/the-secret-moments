@@ -126,7 +126,7 @@
   function card(id, p) {
     var bag = '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18l-2 10H5z"/><path d="M7 10l4-6M17 10l-4-6"/><path d="M9 14v3M12 14v3M15 14v3"/></svg>';
     return '<article class="w-full flex flex-col bg-white border border-line rounded-2xl p-2 md:p-2.5 shadow-soft"><div class="relative">' +
-      '<a href="product-' + p.slug + '.html" class="block overflow-hidden rounded-xl" tabindex="-1" aria-hidden="true"><img src="assets/img/' + p.img + '-sm.webp" alt="" width="420" height="525" loading="lazy" class="w-full aspect-[4/5] object-cover bg-tile"></a>' +
+      '<a href="product-' + p.slug + '.html" class="block overflow-hidden rounded-xl" tabindex="-1" aria-hidden="true"><img src="assets/img/' + p.img + '-sm.webp" alt="" width="420" height="420" loading="lazy" class="w-full aspect-square object-cover bg-tile"></a>' +
       '<button class="absolute bottom-1.5 right-1.5 w-9 h-9 rounded-full bg-white/90 text-goldd grid place-items-center" aria-label="Add ' + p.en + ' to cart" data-add="' + id + '">' + bag + '</button></div>' +
       '<a href="product-' + p.slug + '.html" class="px-1 pt-2 pb-1 flex flex-col gap-1 text-txt"><span class="text-[14px] md:text-[15px] leading-snug font-medium">' + p.en + '</span>' +
       '<span class="text-[15px] font-semibold text-[#8A2A2A]">' + tk(p.price) + '</span></a></article>';
@@ -208,6 +208,18 @@
     sl.addEventListener('touchstart', function () { clearInterval(timer); }, { passive: true });
     sl.addEventListener('touchend', play, { passive: true });
     play();
+  });
+
+  /* ---------- header search (slides down under the header) ---------- */
+  var sp = $('[data-search-panel]');
+  $$('[data-search-toggle]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var open = sp.classList.toggle('grid-rows-[1fr]');
+      sp.classList.toggle('grid-rows-[0fr]', !open);
+      $$('[data-search-toggle]').forEach(function (x) { x.setAttribute('aria-expanded', open); });
+      $$('input,button', sp).forEach(function (el) { el.tabIndex = open ? 0 : -1; });
+      if (open) setTimeout(function () { $('input', sp).focus(); }, 150);
+    });
   });
 
   /* ---------- wishlist + search (saved in the browser) ---------- */

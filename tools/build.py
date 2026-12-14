@@ -199,13 +199,19 @@ def header():
 </div>
 <a href="index.html" aria-label="{SITE} home" class="shrink-0"><img src="assets/img/logo.svg" alt="{SITE}" width="134" height="76" class="h-[54px] md:h-[74px] w-auto"></a>
 <div class="flex-1 flex justify-end items-center">
-<a href="https://wa.me/8801669242140" target="_blank" rel="noopener" class="md:hidden w-11 h-11 grid place-items-center text-goldl" aria-label="Order on WhatsApp">{svg(I_WA, 24)}</a>
-<a href="search.html" class="hidden md:grid w-11 h-11 place-items-center text-goldl" aria-label="Search">{svg(I_SEARCH)}</a>
+<button type="button" class="md:hidden w-11 h-11 grid place-items-center text-goldl" aria-label="Search" aria-expanded="false" data-search-toggle>{svg(I_SEARCH)}</button>
+<button type="button" class="hidden md:grid w-11 h-11 place-items-center text-goldl" aria-label="Search" aria-expanded="false" data-search-toggle>{svg(I_SEARCH)}</button>
 <a href="wishlist.html" class="hidden md:grid w-11 h-11 place-items-center text-goldl" aria-label="Wishlist">{svg(I_HEART)}</a>
 <a href="cart.html" class="relative hidden md:grid w-11 h-11 place-items-center text-goldl" aria-label="Bag">{svg(I_BAG)}<span data-cart-count class="absolute top-1 right-0 min-w-[18px] h-[18px] px-1 rounded-full bg-gold text-[#1A1008] text-[11px] font-semibold grid place-items-center">0</span></a>
 </div>
 </div>
 <div class="gold-line"></div>
+<div class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 bg-cream" data-search-panel>
+<div class="overflow-hidden"><form action="search.html" method="get" role="search" class="max-w-[760px] mx-auto px-3 md:px-6 py-3 flex gap-2">
+<label for="hq" class="sr-only">Search products</label>
+<div class="flex-1 flex items-center gap-2 bg-white border border-line rounded-full px-4 min-h-[46px] text-mute">{svg(I_SEARCH, 18)}<input id="hq" name="q" type="search" placeholder="Search condoms, lingerie, perfume…" class="flex-1 min-w-0 bg-transparent outline-none text-[15px] text-txt" tabindex="-1"></div>
+<button type="submit" class="btn-ink px-5" tabindex="-1">Search</button></form></div>
+</div>
 </header>
 <div class="md:hidden fixed inset-0 z-50 hidden" data-menu>
 <div class="absolute inset-0 bg-black/50" data-menu-close></div>
@@ -273,14 +279,13 @@ def product_card(p, lazy=True, size="md"):
     return f'''<article class="group w-full flex flex-col bg-white border border-line rounded-2xl p-2 md:p-2.5 shadow-soft">
 <div class="relative">
 <a href="product-{p["slug"]}.html" class="block overflow-hidden rounded-xl" tabindex="-1" aria-hidden="true">
-<img src="assets/img/{p["img"]}-sm.webp" srcset="assets/img/{p["img"]}-sm.webp 420w, assets/img/{p["img"]}.webp 800w" sizes="(min-width:768px) 25vw, 50vw" alt="" width="420" height="525" {'loading="lazy" decoding="async"' if lazy else 'fetchpriority="high"'} class="w-full aspect-[4/5] object-cover bg-tile transition-transform duration-500 group-hover:scale-[1.04]">
+<img src="assets/img/{p["img"]}-sm.webp" srcset="assets/img/{p["img"]}-sm.webp 420w, assets/img/{p["img"]}.webp 800w" sizes="(min-width:768px) 25vw, 50vw" alt="" width="420" height="420" {'loading="lazy" decoding="async"' if lazy else 'fetchpriority="high"'} class="w-full aspect-square object-cover bg-tile transition-transform duration-500 group-hover:scale-[1.04]">
 </a>
 {tag}
 <button class="absolute top-1.5 right-1.5 w-9 h-9 rounded-full bg-white/90 text-goldd grid place-items-center" aria-label="Save {p["en"]}" data-wish="{p["id"]}">{svg(I_HEART, 17)}</button>
 <button class="absolute bottom-1.5 right-1.5 w-9 h-9 rounded-full bg-white/90 text-goldd grid place-items-center active:scale-95 transition-transform" aria-label="Add {p["en"]} to cart" data-add="{p["id"]}">{svg(I_BASKET, 17)}</button>
 </div>
 <a href="product-{p["slug"]}.html" class="px-1 pt-2 pb-1 flex flex-col gap-1 flex-1 text-txt">
-<span class="text-[10px] md:text-[11px] tracking-[.14em] text-[#9A7428] uppercase">{cat[1]}</span>
 <span class="text-[14px] md:text-[15px] leading-snug font-medium">{p["en"]}</span>
 <span class="text-[15px] font-semibold text-[#8A2A2A] mt-auto">{tk(p["price"])}{old}</span>
 </a>
@@ -350,13 +355,13 @@ def hero_slider():
         load = 'fetchpriority="high"' if (k == 1) else 'loading="lazy" decoding="async"'
         extra = ' aria-hidden="true" tabindex="-1" data-clone' if clone else f' role="group" aria-roledescription="slide" aria-label="{i + 1} of {n}"'
         slides.append(f'<a href="{h["href"]}" class="shrink-0 snap-center w-full block overflow-hidden" data-s{extra}>'
-                      f'<img src="assets/img/{h["img"]}.webp" srcset="assets/img/{h["img"]}-sm.webp 1000w, assets/img/{h["img"]}.webp 1672w" sizes="100vw" alt="{"" if clone else h["alt"]}" width="1672" height="941" {load} class="w-full aspect-[2.2/1] object-cover object-[50%_15%]"></a>')
+                      f'<img src="assets/img/{h["img"]}.webp" srcset="assets/img/{h["img"]}-sm.webp 1000w, assets/img/{h["img"]}.webp 1672w" sizes="100vw" alt="{"" if clone else h["alt"]}" width="1672" height="941" {load} class="w-full aspect-[2.2/1] md:aspect-[2.45/1] object-cover object-[50%_35%] md:object-[50%_40%]"></a>')
     dots = "".join(f'<button class="relative h-2 rounded-full transition-all after:absolute after:-inset-3 after:content-[''] {"w-6 bg-goldd" if i == 0 else "w-2 bg-[#CDAE6E]"}" aria-label="Slide {i + 1}" data-dot="{i}"></button>' for i in range(n))
 
     def arrow(d, lab, p):
         path = '<path d="M9 6l6 6-6 6"/>' if p == "1" else '<path d="M15 6l-6 6 6 6"/>'
         return f'<button class="absolute top-1/2 -translate-y-1/2 {d} w-8 h-8 md:w-11 md:h-11 rounded-full bg-white/85 text-txt hidden md:grid place-items-center shadow-soft z-10" aria-label="{lab}" data-slide="{p}">{svg(path, 18)}</button>'
-    return f'''<section class="relative mt-3 md:mt-0" aria-roledescription="carousel" aria-label="Featured" data-slider>
+    return f'''<section class="relative" aria-roledescription="carousel" aria-label="Featured" data-slider>
 <div class="flex overflow-x-auto snap-x snap-mandatory no-sb" data-track>{"".join(slides)}</div>
 {arrow("left-2 md:left-5", "Previous slide", "-1")}{arrow("right-2 md:right-5", "Next slide", "1")}
 <div class="absolute bottom-2 md:bottom-4 inset-x-0 flex justify-center gap-2">{dots}</div>
@@ -383,7 +388,7 @@ def sub_row(title, link, items, href):
 
 def promo_banner(img, href, alt):
     return (f'<section class="max-w-[1180px] mx-auto px-4 md:px-6 py-3 md:py-6"><a href="{href}" class="block rounded-2xl md:rounded-3xl overflow-hidden">'
-            f'<img src="assets/img/{img}-sm.webp" srcset="assets/img/{img}-sm.webp 1000w, assets/img/{img}.webp 1672w" sizes="(min-width:1200px) 1130px, 92vw" alt="{alt}" width="1672" height="941" loading="lazy" class="w-full aspect-[2.4/1] object-cover object-[50%_15%]"></a></section>')
+            f'<img src="assets/img/{img}-sm.webp" srcset="assets/img/{img}-sm.webp 1000w, assets/img/{img}.webp 1672w" sizes="(min-width:1200px) 1130px, 92vw" alt="{alt}" width="1672" height="941" loading="lazy" class="w-full aspect-[2.45/1] object-cover object-[50%_40%]"></a></section>')
 
 
 def cat_section(slug, title, items, subs=None):
@@ -406,12 +411,7 @@ def filter_grid(slug, items, lazy_from=2, subs=None, capsules_on=True):
 
 
 def page_index():
-    mhero = f'''<div class="md:hidden px-4 pt-3" id="search">
-<form class="flex gap-2" action="search.html" method="get" role="search"><label for="q" class="sr-only">Search</label>
-<div class="flex-1 flex items-center gap-2 bg-white border border-line rounded-full px-4 min-h-[46px] text-mute">{svg(I_SEARCH, 18)}<input id="q" name="q" type="search" placeholder="Search condoms, lingerie, perfume…" class="flex-1 min-w-0 bg-transparent outline-none text-[15px] text-txt"></div>
-<button type="submit" aria-label="Search" class="w-[46px] h-[46px] rounded-full bg-ink text-goldl grid place-items-center">{svg(I_SEARCH, 20)}</button></form>
-</div>
-{hero_slider()}'''
+    mhero = f'''{hero_slider()}'''
     cats = (f'<section class="max-w-[1160px] mx-auto px-4 md:px-6 pt-6 md:pt-10 pb-2">{sec_head("Shop by Category", "", None)}'
             f'<div class="flex gap-3 overflow-x-auto snap-x scroll-px-4 no-sb -mx-4 px-4 pb-2 md:mx-0 md:px-0 md:grid md:grid-cols-5 md:gap-5 md:overflow-visible">{"".join(cat_tile(c[0], c[1], c[2], "shrink-0 w-[30%] snap-start md:w-auto") for c in CATS)}</div></section>')
     by = lambda c: [p for p in PRODUCTS if p["cat"] == c]
