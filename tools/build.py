@@ -349,19 +349,17 @@ def hero_slider():
         h = HERO_SLIDES[i]
         load = 'fetchpriority="high"' if (k == 1) else 'loading="lazy" decoding="async"'
         extra = ' aria-hidden="true" tabindex="-1" data-clone' if clone else f' role="group" aria-roledescription="slide" aria-label="{i + 1} of {n}"'
-        slides.append(f'<a href="{h["href"]}" class="shrink-0 snap-center w-[88%] md:w-[76%] max-w-[1120px] block rounded-2xl md:rounded-3xl overflow-hidden" data-s{extra}>'
-                      f'<img src="assets/img/{h["img"]}.webp" srcset="assets/img/{h["img"]}-sm.webp 1000w, assets/img/{h["img"]}.webp 1672w" sizes="(min-width:768px) 80vw, 88vw" alt="{"" if clone else h["alt"]}" width="1672" height="941" {load} class="w-full aspect-[2.2/1] object-cover object-[50%_15%]"></a>')
+        slides.append(f'<a href="{h["href"]}" class="shrink-0 snap-center w-full block overflow-hidden" data-s{extra}>'
+                      f'<img src="assets/img/{h["img"]}.webp" srcset="assets/img/{h["img"]}-sm.webp 1000w, assets/img/{h["img"]}.webp 1672w" sizes="100vw" alt="{"" if clone else h["alt"]}" width="1672" height="941" {load} class="w-full aspect-[2.2/1] object-cover object-[50%_15%]"></a>')
     dots = "".join(f'<button class="relative h-2 rounded-full transition-all after:absolute after:-inset-3 after:content-[''] {"w-6 bg-goldd" if i == 0 else "w-2 bg-[#CDAE6E]"}" aria-label="Slide {i + 1}" data-dot="{i}"></button>' for i in range(n))
 
     def arrow(d, lab, p):
         path = '<path d="M9 6l6 6-6 6"/>' if p == "1" else '<path d="M15 6l-6 6 6 6"/>'
-        return f'<button class="absolute top-1/2 -translate-y-1/2 {d} w-8 h-8 md:w-12 md:h-12 rounded-full bg-white text-txt grid place-items-center shadow-soft z-10" aria-label="{lab}" data-slide="{p}">{svg(path, 18)}</button>'
-    return f'''<section class="relative pt-3 md:pt-6" aria-roledescription="carousel" aria-label="Featured" data-slider>
-<div class="relative">
-<div class="flex gap-2.5 md:gap-5 overflow-x-auto snap-x snap-mandatory no-sb px-[6%] md:px-[10%]" data-track>{"".join(slides)}</div>
-{arrow("left-1 md:left-[4%]", "Previous slide", "-1")}{arrow("right-1 md:right-[4%]", "Next slide", "1")}
-</div>
-<div class="flex justify-center gap-2 mt-2 md:mt-3">{dots}</div>
+        return f'<button class="absolute top-1/2 -translate-y-1/2 {d} w-8 h-8 md:w-11 md:h-11 rounded-full bg-white/85 text-txt hidden md:grid place-items-center shadow-soft z-10" aria-label="{lab}" data-slide="{p}">{svg(path, 18)}</button>'
+    return f'''<section class="relative mt-3 md:mt-0" aria-roledescription="carousel" aria-label="Featured" data-slider>
+<div class="flex overflow-x-auto snap-x snap-mandatory no-sb" data-track>{"".join(slides)}</div>
+{arrow("left-2 md:left-5", "Previous slide", "-1")}{arrow("right-2 md:right-5", "Next slide", "1")}
+<div class="absolute bottom-2 md:bottom-4 inset-x-0 flex justify-center gap-2">{dots}</div>
 </section>'''
 
 # ---------- pages ----------
@@ -389,19 +387,20 @@ def promo_banner(img, href, alt):
 
 
 def cat_section(slug, title, items, subs=None):
-    return f'<section class="max-w-[1160px] mx-auto px-4 md:px-6 py-6 md:py-10">{sec_head(title, "", f"category-{slug}.html")}{filter_grid(slug, items, 0, subs)}</section>'
+    return f'<section class="max-w-[1160px] mx-auto px-4 md:px-6 py-6 md:py-10">{sec_head(title, "", f"category-{slug}.html")}{filter_grid(slug, items, 0, subs, False)}</section>'
 
 
 FILTER_SUBS = {k: [x for x in v if x not in ("General", "Slimming Product")] for k, v in SUBCATS.items()}
 
 
-def filter_grid(slug, items, lazy_from=2, subs=None):
+def filter_grid(slug, items, lazy_from=2, subs=None, capsules_on=True):
     on = "bg-ink text-goldl border-ink"
     off = "bg-white text-txt border-line"
     caps = [("all", "All")] + [(x, x) for x in (subs or FILTER_SUBS[slug])]
     capsules = "".join(f'<button type="button" data-f="{esc(v)}" aria-pressed="{str(i == 0).lower()}" class="shrink-0 snap-start px-4 min-h-[38px] rounded-full border text-[13px] font-medium whitespace-nowrap transition-colors {on if i == 0 else off}">{esc(lab)}</button>' for i, (v, lab) in enumerate(caps))
     cards = "".join(f'<div class="flex" data-sub="{esc(p["sub"])}">{product_card(p, lazy=i >= lazy_from)}</div>' for i, p in enumerate(items))
-    return (f'<div data-fscope><div class="flex gap-2 overflow-x-auto snap-x scroll-px-4 no-sb -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap pb-4" role="group" aria-label="Filter by sub-category">{capsules}</div>'
+    caprow = (f'<div class="flex gap-2 overflow-x-auto snap-x scroll-px-4 no-sb -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap pb-4" role="group" aria-label="Filter by sub-category">{capsules}</div>') if capsules_on else ''
+    return (f'<div data-fscope>{caprow}'
             f'<div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">{cards}</div>'
             f'<div data-fempty class="hidden text-center py-10 rounded-2xl bg-sand text-mute text-[14px]">New products in this category are coming soon.</div></div>')
 
@@ -416,10 +415,10 @@ def page_index():
     cats = (f'<section class="max-w-[1160px] mx-auto px-4 md:px-6 pt-6 md:pt-10 pb-2">{sec_head("Shop by Category", "", None)}'
             f'<div class="flex gap-3 overflow-x-auto snap-x scroll-px-4 no-sb -mx-4 px-4 pb-2 md:mx-0 md:px-0 md:grid md:grid-cols-5 md:gap-5 md:overflow-visible">{"".join(cat_tile(c[0], c[1], c[2], "shrink-0 w-[30%] snap-start md:w-auto") for c in CATS)}</div></section>')
     by = lambda c: [p for p in PRODUCTS if p["cat"] == c]
-    hotsec = f'<section class="max-w-[1160px] mx-auto px-4 md:px-6 py-6 md:py-10">{sec_head("Hot Products", "", "category-health-care.html")}{filter_grid("health-care", by("health-care"))}</section>'
+    hotsec = f'<section class="max-w-[1160px] mx-auto px-4 md:px-6 py-6 md:py-10">{sec_head("Hot Products", "", "category-health-care.html")}{filter_grid("health-care", by("health-care"), capsules_on=False)}</section>'
     ld = {"@context": "https://schema.org", "@type": "OnlineStore", "name": SITE, "url": "https://the-secret-moments.example/", "logo": "assets/img/logo.svg"}
     return (head(f"{SITE} | Sexual wellness, intimates & beauty in Bangladesh", "Condoms, lubricants, intimate care, lingerie, cosmetics, jewelry and pet food with discreet packaging and cash on delivery all over Bangladesh.", "index.html")
-            + header() + f'<h1 class="sr-only">{SITE}: condoms, lubricants, intimate care, lingerie, cosmetics, jewelry and pet food in Bangladesh</h1>' + mhero + cats + hotsec
+            + header() + f'<h1 class="sr-only">{SITE}: condoms, lubricants, intimate care, lingerie, cosmetics, jewelry and pet food in Bangladesh</h1>' + mhero + hotsec
             + promo_banner("hb-night", "category-inner-garments.html", "Premium nightwear")
             + cat_section("inner-garments", "Inner Garments", by("inner-garments"))
             + promo_banner("hb-lube", "category-health-care.html", "Personal lubricant")
