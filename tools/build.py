@@ -355,7 +355,7 @@ def hero_slider():
         load = 'fetchpriority="high"' if (k == 1) else 'loading="lazy" decoding="async"'
         extra = ' aria-hidden="true" tabindex="-1" data-clone' if clone else f' role="group" aria-roledescription="slide" aria-label="{i + 1} of {n}"'
         slides.append(f'<a href="{h["href"]}" class="shrink-0 snap-center w-full block overflow-hidden" data-s{extra}>'
-                      f'<img src="assets/img/{h["img"]}.webp" srcset="assets/img/{h["img"]}-sm.webp 1000w, assets/img/{h["img"]}.webp 1672w" sizes="100vw" alt="{"" if clone else h["alt"]}" width="1672" height="941" {load} class="w-full aspect-[2.2/1] md:aspect-[2.45/1] object-cover object-[50%_35%] md:object-[50%_40%]"></a>')
+                      f'<img src="assets/img/{h["img"]}.webp" srcset="assets/img/{h["img"]}-sm.webp 1000w, assets/img/{h["img"]}.webp 1672w" sizes="100vw" alt="{"" if clone else h["alt"]}" width="1672" height="941" {load} class="w-full aspect-[2.2/1] md:aspect-auto md:h-[calc(100svh-126px)] md:min-h-[480px] object-cover object-[50%_35%] md:object-[50%_45%]"></a>')
     dots = "".join(f'<button class="relative h-2 rounded-full transition-all after:absolute after:-inset-3 after:content-[''] {"w-6 bg-goldd" if i == 0 else "w-2 bg-[#CDAE6E]"}" aria-label="Slide {i + 1}" data-dot="{i}"></button>' for i in range(n))
 
     def arrow(d, lab, p):
@@ -391,7 +391,24 @@ def promo_banner(img, href, alt):
             f'<img src="assets/img/{img}-sm.webp" srcset="assets/img/{img}-sm.webp 1000w, assets/img/{img}.webp 1672w" sizes="(min-width:1200px) 1130px, 92vw" alt="{alt}" width="1672" height="941" loading="lazy" class="w-full aspect-[2.45/1] object-cover object-[50%_40%]"></a></section>')
 
 
-def cat_section(slug, title, items, subs=None):
+def title_banner(title, eyebrow, img, href):
+    return (f'<a href="{href}" class="group relative block h-[110px] md:h-[150px] rounded-2xl overflow-hidden bg-ink mb-3 md:mb-5 shadow-soft">'
+            f'<img src="assets/img/{img}.webp" alt="" width="800" height="800" loading="lazy" class="absolute right-0 top-0 h-full w-[58%] md:w-[46%] object-cover object-center transition-transform duration-700 group-hover:scale-105">'
+            f'<span class="absolute inset-0" style="background:linear-gradient(90deg,#16110C 0%,#16110C 42%,rgba(22,17,12,.75) 62%,rgba(22,17,12,.15) 100%)"></span>'
+            f'<span class="absolute inset-0" style="background:radial-gradient(circle at 12% 50%,rgba(201,162,74,.30),transparent 55%)"></span>'
+            f'<span class="absolute inset-[5px] md:inset-[7px] rounded-[12px] border border-[#C9A24A]/60 pointer-events-none"></span>'
+            f'<span class="relative h-full flex flex-col justify-center pl-6 md:pl-12 gap-1 md:gap-1.5">'
+            f'<span class="flex items-center gap-2 text-[10px] md:text-[12px] tracking-[.32em] uppercase text-[#C9A24A]"><span class="w-6 md:w-10 h-px bg-[#C9A24A]"></span>{eyebrow}</span>'
+            f'<span class="font-display font-bold text-[26px] md:text-[44px] leading-none text-transparent bg-clip-text" style="background-image:linear-gradient(100deg,#B27E2B,#F9E380 35%,#FFF18D 50%,#C9A24A 75%,#996B28)">{title}</span>'
+            f'</span></a>')
+
+
+def cat_section(slug, title, items, subs=None, eyebrow="Collection", img=None, href=None):
+    return (f'<section class="max-w-[1160px] mx-auto px-3 md:px-6 py-3 md:py-5">{title_banner(title, eyebrow, img or f"cat-{slug}", href or f"category-{slug}.html")}'
+            f'{filter_grid(slug, items, 0, subs, False)}</section>')
+
+
+def _old_cat_section(slug, title, items, subs=None):
     return f'<section class="max-w-[1160px] mx-auto px-4 md:px-6 py-6 md:py-10">{sec_head(title, "", f"category-{slug}.html")}{filter_grid(slug, items, 0, subs, False)}</section>'
 
 
@@ -415,16 +432,16 @@ def page_index():
     cats = (f'<section class="max-w-[1160px] mx-auto px-4 md:px-6 pt-6 md:pt-10 pb-2">{sec_head("Shop by Category", "", None)}'
             f'<div class="flex gap-3 overflow-x-auto snap-x scroll-px-4 no-sb -mx-4 px-4 pb-2 md:mx-0 md:px-0 md:grid md:grid-cols-5 md:gap-5 md:overflow-visible">{"".join(cat_tile(c[0], c[1], c[2], "shrink-0 w-[30%] snap-start md:w-auto") for c in CATS)}</div></section>')
     by = lambda c: [p for p in PRODUCTS if p["cat"] == c]
-    hotsec = f'<section class="max-w-[1160px] mx-auto px-4 md:px-6 py-6 md:py-10">{sec_head("Hot Products", "", "category-health-care.html")}{filter_grid("health-care", by("health-care"), capsules_on=False)}</section>'
+    hotsec = cat_section("health-care", "Hot Products", by("health-care"), eyebrow="Most loved", img="hc-durex")
+    featured = [P[i] for i in (18, 1, 19, 7, 11, 8, 26, 22)]
+    featsec = cat_section("health-care", "Featured Products", featured, eyebrow="Handpicked for you", img="ig-babydoll", href="search.html")
     ld = {"@context": "https://schema.org", "@type": "OnlineStore", "name": SITE, "url": "https://the-secret-moments.example/", "logo": "assets/img/logo.svg"}
     return (head(f"{SITE} | Sexual wellness, intimates & beauty in Bangladesh", "Condoms, lubricants, intimate care, lingerie, cosmetics, jewelry and pet food with discreet packaging and cash on delivery all over Bangladesh.", "index.html")
             + header() + f'<h1 class="sr-only">{SITE}: condoms, lubricants, intimate care, lingerie, cosmetics, jewelry and pet food in Bangladesh</h1>' + mhero + hotsec
-            + promo_banner("hb-night", "category-inner-garments.html", "Premium nightwear")
+            + featsec
             + cat_section("inner-garments", "Inner Garments", by("inner-garments"))
-            + promo_banner("hb-lube", "category-health-care.html", "Personal lubricant")
-            + cat_section("health-care", "Lubricants & Protection", [p for p in PRODUCTS if p["sub"] in ("Personal Lubricant", "Condom / Contraceptive", "Secret Care")], subs=["Personal Lubricant", "Condom / Contraceptive", "Secret Care"])
-            + cat_section("jewelry", "Jewelry", by("jewelry"))
             + cat_section("cosmetic", "Cosmetics", by("cosmetic"))
+            + cat_section("jewelry", "Jewelry", by("jewelry"))
             + cat_section("pets-food", "Pets Food", by("pets-food"))
             + discreet_band()
             + f'<script type="application/ld+json">{json.dumps(ld)}</script>' + footer())
