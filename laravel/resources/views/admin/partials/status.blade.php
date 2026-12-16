@@ -1,0 +1,2 @@
+@php($c = ['pending' => 'bg-[#FFF4D6] text-[#8A6100]', 'confirmed' => 'bg-[#E3EEFF] text-[#1D4E9E]', 'processing' => 'bg-[#EDE7FF] text-[#5B3BB5]', 'shipped' => 'bg-[#E0F4F7] text-[#0E6573]', 'delivered' => 'bg-[#E4F4E7] text-[#1E6B30]', 'on_hold' => 'bg-[#F1EDE6] text-[#6B5640]', 'cancelled' => 'bg-[#FCE8E8] text-[#9B1C1C]', 'returned' => 'bg-[#FDEBDD] text-[#9A4A10]'])
+<span class="badge {{ $c[$s] ?? 'bg-sand text-mute' }}">{{ \App\Models\Order::STATUSES[$s] ?? ucfirst($s) }}</span>

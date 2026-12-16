@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+  body { @apply bg-white text-txt font-sans antialiased; }
+  a { @apply text-goldd; }
+  :where(a:hover) { color: #6E4E16; }
+  :focus-visible { outline: 2px solid #C9A24A; outline-offset: 2px; }
+}
+@layer components {
+  .btn-gold { @apply inline-flex items-center justify-center min-h-[44px] px-7 rounded-full font-medium tracking-[.08em] text-sm text-[#1A1008] shadow-soft; background: linear-gradient(135deg,#9A6E26,#F3D98B 50%,#9A6E26); }
+  .btn-gold:hover { color: #000; filter: brightness(1.04); }
+  .btn-ink { @apply inline-flex items-center justify-center min-h-[44px] px-7 rounded-full bg-ink text-goldl tracking-[.08em] text-sm; }
+  .btn-ink:hover { color: #F9E380; }
+  .btn-ink:disabled, .btn-gold:disabled { opacity: .6; }
+  .gold-line { height: 2px; background: linear-gradient(90deg,#996B28,#F9E380,#FFF18D,#B27E2B); }
+  .h-sec { @apply font-semibold text-[22px] md:text-3xl tracking-tight text-txt; }
+  .prose-tsm { @apply text-[15px] leading-relaxed text-[#4A3826]; }
+  .prose-tsm h2 { @apply text-xl font-semibold text-txt mt-7 mb-2; }
+  .prose-tsm p { @apply my-3; }
+  .prose-tsm ul { @apply list-disc pl-6 my-3 grid gap-1; }
+  .prose-tsm ol { @apply list-decimal pl-6 my-3 grid gap-1; }
+}
+@layer utilities { .no-sb{scrollbar-width:none} .no-sb::-webkit-scrollbar{display:none} }
+summary::-webkit-details-marker{display:none}
