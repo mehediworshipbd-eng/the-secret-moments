@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-[#F6F3EE] text-txt font-sans antialiased text-[14px]; }
+  :focus-visible { outline: 2px solid #C9A24A; outline-offset: 2px; }
+  [x-cloak] { display: none !important; }
+}
+@layer components {
+  .card { @apply bg-white rounded-xl border border-line shadow-[0_1px_2px_rgba(60,40,10,.05)]; }
+  .btn { @apply inline-flex items-center justify-center gap-1.5 min-h-[38px] px-4 rounded-lg text-[13px] font-medium border border-line bg-white text-txt hover:border-gold whitespace-nowrap; }
+  .btn-primary { @apply btn bg-ink text-goldl border-ink hover:text-[#F9E380]; }
+  .btn-gold { @apply btn border-0 text-[#1A1008]; background: linear-gradient(135deg,#B8892F,#F3D98B 50%,#B8892F); }
+  .btn-danger { @apply btn text-[#9B1C1C] border-[#F1C9C9] hover:border-[#9B1C1C]; }
+  .inp { @apply w-full min-h-[38px] px-3 rounded-lg border border-line bg-white focus:border-gold outline-none text-[14px]; }
+  .lbl { @apply block text-[12px] font-medium text-mute mb-1; }
+  .tbl { @apply w-full text-left; }
+  .tbl th { @apply px-3 py-2.5 text-[11px] uppercase tracking-wider text-mute font-semibold border-b border-line bg-[#FBF8F3]; }
+  .tbl td { @apply px-3 py-2.5 border-b border-[#F1EADC] align-middle; }
+  .tbl tr:hover td { @apply bg-[#FDFBF7]; }
+  .badge { @apply inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap; }
+  .nav-a { @apply flex items-center gap-3 px-3 py-2 rounded-lg text-[#D9C08A] hover:bg-white/5 hover:text-goldl; }
+  .nav-a.on { @apply bg-white/10 text-goldl; }
+}

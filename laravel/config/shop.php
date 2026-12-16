@@ -1,0 +1,11 @@
+<?php
+
+return [
+    // Secret dashboard path, e.g. https://thesecretmoment.com/{ADMIN_PATH}
+    'admin_path' => env('ADMIN_PATH', 'admin'),
+    // Local development: when no SMS provider is set, the OTP is shown on screen and written to the log
+    'otp_dev_bypass' => env('OTP_DEV_BYPASS', false),
+    // Full-page HTML cache for guests (home, category, product, pages)
+    'page_cache' => env('PAGE_CACHE', true),
+    'page_cache_ttl' => env('PAGE_CACHE_TTL', 600),
+];

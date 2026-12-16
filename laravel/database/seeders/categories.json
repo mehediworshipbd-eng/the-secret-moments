@@ -1,0 +1,219 @@
+[
+ {
+  "slug": "health-care",
+  "name": "Health Care",
+  "name_bn": "হেলথ কেয়ার",
+  "groups": [
+   {
+    "name": "Health Care",
+    "children": [
+     "General",
+     "Slimming Product",
+     "Personal Lubricant",
+     "Secret Care",
+     "Condom / Contraceptive",
+     "Breast Care",
+     "Emergency Pill",
+     "Pregnancy Strip",
+     "Female Hygiene Care",
+     "Personal Toy"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "inner-garments",
+  "name": "Inner Garments",
+  "name_bn": "ইনার গার্মেন্টস",
+  "groups": [
+   {
+    "name": "Bras",
+    "children": [
+     "T-Shirt",
+     "Push Up",
+     "Lace",
+     "Strapless / Convertible",
+     "Full Cover",
+     "Balconette / Demi",
+     "Wireless"
+    ]
+   },
+   {
+    "name": "Panties",
+    "children": [
+     "Thong / G-String",
+     "Bikini",
+     "Lace",
+     "Seamless",
+     "Brief / Hipster",
+     "Boy Shorts"
+    ]
+   },
+   {
+    "name": "Nightwear",
+    "children": [
+     "Baby Dolls",
+     "Pajamas",
+     "Short Nightdress",
+     "Nightwear Sets",
+     "Long Nightdress",
+     "Shorts",
+     "Lace",
+     "Wraps / Gowns",
+     "Sleep Shirt",
+     "Camis / Tanks / Tops",
+     "Cotton",
+     "Leggings"
+    ]
+   },
+   {
+    "name": "Swim",
+    "children": [
+     "Two Piece Bikini",
+     "One Piece Swimsuit",
+     "Two Piece Tankini",
+     "Skirted Swimsuit",
+     "Sarong / Cover-Ups",
+     "Beachwear"
+    ]
+   },
+   {
+    "name": "Shape",
+    "children": [
+     "Tummy Tucker",
+     "Corset",
+     "Hip & Thigh Cover"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "cosmetic",
+  "name": "Cosmetic",
+  "name_bn": "কসমেটিকস",
+  "groups": [
+   {
+    "name": "Eye Makeup",
+    "children": [
+     "Eye Shadow",
+     "Eyeliner",
+     "Eyebrows",
+     "Mascara",
+     "Concealers & Primer"
+    ]
+   },
+   {
+    "name": "Face Makeup",
+    "children": [
+     "Foundation",
+     "Blush",
+     "Concealers",
+     "Primer",
+     "Bronzer"
+    ]
+   },
+   {
+    "name": "Lips",
+    "children": [
+     "Lipstick",
+     "Lip Gloss & Lip Lacquer",
+     "Lip Liner"
+    ]
+   },
+   {
+    "name": "Brushes",
+    "children": [
+     "Face Brushes",
+     "Eye Brushes",
+     "Blending Brushes"
+    ]
+   },
+   {
+    "name": "Health & Beauty",
+    "children": [
+     "Health Products"
+    ]
+   },
+   {
+    "name": "Fragrance",
+    "children": [
+     "Deodorants & Anti-perspirants",
+     "Perfumes"
+    ]
+   },
+   {
+    "name": "Skin Care",
+    "children": [
+     "Day Cream",
+     "Night Cream"
+    ]
+   },
+   {
+    "name": "Bath & Body",
+    "children": [
+     "Shampoo & Conditioner",
+     "Beauty Soap",
+     "Face Wash",
+     "Shower Gel"
+    ]
+   },
+   {
+    "name": "Hair Care",
+    "children": [
+     "Dry Shampoo",
+     "Hair Color",
+     "Hair Dryers",
+     "Hair Straightener",
+     "Hair Spray",
+     "Hair Styling Mousse",
+     "Hair Oil"
+    ]
+   },
+   {
+    "name": "Grooming Tools",
+    "children": [
+     "Electric & Nose",
+     "Electric Shaver & Trimmer",
+     "Men's Care"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "jewelry",
+  "name": "Jewelry",
+  "name_bn": "জুয়েলারি",
+  "groups": [
+   {
+    "name": "Artificial & Fashion",
+    "children": [
+     "Pendants",
+     "Earrings",
+     "Rings",
+     "Mangalsutra",
+     "Bangles & Bracelets",
+     "Necklaces",
+     "Occasional"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "pets-food",
+  "name": "Pets Food",
+  "name_bn": "পেটস ফুড",
+  "groups": [
+   {
+    "name": "Pets Food",
+    "children": [
+     "Birds",
+     "Cats",
+     "Dogs",
+     "Fish",
+     "Pet Food",
+     "Small Animals"
+    ]
+   }
+  ]
+ }
+]
