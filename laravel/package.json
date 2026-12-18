@@ -4,7 +4,7 @@
   "scripts": {
     "build:store-css": "tailwindcss -c tailwind.store.js -i resources/css/store.css -o public/assets/css/store.css --minify",
     "build:admin-css": "tailwindcss -c tailwind.admin.js -i resources/css/admin.css -o public/assets/css/admin.css --minify",
-    "build:js": "esbuild resources/js/store.js --minify --target=es2017 --outfile=public/assets/js/store.js && esbuild resources/js/admin.js --minify --target=es2017 --outfile=public/assets/js/admin.js && esbuild resources/js/home-editor.js --minify --target=es2017 --outfile=public/assets/js/home-editor.js",
+    "build:js": "esbuild resources/js/store.js --minify --target=es2017 --outfile=public/assets/js/store.js && esbuild resources/js/admin.js --minify --target=es2017 --outfile=public/assets/js/admin.js",
     "build": "npm run build:store-css && npm run build:admin-css && npm run build:js"
   },
   "devDependencies": {

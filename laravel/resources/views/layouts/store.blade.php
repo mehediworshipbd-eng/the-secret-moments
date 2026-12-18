@@ -32,6 +32,5 @@
 </main>
 @include('store.partials.footer')
 @stack('scripts')
-@if(!empty($preview))@include('admin.home.bridge')@endif
 </body>
 </html>

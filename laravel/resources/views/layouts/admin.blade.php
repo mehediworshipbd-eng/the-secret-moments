@@ -26,7 +26,6 @@
   'sales' => 'M3 17l6-6 4 4 8-8M15 7h6v6',
   'coupons' => 'M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4zM10 7v12',
   'flash' => 'M13 2L4 14h7l-1 8 9-12h-7z',
-  'layout' => 'M3 4h18v6H3zM3 14h8v6H3zM15 14h6v6h-6z',
   'banners' => 'M3 5h18v14H3zM3 15l5-5 5 5 3-3 5 5',
   'pages' => 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7',
   'settings' => 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z',
@@ -51,16 +50,13 @@
     ['admin.reports.profit', 'Profit & loss', 'reports.profit', 'profit', 'admin.reports.profit', null],
     ['admin.reports.sales', 'Sales report', 'reports.sales', 'sales', 'admin.reports.sales', null],
   ]],
-  ['Website', [
-    ['admin.home.editor', 'Home page editor', 'content.edit', 'layout', 'admin.home.*', null],
-    ['admin.banners.index', 'Banners', 'content.edit', 'banners', 'admin.banners.*', null],
-    ['admin.pages.index', 'Pages & policies', 'content.edit', 'pages', 'admin.pages.*', null],
-  ]],
   ['Marketing', [
     ['admin.coupons.index', 'Coupons', 'promotions.edit', 'coupons', 'admin.coupons.*', null],
     ['admin.flash-sales.index', 'Flash sales', 'promotions.edit', 'flash', 'admin.flash-sales.*', null],
+    ['admin.banners.index', 'Banners', 'content.edit', 'banners', 'admin.banners.*', null],
   ]],
   ['General', [
+    ['admin.pages.index', 'Pages & policies', 'content.edit', 'pages', 'admin.pages.*', null],
     ['admin.settings.edit', 'Settings', 'settings.edit', 'settings', 'admin.settings.*', null],
     ['admin.staff.index', 'Staff & roles', 'staff.manage', 'staff', 'admin.staff.*', null],
   ]],
@@ -111,7 +107,7 @@
 <h1 class="text-[17px] font-semibold truncate">{{ $title ?? 'Dashboard' }}</h1>
 <form action="{{ route('admin.orders.index') }}" class="ml-auto hidden sm:block"><input name="q" placeholder="Search order no. / phone" class="inp w-64 min-h-[34px]"></form>
 </header>
-<main class="p-4 md:p-6 {{ empty($wide) ? 'max-w-[1400px]' : '' }}">
+<main class="p-4 md:p-6 max-w-[1400px]">
 @if(session('ok'))<div class="mb-4 px-4 py-3 rounded-lg bg-[#EAF5EC] text-[#1E5B2B] border border-[#CBE6D0]">{{ session('ok') }}</div>@endif
 @if(session('err'))<div class="mb-4 px-4 py-3 rounded-lg bg-[#FCEDED] text-[#8A1F1F] border border-[#F1C9C9]">{{ session('err') }}</div>@endif
 @if($errors->any())<div class="mb-4 px-4 py-3 rounded-lg bg-[#FCEDED] text-[#8A1F1F] border border-[#F1C9C9]">{{ $errors->first() }}</div>@endif
@@ -119,6 +115,5 @@
 </main>
 </div>
 </div>
-@stack('scripts')
 </body>
 </html>
