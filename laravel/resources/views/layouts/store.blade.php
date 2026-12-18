@@ -32,5 +32,6 @@
 </main>
 @include('store.partials.footer')
 @stack('scripts')
+@if(!empty($editorPreview))@include('store.partials.editor-bridge')@endif
 </body>
 </html>

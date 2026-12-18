@@ -27,6 +27,7 @@
   'coupons' => 'M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4zM10 7v12',
   'flash' => 'M13 2L4 14h7l-1 8 9-12h-7z',
   'banners' => 'M3 5h18v14H3zM3 15l5-5 5 5 3-3 5 5',
+  'home' => 'M3 11l9-7 9 7M5 9.5V20h5v-6h4v6h5V9.5',
   'pages' => 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7',
   'settings' => 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z',
   'staff' => 'M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z',
@@ -56,6 +57,7 @@
     ['admin.banners.index', 'Banners', 'content.edit', 'banners', 'admin.banners.*', null],
   ]],
   ['General', [
+    ['admin.home.edit', 'Home page editor', 'content.edit', 'home', 'admin.home.*', null],
     ['admin.pages.index', 'Pages & policies', 'content.edit', 'pages', 'admin.pages.*', null],
     ['admin.settings.edit', 'Settings', 'settings.edit', 'settings', 'admin.settings.*', null],
     ['admin.staff.index', 'Staff & roles', 'staff.manage', 'staff', 'admin.staff.*', null],
