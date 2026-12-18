@@ -42,7 +42,7 @@ class ProductController extends Controller
 
     private function form(Product $product)
     {
-        $cats = Category::orderBy('path')->get()->sortBy(fn ($c) => implode('/', array_map(fn ($id) => str_pad($id, 6, '0', STR_PAD_LEFT), explode('/', $c->path))));
+        $cats = CategoryController::tree(Category::orderBy('sort_order')->orderBy('id')->get());
         $all = Product::where('id', '!=', $product->id ?? 0)->orderBy('name_en')->get(['id', 'name_en']);
         return view('admin.products.form', ['product' => $product, 'cats' => $cats, 'brands' => Brand::orderBy('name')->get(), 'all' => $all]);
     }
