@@ -244,6 +244,26 @@
     play();
   });
 
+  /* ---------- product slider rows (delegated, so rows added later also work) ---------- */
+  function pState(sl) {
+    var tr = $('[data-ptrack]', sl), pv = $('[data-pprev]', sl), nx = $('[data-pnext]', sl);
+    if (!tr || !pv) return;
+    pv.disabled = tr.scrollLeft < 8;
+    nx.disabled = tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 8;
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-pprev],[data-pnext]');
+    if (!b) return;
+    var tr = $('[data-ptrack]', b.closest('[data-pslider]'));
+    tr.scrollBy({ left: (b.hasAttribute('data-pnext') ? 1 : -1) * tr.clientWidth * 0.9, behavior: 'smooth' });
+  });
+  document.addEventListener('scroll', function (e) {
+    var t = e.target; if (t.nodeType === 1 && t.hasAttribute('data-ptrack')) pState(t.closest('[data-pslider]'));
+  }, { capture: true, passive: true });
+  function pAll() { $$('[data-pslider]').forEach(pState); }
+  pAll(); window.addEventListener('resize', pAll);
+  window.addEventListener('load', pAll);
+
   /* ---------- header search ---------- */
   var sp = $('[data-search-panel]');
   $$('[data-search-toggle]').forEach(function (b) {

@@ -89,6 +89,16 @@ textarea.inp{min-height:76px;resize:vertical}
 .toast.show{opacity:1}
 .alert{margin:0 0 12px;padding:9px 12px;border-radius:10px;background:#EAF5EC;color:#1E5B2B;font-size:13px}
 @media (max-width:860px){.panel{width:100%;border:0}.stage{display:none}.devs{display:none}}
+.lays{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lay{display:grid;justify-items:center;gap:2px;padding:10px 8px;border:1.5px solid var(--line,#E9DCC2);border-radius:12px;cursor:pointer;text-align:center;background:#fff;transition:border-color .15s,background .15s}
+.lay:hover{border-color:#C9A24A}
+.lay.on{border-color:#8A6420;background:#F6ECD6}
+.lay input{position:absolute;opacity:0;pointer-events:none}
+.lay svg{fill:#CDBFA6;stroke:#CDBFA6;overflow:visible;margin-bottom:4px}
+.lay.on svg{fill:#8A6420;stroke:#8A6420}
+.lay b{font-size:13px;font-weight:600}
+.lay span{font-size:11px;color:var(--mute,#6B5640)}
+.lay:has(input:focus-visible){outline:2px solid #C9A24A;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -220,7 +230,7 @@ document.querySelectorAll('[data-add]').forEach(function(b){
   b.addEventListener('click', function(){
     var t = b.dataset.add, k = 'n' + Math.random().toString(36).slice(2, 10);
     var s = t === 'info' ? {key:k, type:'info', active:true, title:'New info box', eyebrow:'', image:'', link:'', source:'featured', category_id:null, product_ids:[], limit:8, text:'Write something short for your customers.'}
-      : {key:k, type:'products', active:true, title:'New section', eyebrow:'Collection', image:'', link:'', source:'new', category_id:null, product_ids:[], limit:8, text:''};
+      : {key:k, type:'products', active:true, title:'New section', eyebrow:'Collection', image:'', link:'', source:'new', category_id:null, product_ids:[], limit:8, layout:'grid', text:''};
     var at = cur ? S.findIndex(function(x){ return x.key === cur; }) + 1 : S.length;
     S.splice(at, 0, s);
     changed(null); render(k, true); select(k, false);
@@ -231,6 +241,12 @@ document.querySelectorAll('[data-add]').forEach(function(b){
 function select(k, scroll){ cur = k; openSection(k); drawList(); msg({type:'select', key:k}); }
 $('#back').addEventListener('click', function(){ cur = null; $('#editView').hidden = true; $('#listView').hidden = false; msg({type:'select', key:''}); drawList(); });
 function field(label, html){ return '<div class="f"><label class="l">'+label+'</label>'+html+'</div>'; }
+function layoutField(s){
+  var g = '<svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><rect x="1" y="1" width="7" height="9" rx="1.5"/><rect x="9.5" y="1" width="7" height="9" rx="1.5"/><rect x="18" y="1" width="7" height="9" rx="1.5"/><rect x="26.5" y="1" width="7" height="9" rx="1.5"/><rect x="1" y="13" width="7" height="9" rx="1.5"/><rect x="9.5" y="13" width="7" height="9" rx="1.5"/><rect x="18" y="13" width="7" height="9" rx="1.5"/><rect x="26.5" y="13" width="7" height="9" rx="1.5"/></svg>';
+  var sl = '<svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><rect x="1" y="5" width="8" height="14" rx="1.5"/><rect x="11" y="5" width="8" height="14" rx="1.5"/><rect x="21" y="5" width="8" height="14" rx="1.5"/><rect x="31" y="5" width="8" height="14" rx="1.5" opacity=".45"/><path d="M14 22.5h6" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>';
+  var opt = function(v, ico, name, sub){ return '<label class="lay'+(s.layout === v ? ' on' : '')+'"><input type="radio" name="layout_'+s.key+'" data-f="layout" value="'+v+'"'+(s.layout === v ? ' checked' : '')+'>'+ico+'<b>'+name+'</b><span>'+sub+'</span></label>'; };
+  return field('Layout', '<div class="lays">' + opt('grid', g, 'Grid', 'Rows of 4 (2 on phone)') + opt('slider', sl, 'Slider', 'One row, swipe / arrows') + '</div>');
+}
 function input(key, val, ph){ return '<input class="inp" data-f="'+key+'" value="'+esc(val)+'" placeholder="'+esc(ph || '')+'">'; }
 function imgField(s, label){
   var u = s.image ? ASSET + s.image : '';
@@ -254,7 +270,8 @@ function openSection(k){
       + field('Title', input('title', s.title, 'Flash sale name'))
       + field('Small line above the title', input('eyebrow', s.eyebrow, 'Ends 20 Dec, 9:00 PM'))
       + imgField(s, 'Banner image')
-      + field('Link when clicked', input('link', s.link, '/search?flash=1'));
+      + field('Link when clicked', input('link', s.link, '/search?flash=1'))
+      + layoutField(s);
   }
   if (s.type === 'products') {
     h += field('Title', input('title', s.title, 'e.g. Hot Products'))
@@ -270,7 +287,8 @@ function openSection(k){
         + s.product_ids.map(function(id, i){ var p = PICKED[id] || {name:'#'+id, img:''}; return '<div class="prow"><img src="'+esc(p.img)+'" alt=""><span>'+esc(p.name)+'</span><button type="button" data-mv="'+i+'" data-d="-1" title="Move up" aria-label="Move up">↑</button><button type="button" data-mv="'+i+'" data-d="1" title="Move down" aria-label="Move down">↓</button><button type="button" data-rm="'+id+'" title="Remove" aria-label="Remove">✕</button></div>'; }).join('')
         + '</div><input class="inp" id="psearch" placeholder="Search products to add…" style="margin-top:8px"><div class="res" id="pres"></div></div>';
     }
-    h += field('How many products', '<select class="inp" data-f="limit">' + [4, 8, 12, 16, 20, 24].map(function(n){ return '<option '+(s.limit == n ? 'selected' : '')+'>'+n+'</option>'; }).join('') + '</select>');
+    h += field('How many products', '<select class="inp" data-f="limit">' + [4, 8, 12, 16, 20, 24].map(function(n){ return '<option '+(s.limit == n ? 'selected' : '')+'>'+n+'</option>'; }).join('') + '</select>')
+      + layoutField(s);
   }
   if (s.type === 'info') {
     h += field('Title', input('title', s.title, 'e.g. Discreet Packaging'))
@@ -288,7 +306,7 @@ form.addEventListener('input', function(e){
   if (f === 'limit' || f === 'category_id') v = v ? parseInt(v, 10) : null;
   s[f] = v;
   changed(cur);
-  if (f === 'source' || f === 'active') openSection(cur);
+  if (f === 'source' || f === 'active' || f === 'layout') openSection(cur);
 });
 form.addEventListener('click', function(e){
   var s = find(cur), t = e.target; if (!s) return;

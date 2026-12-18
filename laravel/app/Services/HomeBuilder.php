@@ -16,7 +16,7 @@ use Illuminate\Support\Str;
  *
  * A section is a plain array:
  *   key, type (hero|flash|products|info), active, title, eyebrow, image, link,
- *   source (best|featured|new|category|manual), category_id, product_ids, limit, text
+ *   source (best|featured|new|category|manual), category_id, product_ids, limit, layout (grid|slider), text
  *
  * Published sections live in `home_sections`; the editor's unpublished work is a
  * JSON draft in storage/app/home-draft.json, so customers never see it.
@@ -109,6 +109,7 @@ class HomeBuilder
             'category_id' => (int) ($s['category_id'] ?? 0) ?: null,
             'product_ids' => array_values(array_slice(array_unique(array_filter(array_map('intval', (array) ($s['product_ids'] ?? [])))), 0, 24)),
             'limit' => max(2, min(24, (int) ($s['limit'] ?? 8))),
+            'layout' => in_array($s['layout'] ?? '', ['grid', 'slider'], true) ? $s['layout'] : 'grid',
             'text' => $str($s['text'] ?? '', 300),
         ];
     }
