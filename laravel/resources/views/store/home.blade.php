@@ -1,7 +1,13 @@
 @extends('layouts.store', ['title' => setting('seo_meta_title', setting('site_name').' | Sexual wellness, intimates & beauty in Bangladesh'), 'canonical' => route('home')])
 @section('content')
 <h1 class="sr-only">{{ setting('site_name') }}: condoms, lubricants, intimate care, lingerie, cosmetics, jewelry and pet food in Bangladesh</h1>
-@if($banners->count())
+@foreach($blocks as $blk)
+@if($preview)<div data-hs="{{ $blk['uid'] }}" class="hs-block{{ $blk['active'] ? '' : ' hs-off' }}">@endif
+@if($blk['type'] === 'hero')
+@if($blk['empty'])
+@if($preview)<div class="hs-empty">Hero slider: no active banners. Add them in Dashboard &gt; Banners.</div>@endif
+@else
+@php($banners = $blk['banners'])
 @php($n = $banners->count())
 @php($order = $n > 1 ? array_merge([[$n - 1, true]], array_map(fn($i) => [$i, false], range(0, $n - 1)), [[0, true]]) : [[0, false]])
 <section class="relative" aria-roledescription="carousel" aria-label="Featured" data-slider>
@@ -21,26 +27,25 @@
 @endif
 </section>
 @endif
-
-@if($flash && $flash->items->count())
-<section class="max-w-[1160px] mx-auto px-3 md:px-6 py-3 md:py-5">
-@include('store.partials.title-banner', ['title' => $flash->title_en, 'eyebrow' => 'Ends '.$flash->ends_at->timezone('Asia/Dhaka')->format('j M, g:i A'), 'img' => asset('assets/img/hc-lube.webp'), 'href' => route('search', ['flash' => 1])])
-@include('store.partials.grid', ['products' => $flashProducts])
-</section>
-@endif
-
-@foreach($sections as $s)
-<section class="max-w-[1160px] mx-auto px-3 md:px-6 py-3 md:py-5">
-@include('store.partials.title-banner', $s['banner'])
-@include('store.partials.grid', ['products' => $s['products'], 'lazyFrom' => $loop->first ? 2 : 0])
-</section>
-@endforeach
-
+@elseif($blk['type'] === 'info')
 <section class="max-w-[1160px] mx-auto px-4 md:px-6 pt-4">
 <div class="relative overflow-hidden rounded-2xl bg-ink text-[#F5ECD9] flex items-center gap-4 p-5 md:p-8">
-<svg aria-hidden="true" width="64" height="72" viewBox="0 0 64 72" class="shrink-0"><defs><linearGradient id="gdb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B27E2B"/><stop offset=".5" stop-color="#F9E380"/><stop offset="1" stop-color="#996B28"/></linearGradient></defs><path d="M32 3l26 9v22c0 18-12 30-26 35C18 64 6 52 6 34V12z" fill="none" stroke="url(#gdb)" stroke-width="2.5"/><rect x="21" y="33" width="22" height="17" rx="3" fill="url(#gdb)"/><path d="M25 33v-5a7 7 0 0 1 14 0v5" fill="none" stroke="url(#gdb)" stroke-width="2.5"/></svg>
-<div class="flex-1"><h2 class="font-serif text-[24px] md:text-3xl font-semibold text-goldl leading-tight">Discreet Packaging</h2><p class="text-[13px] md:text-[15px] text-[#D9C08A]">Your privacy, our priority. No product name on the box.</p></div>
+<svg aria-hidden="true" width="64" height="72" viewBox="0 0 64 72" class="shrink-0"><defs><linearGradient id="gdb{{ $loop->index }}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B27E2B"/><stop offset=".5" stop-color="#F9E380"/><stop offset="1" stop-color="#996B28"/></linearGradient></defs><path d="M32 3l26 9v22c0 18-12 30-26 35C18 64 6 52 6 34V12z" fill="none" stroke="url(#gdb{{ $loop->index }})" stroke-width="2.5"/><rect x="21" y="33" width="22" height="17" rx="3" fill="url(#gdb{{ $loop->index }})"/><path d="M25 33v-5a7 7 0 0 1 14 0v5" fill="none" stroke="url(#gdb{{ $loop->index }})" stroke-width="2.5"/></svg>
+<div class="flex-1"><h2 class="font-serif text-[24px] md:text-3xl font-semibold text-goldl leading-tight" @if($preview) data-live="title" @endif>{{ $blk['title'] }}</h2><p class="text-[13px] md:text-[15px] text-[#D9C08A]" @if($preview) data-live="text" @endif>{{ $blk['text'] }}</p></div>
 </div>
 </section>
-<script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@type' => 'OnlineStore', 'name' => setting('site_name'), 'url' => url('/'), 'logo' => asset('assets/img/logo.svg'), 'telephone' => '+88'.setting('contact_phone'), 'potentialAction' => ['@type' => 'SearchAction', 'target' => route('search').'?q={q}', 'query-input' => 'required name=q']], JSON_UNESCAPED_SLASHES) !!}</script>
+@else
+<section class="max-w-[1160px] mx-auto px-3 md:px-6 py-3 md:py-5">
+@include('store.partials.title-banner', ['title' => $blk['title'], 'eyebrow' => $blk['eyebrow'], 'img' => $blk['img'], 'href' => $blk['href'], 'live' => $preview && $blk['type'] === 'products'])
+@if($blk['empty'])
+<div class="hs-empty">{{ $blk['type'] === 'flash_sale' ? 'No flash sale is running right now, so this section is hidden on the live site.' : 'No products match this section yet, so it is hidden on the live site.' }}</div>
+@else
+@include('store.partials.grid', ['products' => $blk['products'], 'lazyFrom' => $loop->index < 3 ? 2 : 0])
+@endif
+</section>
+@endif
+@if($preview)</div>@endif
+@endforeach
+
+<script type="application/ld+json">{!! json_encode(['@'.'context' => 'https://schema.org', '@type' => 'OnlineStore', 'name' => setting('site_name'), 'url' => url('/'), 'logo' => asset('assets/img/logo.svg'), 'telephone' => '+88'.setting('contact_phone'), 'potentialAction' => ['@type' => 'SearchAction', 'target' => route('search').'?q={q}', 'query-input' => 'required name=q']], JSON_UNESCAPED_SLASHES) !!}</script>
 @endsection

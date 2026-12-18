@@ -97,6 +97,13 @@ Route::prefix(config('shop.admin_path', 'admin'))->name('admin.')->group(functio
         Route::middleware('admin:content.edit')->group(function () {
             Route::resource('banners', Admin\BannerController::class)->except(['show']);
             Route::resource('pages', Admin\PageController::class)->only(['index', 'edit', 'update']);
+            Route::get('/home-editor', [Admin\HomeEditorController::class, 'index'])->name('home.editor');
+            Route::get('/home-editor/preview', [Admin\HomeEditorController::class, 'preview'])->name('home.preview');
+            Route::get('/home-editor/products', [Admin\HomeEditorController::class, 'products'])->name('home.products');
+            Route::post('/home-editor/draft', [Admin\HomeEditorController::class, 'draft'])->name('home.draft');
+            Route::post('/home-editor/publish', [Admin\HomeEditorController::class, 'publish'])->name('home.publish');
+            Route::post('/home-editor/discard', [Admin\HomeEditorController::class, 'discard'])->name('home.discard');
+            Route::post('/home-editor/upload', [Admin\HomeEditorController::class, 'upload'])->name('home.upload');
         });
         Route::get('/reports/profit', [Admin\ReportController::class, 'profit'])->name('reports.profit')->middleware('admin:reports.profit');
         Route::get('/reports/sales', [Admin\ReportController::class, 'sales'])->name('reports.sales')->middleware('admin:reports.sales');
