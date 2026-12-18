@@ -1,9 +1,19 @@
 /* Dashboard helpers (tiny, no framework) */
 (function () {
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var sb = document.querySelector('[data-sidebar]');
-  $$('[data-sidebar-open]').forEach(function (b) { b.addEventListener('click', function () { sb.classList.remove('hidden'); sb.classList.add('fixed', 'inset-y-0', 'left-0', 'z-50', 'w-[260px]'); }); });
-  $$('[data-sidebar-close]').forEach(function (b) { b.addEventListener('click', function () { sb.classList.add('hidden'); }); });
+  // sidebar: drawer on mobile, icon-only "mini" mode on desktop (remembered)
+  var root = document.documentElement;
+  $$('[data-sidebar-open]').forEach(function (b) { b.addEventListener('click', function () { root.classList.add('sb-open'); }); });
+  $$('[data-sidebar-close]').forEach(function (b) { b.addEventListener('click', function () { root.classList.remove('sb-open'); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') root.classList.remove('sb-open'); });
+  $$('[data-sidebar-mini]').forEach(function (b) {
+    var sync = function () { var m = root.classList.contains('sb-mini'); b.setAttribute('aria-label', m ? 'Expand menu' : 'Collapse menu'); b.title = m ? 'Expand menu' : 'Collapse menu'; };
+    sync();
+    b.addEventListener('click', function () {
+      var m = root.classList.toggle('sb-mini'); sync();
+      try { localStorage.setItem('tsm-sb', m ? 'mini' : 'full'); } catch (e) {}
+    });
+  });
   // confirm before destructive actions
   document.addEventListener('submit', function (e) { var m = e.target.getAttribute('data-confirm'); if (m && !window.confirm(m)) e.preventDefault(); });
   // select-all checkbox for bulk actions
