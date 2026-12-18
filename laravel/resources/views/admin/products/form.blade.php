@@ -1,7 +1,7 @@
 @extends('layouts.admin', ['title' => $product->exists ? 'Edit: '.$product->name_en : 'Add product'])
 @section('content')
 @php($cost = auth('admin')->user()->hasPermission('products.view_cost'))
-<form method="post" enctype="multipart/form-data" action="{{ $product->exists ? route('admin.products.update', $product) : route('admin.products.store') }}" class="grid lg:grid-cols-[1fr_340px] gap-5 items-start">
+<form method="post" enctype="multipart/form-data" action="{{ $product->exists ? route('admin.products.update', $product) : route('admin.products.store') }}" class="grid lg:grid-cols-[minmax(0,1fr)_340px] gap-5 items-start">
 @csrf @if($product->exists) @method('PUT') @endif
 <div class="grid gap-5">
 <div class="card p-5 grid gap-3">
@@ -47,9 +47,21 @@
 <div><label class="lbl">More images</label><input type="file" name="gallery[]" accept="image/*" multiple class="text-[13px]"></div>
 </div>
 <div class="card p-5 grid gap-3"><h2 class="font-semibold">Category</h2>
-<select name="category_id" class="inp" required>@foreach($cats as $c)<option value="{{ $c->id }}" @selected(old('category_id', $product->category_id) == $c->id)>{{ str_repeat('— ', $c->depth) }}{{ $c->name_en }}</option>@endforeach</select>
-<label class="lbl">Also show in</label>
-<select name="extra_categories[]" multiple class="inp h-32">@foreach($cats as $c)<option value="{{ $c->id }}" @selected($product->exists && $product->categories->contains($c->id) && $c->id !== $product->category_id && !in_array($c->id, explode('/', $product->category?->path ?? '')))>{{ str_repeat('— ', $c->depth) }}{{ $c->name_en }}</option>@endforeach</select>
+@php($picked = collect(old('extra_categories', $product->exists ? $product->categories->pluck('id')->all() : []))->map(fn ($v) => (int) $v)->push((int) old('category_id', $product->category_id))->filter()->unique()->all())
+@php($primary = (int) old('category_id', $product->category_id))
+<div class="grid gap-2" data-cat-tree>
+<p class="text-[12px] text-mute">Tick every category this product belongs to, then choose its <b>Primary</b> one (used for the link and breadcrumb).</p>
+@if($cats->count() > 12)<input class="inp min-h-[34px]" placeholder="Filter categories…" data-cat-filter>@endif
+<ul class="max-h-72 overflow-y-auto rounded-lg border border-line divide-y divide-[#F3EDE2]">
+@foreach($cats as $c)
+<li class="flex items-center gap-2 px-2.5 py-1.5 text-[13px] hover:bg-[#FBF8F3]" data-cat-item="{{ \Illuminate\Support\Str::lower($c->name_en) }}" style="padding-left: {{ 10 + $c->depth * 20 }}px">
+<label class="flex items-center gap-2 flex-1 min-w-0 cursor-pointer"><input type="checkbox" name="extra_categories[]" value="{{ $c->id }}" data-cat-box="{{ $c->id }}" @checked(in_array($c->id, $picked))><span class="truncate {{ $c->depth ? '' : 'font-semibold' }}">{{ $c->name_en }}</span></label>
+<label class="flex items-center gap-1 text-[11px] text-mute cursor-pointer shrink-0"><input type="radio" name="category_id" value="{{ $c->id }}" @checked($primary === $c->id) required> Primary</label>
+</li>
+@endforeach
+</ul>
+<a href="{{ route('admin.categories.index') }}" target="_blank" class="text-[12px] text-goldd underline w-max">+ Manage categories</a>
+</div>
 <div><label class="lbl">Brand</label><select name="brand_id" class="inp"><option value="">—</option>@foreach($brands as $b)<option value="{{ $b->id }}" @selected($product->brand_id == $b->id)>{{ $b->name }}</option>@endforeach</select></div>
 </div>
 <div class="card p-5 grid gap-2"><h2 class="font-semibold">Frequently bought together</h2><p class="text-[12px] text-mute">Shown as the Secret Box on the product page and as suggestions in the bag (hold Ctrl/Cmd to pick several).</p>

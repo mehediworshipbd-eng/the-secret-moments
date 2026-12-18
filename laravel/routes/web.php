@@ -80,6 +80,8 @@ Route::prefix(config('shop.admin_path', 'admin'))->name('admin.')->group(functio
             Route::post('/categories', [Admin\CategoryController::class, 'store'])->name('categories.store');
             Route::put('/categories/{category}', [Admin\CategoryController::class, 'update'])->name('categories.update');
             Route::delete('/categories/{category}', [Admin\CategoryController::class, 'destroy'])->name('categories.destroy');
+            Route::post('/categories/reorder', [Admin\CategoryController::class, 'reorder'])->name('categories.reorder');
+            Route::post('/categories/{category}/toggle', [Admin\CategoryController::class, 'toggle'])->name('categories.toggle');
         });
         Route::middleware('admin:stock.view')->group(function () {
             Route::get('/stock', [Admin\StockController::class, 'index'])->name('stock.index');
