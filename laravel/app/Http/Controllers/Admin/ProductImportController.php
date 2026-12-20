@@ -91,8 +91,10 @@ class ProductImportController extends Controller
         $groups = [];
         foreach ($rows as $r) {
             if (! empty($r['parent_sku'])) continue;
-            $src = $r['category'] ?? '';
-            $groups[$src] ??= ['source' => $src, 'count' => 0, 'match' => $matcher->match($src)];
+            // group by the one category of theirs that decided the match (a product often lists several)
+            $match = $matcher->match($r['category'] ?? '');
+            $src = $match['source'] ?: ($r['category'] ?? '');
+            $groups[$src] ??= ['source' => $src, 'count' => 0, 'match' => $match];
             $groups[$src]['count']++;
         }
         uasort($groups, fn ($a, $b) => $b['count'] <=> $a['count']);
