@@ -6,7 +6,7 @@
 <div><label class="lbl">Status</label><select name="status" class="inp"><option value="">All</option>@foreach(['active', 'draft', 'hidden'] as $s)<option @selected(request('status') === $s)>{{ $s }}</option>@endforeach</select></div>
 <div><label class="lbl">Stock</label><select name="stock" class="inp"><option value="">All</option><option value="out" @selected(request('stock') === 'out')>Out of stock</option></select></div>
 <button class="btn-primary">Filter</button>
-@if(auth('admin')->user()->hasPermission('products.edit'))<a href="{{ route('admin.products.create') }}" class="btn-gold ml-auto">+ Add product</a>@endif
+@if(auth('admin')->user()->hasPermission('products.edit'))<a href="{{ route('admin.products.import.index') }}" class="btn ml-auto">Bulk import</a><a href="{{ route('admin.products.create') }}" class="btn-gold">+ Add product</a>@endif
 </form>
 @php($cost = auth('admin')->user()->hasPermission('products.view_cost'))
 <div class="card overflow-x-auto"><table class="tbl min-w-[860px]"><thead><tr><th>Product</th><th>Category</th><th class="text-right">Price</th>@if($cost)<th class="text-right">Cost</th><th class="text-right">Margin</th>@endif<th class="text-right">Stock</th><th class="text-right">Sold</th><th>Status</th><th></th></tr></thead><tbody>
