@@ -49,4 +49,9 @@ return [
     'Shower Gel & Soap' => 'Cosmetic > Bath & Body > Shower Gel',
     'Shower Gel & Cream' => 'Cosmetic > Bath & Body > Shower Gel',
     'Body & Fitness' => 'Cosmetic > Skin Care',
+
+    // lacefitawala.com > Outfits > Women > Inner Garments
+    'T-shirt Bras' => 'Inner Garments > Bras > T-Shirt',
+    'Full Coverage' => 'Inner Garments > Bras > Full Cover',
+    'Push-Up' => 'Inner Garments > Bras > Push Up',
 ];
