@@ -69,7 +69,8 @@ class CloviaClient
         preg_match_all('#<script[^>]*application/ld\+json[^>]*>(.*?)</script>#is', $html, $m);
         $out = [];
         foreach ($m[1] as $raw) {
-            $d = json_decode(trim($raw), true) ?? json_decode(preg_replace('/,\s*([}\]])/', '$1', trim($raw)), true);
+            // raw line breaks/tabs inside their strings and trailing commas break json_decode
+            $d = json_decode(trim($raw), true) ?? json_decode(preg_replace('/,\s*([}\]])/', '$1', preg_replace('/[\x00-\x1F]+/', ' ', trim($raw))), true);
             if (is_array($d)) $out[] = $d;
         }
         return $out;
