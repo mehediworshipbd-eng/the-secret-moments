@@ -4,6 +4,7 @@ use App\Models\Admin;
 use App\Models\OtpCode;
 use App\Models\Shipment;
 use App\Services\Courier\CourierManager;
+use App\Services\Import\CloviaClient;
 use App\Services\Import\ImageStore;
 use App\Services\Import\ProductImporter;
 use App\Services\Import\WooStoreClient;
@@ -30,6 +31,29 @@ Artisan::command('tsm:fetch-woo {site} {category} {--out=} {--limit=0} {--prefix
     WooStoreClient::writeCsv($out, $rows);
     $this->info(count($rows)." rows saved to {$out}");
 })->purpose('Download products of a WooCommerce category into an import CSV');
+
+// Bulk products from clovia.com (custom store): only sections that match our Inner Garments categories.
+// Prices are rupees x --rate. Writes rows as it goes, so a stopped run keeps what it read.
+// php artisan tsm:fetch-clovia --rate=1.28        (test first with --limit=3)
+Artisan::command('tsm:fetch-clovia {--rate=1.28 : rupee to taka} {--out=} {--limit=0 : products per listing, 0 = all} {--only= : comma list, e.g. "Push Up,Thong"}', function () {
+    $out = $this->option('out') ?: storage_path('app/imports/clovia-inner-garments.csv');
+    $client = new CloviaClient((float) $this->option('rate'));
+    $only = $this->option('only') ? explode(',', $this->option('only')) : null;
+    $this->info('Reading Clovia category pages...');
+    $picked = $client->pick(fn ($m) => $this->line('  '.$m), (int) $this->option('limit'), $only);
+    $this->info(count($picked).' products to read. Reading details (sizes, photos, prices)...');
+    WooStoreClient::writeCsv($out, []);
+    $bar = $this->output->createProgressBar(count($picked)); $rows = 0; $miss = 0;
+    foreach ($picked as $sku => $item) {
+        $r = $client->productRows($item['url'], $item['category'], $sku);
+        if (! $r) $miss++;
+        WooStoreClient::writeCsv($out, $r, append: true);
+        $rows += count($r);
+        $bar->advance();
+    }
+    $bar->finish(); $this->newLine();
+    $this->info("{$rows} rows saved to {$out}".($miss ? " ({$miss} product pages could not be read)" : ''));
+})->purpose('Download matching clovia.com products into an import CSV');
 
 // Bulk products, step 2: import a CSV (our template or a WooCommerce export). Same SKU again = update, not duplicate.
 // php artisan tsm:import-products storage/app/imports/lacefitawala-com-colour-cosmetics.csv --root=cosmetic --status=draft --stock=10

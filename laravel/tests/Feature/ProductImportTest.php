@@ -140,4 +140,25 @@ class ProductImportTest extends TestCase
         $this->assertStringContainsString('Colour Cosmetics > Lip Makeup > Lipstick', $rows[0]['category']);
         $this->get($j['done_url'])->assertOk()->assertSee('Cosmetic &gt; Lips &gt; Lipstick', false);
     }
+
+    public function test_clovia_pages_become_rows_with_sizes_and_taka_prices(): void
+    {
+        $list = '<script type="application/ld+json">{"@type":"CollectionPage","mainEntity":{"numberOfItems":"1","itemListElement":[{"item":{"@type":"Product","name":"Lace Push Up Bra","url":"https://www.clovia.com/product/lace-push-up/","sku":"BR1"}}]}}</script>';
+        $prod = '<script type="application/ld+json">{"@type":"Product","name":"Lace Push Up Bra","color":"Red","image":["https://image.clovia.com/a.jpg","https://image.clovia.com/b.jpg"],"offers":{"price":500,"availability":"https://schema.org/InStock","priceSpecification":{"price":1000}}}</script>'
+            .'<li id="DescriptionTab"><div class="prdetail"><p>Item Code : X</p></div><div class="prdetail"><p>Soft <b>lace</b></p><ul><li>Padded</li></ul></div><section class="mnfData">'
+            .'<span class="sizeText ">32B</span><span class="sizeText ">34B</span>';
+        Http::fake(['www.clovia.com/bras/push-up-bra/s/*' => Http::response($list), 'www.clovia.com/product/*' => Http::response($prod), '*' => Http::response('')]);
+
+        $c = new \App\Services\Import\CloviaClient(1.28, 0);
+        $picked = $c->pick(null, 0, ['Push Up']);
+        $this->assertSame(['BR1'], array_keys($picked));
+        $rows = $c->productRows($picked['BR1']['url'], $picked['BR1']['category'], 'BR1');
+        $this->assertCount(3, $rows);
+        $this->assertSame(['CL-BR1', 'Inner Garments > Bras > Push Up', '640', '1280', 'Clovia'], [$rows[0]['sku'], $rows[0]['category'], $rows[0]['price'], $rows[0]['regular_price'], $rows[0]['brand']]);
+        $this->assertStringContainsString('Padded', $rows[0]['description']);
+        $this->assertStringNotContainsString('Item Code', $rows[0]['description']);
+        $this->assertSame(['32B', '34B'], [$rows[1]['variant_label'], $rows[2]['variant_label']]);
+        $this->assertSame('CL-BR1', $rows[2]['parent_sku']);
+        $this->assertSame('Push Up', (new CategoryMatcher('inner-garments'))->match($rows[0]['category'])['category']->name_en);
+    }
 }
