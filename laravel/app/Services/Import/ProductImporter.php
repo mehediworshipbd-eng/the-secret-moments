@@ -50,7 +50,7 @@ class ProductImporter
      */
     public function __construct(private StockService $stock, private ImageStore $images, private array $opt = [])
     {
-        $this->opt += ['root' => null, 'fallback' => null, 'status' => 'draft', 'default_stock' => 0, 'images' => true, 'update' => true, 'max_images' => 5];
+        $this->opt += ['root' => null, 'fallback' => null, 'status' => 'draft', 'default_stock' => 0, 'images' => true, 'update' => true, 'max_images' => 5, 'skip_unmatched' => false];
         $this->matcher = new CategoryMatcher($this->opt['root']);
         $this->fallback = $this->opt['fallback'] ? Category::find($this->opt['fallback']) : ($this->opt['root'] ? Category::where('slug', $this->opt['root'])->first() : null);
     }
@@ -112,6 +112,7 @@ class ProductImporter
         if ($product && ! $this->opt['update']) return ['result' => 'skipped', 'message' => "{$name}: SKU {$sku} already exists"];
 
         $match = $this->matcher->match($row['category'] ?? '');
+        if (! $match['category'] && $this->opt['skip_unmatched']) return ['result' => 'skipped', 'message' => "{$name}: no matching category (".Str::limit($row['category'] ?? '', 80).')'];
         $cat = $match['category'] ?? $this->fallback;
         if (! $cat) return ['result' => 'error', 'message' => "{$name}: category \"".($row['category'] ?? '')."\" not found and no fallback category chosen"];
 

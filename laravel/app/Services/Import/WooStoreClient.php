@@ -69,9 +69,13 @@ class WooStoreClient
     public function productsPage(string $categorySlug, int $page): array
     {
         $this->categories();
-        $cat = collect($this->cats)->firstWhere('slug', $categorySlug);
-        if (! $cat) throw new \RuntimeException("Category \"{$categorySlug}\" not found on {$this->site}");
-        $batch = $this->get('products', ['category' => $cat['id'], 'per_page' => 100, 'page' => $page]);
+        $query = ['per_page' => 100, 'page' => $page];
+        if ($categorySlug !== 'all') { // "all" = the whole shop; the importer then keeps only what matches our categories
+            $cat = collect($this->cats)->firstWhere('slug', $categorySlug);
+            if (! $cat) throw new \RuntimeException("Category \"{$categorySlug}\" not found on {$this->site}");
+            $query['category'] = $cat['id'];
+        }
+        $batch = $this->get('products', $query);
         $rows = [];
         foreach ($batch as $p) array_push($rows, ...$this->rows($p));
         return [$rows, count($batch) === 100];

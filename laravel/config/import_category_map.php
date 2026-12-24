@@ -54,4 +54,22 @@ return [
     'T-shirt Bras' => 'Inner Garments > Bras > T-Shirt',
     'Full Coverage' => 'Inner Garments > Bras > Full Cover',
     'Push-Up' => 'Inner Garments > Bras > Push Up',
+
+    // nightgallerybd.com (whole shop, imported with --root=health-care --skip-unmatched)
+    'Condoms' => 'Health Care > Condom / Contraceptive',
+    'Condom Brands' => 'Health Care > Condom / Contraceptive',
+    'Magic Condom' => 'Health Care > Condom / Contraceptive',
+    'Female Condoms' => 'Health Care > Condom / Contraceptive',
+    'Lube Gel' => 'Health Care > Personal Lubricant',
+    'Lubricant Gel' => 'Health Care > Personal Lubricant',
+    'Sexual Wellness' => 'Health Care > Secret Care',
+    'Viga Spray' => 'Health Care > Secret Care',
+    'Female Supplements' => 'Health Care > Secret Care',
+    'Massage Cream & Oil' => 'Health Care > Secret Care',
+    'Vibration Ring' => 'Health Care > Personal Toy',
+    'Sex Toy' => 'Health Care > Personal Toy',
+    'Pregnancy Test Kit' => 'Health Care > Pregnancy Strip',
+    'Female Care' => 'Health Care > Female Hygiene Care',
+    'Health Products' => 'Health Care > General',
+    'Combo Pack' => 'Health Care', // mixed bundles (condom + lube + spray)
 ];

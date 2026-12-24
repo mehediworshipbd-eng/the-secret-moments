@@ -131,6 +131,7 @@ class ProductImportController extends Controller
             'default_stock' => max(0, (int) $request->input('default_stock', 0)),
             'images' => $request->boolean('images', true),
             'update' => $request->boolean('update', true),
+            'skip_unmatched' => $request->boolean('skip_unmatched'),
         ];
     }
 

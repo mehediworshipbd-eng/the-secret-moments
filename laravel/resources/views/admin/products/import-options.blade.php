@@ -7,4 +7,5 @@
 <div class="flex flex-wrap gap-4 text-[13px]">
 <label class="flex items-center gap-2"><input type="hidden" name="images" value="0"><input type="checkbox" name="images" value="1" checked> Download photos</label>
 <label class="flex items-center gap-2"><input type="hidden" name="update" value="0"><input type="checkbox" name="update" value="1" checked> Update products that already exist (same SKU)</label>
+<label class="flex items-center gap-2"><input type="hidden" name="skip_unmatched" value="0"><input type="checkbox" name="skip_unmatched" value="1"> Skip products that fit none of our categories</label>
 </div>
