@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Services\ProductFilter;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -16,7 +17,8 @@ class PageCache
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (! config('shop.page_cache') || ! $request->isMethod('GET') || auth('customer')->check() || $request->hasSession() && $request->session()->has('errors')) {
+        if (! config('shop.page_cache') || ! $request->isMethod('GET') || auth('customer')->check() || $request->hasSession() && $request->session()->has('errors')
+            || ProductFilter::isFiltered($request)) { // endless filter combinations would only fill the disk
             return $next($request);
         }
         $key = 'page:'.Cache::get('page_cache_version', 1).':'.sha1($request->fullUrl());
