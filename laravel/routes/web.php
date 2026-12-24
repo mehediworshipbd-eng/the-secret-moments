@@ -69,6 +69,15 @@ Route::prefix(config('shop.admin_path', 'admin'))->name('admin.')->group(functio
 
         Route::middleware('admin:products.view')->group(function () {
             Route::get('/products', [Admin\ProductController::class, 'index'])->name('products.index');
+            Route::middleware('admin:products.edit')->prefix('products/import')->name('products.import.')->group(function () {
+                Route::get('/', [Admin\ProductImportController::class, 'index'])->name('index');
+                Route::get('/template', [Admin\ProductImportController::class, 'template'])->name('template');
+                Route::post('/upload', [Admin\ProductImportController::class, 'upload'])->name('upload');
+                Route::post('/fetch', [Admin\ProductImportController::class, 'fetchShop'])->name('fetch');
+                Route::get('/{token}', [Admin\ProductImportController::class, 'show'])->name('show');
+                Route::get('/{token}/csv', [Admin\ProductImportController::class, 'download'])->name('download');
+                Route::post('/{token}/run', [Admin\ProductImportController::class, 'run'])->name('run');
+            });
             Route::get('/products/create', [Admin\ProductController::class, 'create'])->name('products.create')->middleware('admin:products.edit');
             Route::post('/products', [Admin\ProductController::class, 'store'])->name('products.store')->middleware('admin:products.edit');
             Route::get('/products/{product}/edit', [Admin\ProductController::class, 'edit'])->name('products.edit');
