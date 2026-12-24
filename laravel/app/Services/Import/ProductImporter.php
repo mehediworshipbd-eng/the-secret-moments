@@ -50,7 +50,7 @@ class ProductImporter
      */
     public function __construct(private StockService $stock, private ImageStore $images, private array $opt = [])
     {
-        $this->opt += ['root' => null, 'fallback' => null, 'status' => 'draft', 'default_stock' => 0, 'images' => true, 'update' => true, 'max_images' => 5, 'skip_unmatched' => false];
+        $this->opt += ['root' => null, 'fallback' => null, 'status' => 'draft', 'default_stock' => 0, 'images' => true, 'update' => true, 'max_images' => 5, 'skip_unmatched' => false, 'adult' => false];
         $this->matcher = new CategoryMatcher($this->opt['root']);
         $this->fallback = $this->opt['fallback'] ? Category::find($this->opt['fallback']) : ($this->opt['root'] ? Category::where('slug', $this->opt['root'])->first() : null);
     }
@@ -132,6 +132,8 @@ class ProductImporter
             'weight_grams' => is_numeric($row['weight_grams'] ?? null) ? (int) $row['weight_grams'] : null,
         ], fn ($v) => $v !== null) + ['status' => $status]);
         if ($status === 'active') $product->published_at ??= now();
+        // --adult: sexual-wellness items; the parcel and SMS show the discreet name, not the product name
+        if ($this->opt['adult']) { $product->is_adult = 1; $product->discreet_name = $product->discreet_name ?: 'Personal care item'; }
         $product->save();
 
         $ids = array_map('intval', explode('/', $cat->path));

@@ -57,11 +57,11 @@ Artisan::command('tsm:fetch-clovia {--rate=1.28 : rupee to taka} {--out=} {--lim
 
 // Bulk products, step 2: import a CSV (our template or a WooCommerce export). Same SKU again = update, not duplicate.
 // php artisan tsm:import-products storage/app/imports/lacefitawala-com-colour-cosmetics.csv --root=cosmetic --status=draft --stock=10
-Artisan::command('tsm:import-products {file} {--root= : main category slug to match names inside, e.g. cosmetic} {--fallback= : category id for rows with no match} {--status=draft} {--stock=0 : opening stock for new products} {--no-images} {--no-update} {--skip-unmatched : leave out products whose category matches none of ours}', function (string $file) {
+Artisan::command('tsm:import-products {file} {--root= : main category slug to match names inside, e.g. cosmetic} {--fallback= : category id for rows with no match} {--status=draft} {--stock=0 : opening stock for new products} {--no-images} {--no-update} {--skip-unmatched : leave out products whose category matches none of ours} {--adult : mark as adult (discreet name on parcel)}', function (string $file) {
     if (! is_file($file)) { $this->error("File not found: {$file}"); return 1; }
     $importer = new ProductImporter(app(StockService::class), app(ImageStore::class), [
         'root' => $this->option('root'), 'fallback' => $this->option('fallback'), 'status' => $this->option('status'),
-        'default_stock' => (int) $this->option('stock'), 'images' => ! $this->option('no-images'), 'update' => ! $this->option('no-update'), 'skip_unmatched' => (bool) $this->option('skip-unmatched'),
+        'default_stock' => (int) $this->option('stock'), 'images' => ! $this->option('no-images'), 'update' => ! $this->option('no-update'), 'skip_unmatched' => (bool) $this->option('skip-unmatched'), 'adult' => (bool) $this->option('adult'),
     ]);
     $rows = ProductImporter::readCsv($file);
     $count = []; $notExact = [];
