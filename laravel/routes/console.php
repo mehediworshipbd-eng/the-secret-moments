@@ -90,7 +90,7 @@ Artisan::command('tsm:sync-shipments', function (CourierManager $couriers) {
     $this->info("Synced {$n} shipments.");
 })->purpose('Update courier statuses');
 
-// Hostinger cron: * * * * * cd /home/USER/domains/thesecretmoments.com && php artisan schedule:run >> /dev/null 2>&1
+// Hostinger cron: * * * * * cd /home/USER/domains/thesecretmoments.com/app/laravel && php -d disable_functions= artisan schedule:run >> /dev/null 2>&1
 Schedule::command('tsm:sync-shipments')->everyThirtyMinutes()->withoutOverlapping();
 Schedule::command('queue:work --stop-when-empty --max-time=50')->everyMinute()->withoutOverlapping();
 Schedule::call(fn () => OtpCode::where('created_at', '<', now()->subDay())->delete())->daily();

@@ -42,19 +42,15 @@ Local demo login: `admin@thesecretmoment.com` / `Secret@2026` (only created when
 
 Tests: create an empty `tsm_test` database, then `php artisan test`.
 
-## Deploy on Hostinger (later)
+## Live site (Hostinger)
 
-1. hPanel > Advanced > PHP Configuration: PHP 8.3. Create a MySQL database + user.
-2. Upload this folder (Git deploy or File Manager) to `domains/thesecretmoments.com/`, point the domain's
-   document root to `public/` (or move `public/*` into `public_html` and fix paths in `index.php`).
-3. SSH: `composer install --no-dev --optimize-autoloader`, copy `.env.example` to `.env`, fill DB, set
-   `APP_URL=https://thesecretmoments.com`, a secret `ADMIN_PATH`, then `php artisan key:generate`,
-   `php artisan migrate --seed --force`, `php artisan tsm:create-admin you@email.com "Your Name"`,
-   `php artisan optimize`.
-4. Cron (hPanel > Advanced > Cron Jobs, every minute):
-   `cd /home/USER/domains/thesecretmoments.com && php artisan schedule:run >> /dev/null 2>&1`
-5. Dashboard > Settings: add SSLCommerz, SMS and courier keys when ready, pickup address, then replace the
-   demo products with real ones.
+- Code: `~/domains/thesecretmoments.com/app` is a clone of GitHub `main`; `public_html` is a link to `app/laravel/public`.
+- Update: merge to `main`, push, then on the server
+  `bash ~/domains/thesecretmoments.com/app/laravel/deploy/update.sh` (backs up the database first).
+- Only on the server, never in Git: `.env`, `public/uploads`, the live database, `~/.tsm-db.cnf`, `~/backups`.
+- Never import a computer database over the live one: it would erase customer orders.
+- New admin login: `php artisan tsm:create-admin you@email.com "Your Name"`.
+- Phone login and order codes stay off until an SMS provider is set in Dashboard > Settings.
 
 ## Notes
 
