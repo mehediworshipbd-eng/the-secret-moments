@@ -172,7 +172,13 @@ class ProductImporter
 
         // the main row's own single variant is a stand-in: once real variants arrive it is removed
         $placeholder = $parent->variants()->where('sku', $parentSku)->first();
-        if ($placeholder) { $placeholder->update(['sku' => Str::limit($parentSku, 59, '').'~main', 'is_active' => 0]); $placeholder->delete(); }
+        if ($placeholder) {
+            $main = Str::limit($parentSku, 59, '').'~main';
+            // an earlier run already parked a stand-in under that SKU: move it aside so the names do not clash
+            ProductVariant::withTrashed()->where('sku', $main)->where('id', '!=', $placeholder->id)->get()
+                ->each(fn ($old) => $old->forceFill(['sku' => Str::limit($parentSku, 50, '').'~old'.$old->id])->saveQuietly());
+            $placeholder->update(['sku' => $main, 'is_active' => 0]); $placeholder->delete();
+        }
 
         $variant = ProductVariant::withTrashed()->where('sku', $sku)->first();
         $this->saveVariant($parent, $variant, ['sku' => $sku, 'label_en' => $label, 'price' => $price, 'compare_price' => $compare,

@@ -122,7 +122,8 @@ class WooStoreClient
                 $detail = $this->get('products/'.$v['id']);
                 $vp = fn ($k) => isset($detail['prices'][$k]) ? $money($detail['prices'][$k]) : '';
                 $rows[] = array_merge(array_fill_keys(array_keys($row), ''), [
-                    'name' => $row['name'], 'sku' => ($vs = trim((string) ($detail['sku'] ?? ''))) !== '' && ! ctype_digit($vs) ? $vs : $sku.'-'.$v['id'],
+                    'name' => $row['name'], // some shops give every variation the main product's SKU: then make one from the variation id
+                    'sku' => ($vs = trim((string) ($detail['sku'] ?? ''))) !== '' && ! ctype_digit($vs) && $vs !== $sku ? $vs : $sku.'-'.$v['id'],
                     'price' => $vp('price'), 'regular_price' => $vp('regular_price') !== $vp('price') ? $vp('regular_price') : '',
                     'variant_label' => $label ?: 'Option '.$v['id'], 'parent_sku' => $sku,
                     'in_stock' => ! empty($detail['is_in_stock']) ? 'yes' : 'no',
