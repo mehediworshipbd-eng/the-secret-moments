@@ -1,17 +1,10 @@
-{{-- product grid; with $capsules => sub-category filter row --}}
-<div data-fscope>
-@if(!empty($capsules))
-<div class="flex gap-6 md:gap-8 overflow-x-auto snap-x scroll-px-4 no-sb -mx-4 px-4 md:mx-0 md:px-0 mb-6 border-b border-line" role="group" aria-label="Filter by sub-category">
-<button type="button" data-f="all" aria-pressed="true" class="chip">All</button>
-@foreach($capsules as $cap)
-<button type="button" data-f="{{ $cap->id }}" aria-pressed="false" class="chip">{{ $cap->name_en }}</button>
-@endforeach
-</div>
-@endif
-<div class="grid grid-cols-2 md:grid-cols-4 gap-x-3 gap-y-7 md:gap-x-6 md:gap-y-10">
+{{-- product grid --}}
+@if(count($products))
+<div class="grid grid-cols-2 {{ $cols ?? 'md:grid-cols-4' }} gap-x-3 gap-y-7 md:gap-x-6 md:gap-y-10">
 @foreach($products as $i => $p)
-<div class="flex" data-sub="{{ $p->filter_ids ?? '' }}">@include('store.partials.card', ['p' => $p, 'lazy' => $i >= ($lazyFrom ?? 0)])</div>
+@include('store.partials.card', ['p' => $p, 'lazy' => $i >= ($lazyFrom ?? 0)])
 @endforeach
 </div>
-<div data-fempty class="{{ count($products) ? 'hidden' : '' }} text-center py-10 rounded-2xl bg-sand text-mute ">New products in this category are coming soon.</div>
-</div>
+@else
+<div class="text-center py-14 px-5 rounded bg-sand text-mute">New products in this category are coming soon.</div>
+@endif

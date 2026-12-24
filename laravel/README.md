@@ -6,8 +6,8 @@ Built for Hostinger shared hosting: no Node, Redis or queue daemon needed on the
 
 ## What is inside
 
-**Storefront**: home (hero banners, Hot / Featured / category sections), category pages with sub-category
-filters and sorting, product pages with sizes/options, stock note, "Frequently bought together" Secret Box
+**Storefront**: home (hero banners, Hot / Featured / category sections), category + search pages with a filter sidebar (categories, price,
+size, colour, brand, stock, sale) and sorting, product pages with sizes/options, stock note, "Frequently bought together" Secret Box
 (10% off, set in Settings), WhatsApp order button, search, wishlist, bag, checkout (COD, SSLCommerz when
 keys are added), phone OTP, promo codes, flash sales, delivery zones, thank-you page, track order, phone-OTP
 customer login with order history, 18+ age check, Return/Refund, Privacy, Terms, FAQ pages, sitemap.xml,

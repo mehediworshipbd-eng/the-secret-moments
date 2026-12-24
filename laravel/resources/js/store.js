@@ -285,20 +285,53 @@
   }
   paintWish(); renderWish();
 
-  /* ---------- sub-category capsule filter ---------- */
-  $$('[data-fscope]').forEach(function (sc) {
-    var caps = $$('[data-f]', sc), cards = $$('[data-sub]', sc), empty = $('[data-fempty]', sc);
-    caps.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var f = b.dataset.f, shown = 0;
-        caps.forEach(function (c) {
-          var on = c === b; c.setAttribute('aria-pressed', on);
-        });
-        cards.forEach(function (el) { var ok = f === 'all' || (' ' + el.dataset.sub + ' ').indexOf(' ' + f + ' ') > -1; el.classList.toggle('hidden', !ok); if (ok) shown++; });
-        if (empty) empty.classList.toggle('hidden', shown > 0);
-      });
+  /* ---------- shop filters: change a filter, only the list is fetched again (works without JS too) ---------- */
+  var shop = $('[data-shop]');
+  if (shop) {
+    var wide = window.matchMedia('(min-width:1024px)'), ask;
+    var side = function (open) { $('[data-shop-side]').classList.toggle('is-open', open); document.documentElement.style.overflow = open ? 'hidden' : ''; };
+    var formUrl = function (f) {
+      var p = new URLSearchParams();
+      new FormData(f).forEach(function (v, k) { if (v !== '') p.append(k, v); });
+      var s = p.toString(); return f.action.split('?')[0] + (s ? '?' + s : '');
+    };
+    var load = function (url, push) {
+      if (ask) ask.abort();
+      ask = new AbortController(); shop.classList.add('is-busy');
+      return fetch(url, { signal: ask.signal, credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw r; return r.text(); }).then(function (html) {
+        var next = new DOMParser().parseFromString(html, 'text/html').querySelector('[data-shop]');
+        if (!next) throw 0;
+        // keep what the customer opened, scrolled and focused in the sidebar
+        var pane = $('[data-filter]', shop), y = pane.scrollTop, act = document.activeElement, sel = act && act.name && pane.contains(act) ? '[name="' + act.name + '"]' + (act.type === 'checkbox' ? '[value="' + CSS.escape(act.value) + '"]' : '') : '';
+        var was = $$('details', pane).map(function (d) { return d.open; }), panel = $('[data-shop-side]', shop).classList.contains('is-open');
+        shop.innerHTML = next.innerHTML; pane = $('[data-filter]', shop);
+        var ds = $$('details', pane); if (ds.length === was.length) ds.forEach(function (d, i) { d.open = was[i]; });
+        pane.scrollTop = y; if (panel) side(true);
+        var again = sel && $(sel, pane); if (again) again.focus({ preventScroll: true });
+        if (push) history.pushState({ shop: 1 }, '', url);
+        shop.classList.remove('is-busy'); paintWish(); applyText();
+        if (wide.matches && shop.getBoundingClientRect().top < 0) shop.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }).catch(function (e) { if (e && e.name === 'AbortError') return; location.href = url; });
+    };
+    var applyText = function () { var b = $('[data-apply] button', shop), n = $('[data-total]', shop); if (b && n) b.textContent = 'Show ' + n.textContent; };
+    applyText();
+    shop.addEventListener('change', function (e) {
+      var f = e.target.closest('[data-filter],[data-sort]'); if (f) load(formUrl(f), true);
     });
-  });
+    shop.addEventListener('submit', function (e) {
+      e.preventDefault(); load(formUrl(e.target), true);
+      if (!wide.matches) { side(false); shop.scrollIntoView({ block: 'start' }); }
+    });
+    shop.addEventListener('click', function (e) {
+      if (e.target.closest('[data-side-open]')) side(true);
+      else if (e.target.closest('[data-side-close]')) side(false);
+      var a = e.target.closest('a[data-soft]');
+      if (a && !e.metaKey && !e.ctrlKey) { e.preventDefault(); load(a.href, true); }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') side(false); });
+    wide.addEventListener('change', function () { side(false); });
+    window.addEventListener('popstate', function () { load(location.href, false); });
+  }
 
   /* ---------- newsletter ---------- */
   $$('[data-newsletter]').forEach(function (f) {

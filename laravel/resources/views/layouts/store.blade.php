@@ -19,7 +19,7 @@
 <link rel="preload" href="{{ asset('assets/fonts/jost.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ asset('assets/fonts/marcellus.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ asset('assets/css/store.css') }}?v={{ filemtime(public_path('assets/css/store.css')) }}">
-<script>window.TSM={base:@json(url('/')),api:@json(url('/api/v1')),csrf:@json(csrf_token())};</script>
+<script>document.documentElement.className='js';window.TSM={base:@json(url('/')),api:@json(url('/api/v1')),csrf:@json(csrf_token())};</script>
 <script defer src="{{ asset('assets/js/store.js') }}?v={{ filemtime(public_path('assets/js/store.js')) }}"></script>
 @stack('head')
 </head>
