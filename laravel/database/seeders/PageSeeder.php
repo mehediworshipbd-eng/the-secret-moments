@@ -55,7 +55,7 @@ class PageSeeder extends Seeder
 HTML],
             'privacy-policy' => ['Privacy Policy', <<<HTML
 <p><em>Last updated: 16 December 2026</em></p>
-<p>The Secret Moments ("we", "us") runs the website thesecretmoment.com. Your privacy matters even more to us because we sell personal and intimate products. This policy explains what we collect and how we protect it.</p>
+<p>The Secret Moments ("we", "us") runs the website thesecretmoments.com. Your privacy matters even more to us because we sell personal and intimate products. This policy explains what we collect and how we protect it.</p>
 <h2>1. Who can use this site</h2>
 <p>This website is only for adults aged <strong>18 years or older</strong>. We do not knowingly collect information from anyone under 18. If you believe a minor has placed an order, contact us and we will delete the data.</p>
 <h2>2. What we collect</h2>
@@ -96,7 +96,7 @@ HTML],
 HTML],
             'terms-and-conditions' => ['Terms & Conditions', <<<HTML
 <p><em>Last updated: 16 December 2026</em></p>
-<p>By using thesecretmoment.com or placing an order, you agree to these terms. Please read them carefully.</p>
+<p>By using thesecretmoments.com or placing an order, you agree to these terms. Please read them carefully.</p>
 <h2>1. Age requirement</h2>
 <p>You must be at least <strong>18 years old</strong> to use this website and buy from us. By confirming the age check and placing an order you confirm that you are 18 or older. We may cancel any order if we believe the buyer is under 18.</p>
 <h2>2. Products and information</h2>

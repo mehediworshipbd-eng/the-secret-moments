@@ -41,6 +41,21 @@ class ShopFlowTest extends TestCase
         $this->assertSame('pending', $order->status);
     }
 
+    public function test_live_site_never_shows_the_login_code_without_an_sms_provider(): void
+    {
+        $this->app['env'] = 'production';
+        config(['shop.otp_dev_bypass' => true]);
+        $otp = app(\App\Services\OtpService::class);
+        $r = $otp->send('01711000111', 'login');
+        $available = $otp->available();
+        $this->app['env'] = 'testing';
+
+        $this->assertFalse($r['ok']);
+        $this->assertArrayNotHasKey('dev_code', $r);
+        $this->assertFalse($available);
+        $this->assertDatabaseCount('otp_codes', 0);
+    }
+
     public function test_confirm_takes_stock_and_cancel_returns_it(): void
     {
         $this->actingAs(Admin::first(), 'admin');

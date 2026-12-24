@@ -11,15 +11,24 @@ class OtpService
 {
     public function __construct(private SmsService $sms) {}
 
-    /** True when OTP is shown on screen instead of sent (local dev, or no SMS provider yet). */
+    /** True when OTP is shown on screen instead of sent. Never on the live site: anyone could log in as any phone. */
     public function devMode(): bool
     {
-        return config('shop.otp_dev_bypass') || ! $this->sms->configured();
+        return ! app()->isProduction() && (config('shop.otp_dev_bypass') || ! $this->sms->configured());
+    }
+
+    /** False on the live site until an SMS provider is connected (no way to deliver a code). */
+    public function available(): bool
+    {
+        return $this->devMode() || $this->sms->configured();
     }
 
     /** @return array{ok:bool, message:string, dev_code?:string} */
     public function send(string $phone, string $purpose, ?string $ip = null): array
     {
+        if (! $this->available()) {
+            return ['ok' => false, 'message' => 'Phone login is not available yet. You can still order, and we will call you to confirm.'];
+        }
         $key = "otp:{$phone}";
         if (RateLimiter::tooManyAttempts($key, 3)) {
             return ['ok' => false, 'message' => 'Too many codes requested. Please try again in '.ceil(RateLimiter::availableIn($key) / 60).' minutes.'];

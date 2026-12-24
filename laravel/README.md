@@ -1,7 +1,7 @@
 # The Secret Moments: Laravel shop + dashboard
 
 Storefront (black, flat gold and white design, fonts served from the site itself) and admin dashboard for
-**thesecretmoment.com**. Laravel 13, PHP 8.3+, MySQL/MariaDB, Blade + Tailwind + small vanilla JS.
+**thesecretmoments.com**. Laravel 13, PHP 8.3+, MySQL/MariaDB, Blade + Tailwind + small vanilla JS.
 Built for Hostinger shared hosting: no Node, Redis or queue daemon needed on the server.
 
 ## What is inside
@@ -45,14 +45,14 @@ Tests: create an empty `tsm_test` database, then `php artisan test`.
 ## Deploy on Hostinger (later)
 
 1. hPanel > Advanced > PHP Configuration: PHP 8.3. Create a MySQL database + user.
-2. Upload this folder (Git deploy or File Manager) to `domains/thesecretmoment.com/`, point the domain's
+2. Upload this folder (Git deploy or File Manager) to `domains/thesecretmoments.com/`, point the domain's
    document root to `public/` (or move `public/*` into `public_html` and fix paths in `index.php`).
 3. SSH: `composer install --no-dev --optimize-autoloader`, copy `.env.example` to `.env`, fill DB, set
-   `APP_URL=https://thesecretmoment.com`, a secret `ADMIN_PATH`, then `php artisan key:generate`,
+   `APP_URL=https://thesecretmoments.com`, a secret `ADMIN_PATH`, then `php artisan key:generate`,
    `php artisan migrate --seed --force`, `php artisan tsm:create-admin you@email.com "Your Name"`,
    `php artisan optimize`.
 4. Cron (hPanel > Advanced > Cron Jobs, every minute):
-   `cd /home/USER/domains/thesecretmoment.com && php artisan schedule:run >> /dev/null 2>&1`
+   `cd /home/USER/domains/thesecretmoments.com && php artisan schedule:run >> /dev/null 2>&1`
 5. Dashboard > Settings: add SSLCommerz, SMS and courier keys when ready, pickup address, then replace the
    demo products with real ones.
 

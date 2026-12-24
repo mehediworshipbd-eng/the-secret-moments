@@ -27,7 +27,7 @@ class CheckoutController extends Controller
 
     private function otpRequired(): bool
     {
-        return $this->settings->bool('otp_required_for_cod', true) || $this->settings->bool('otp_required_for_guest', true);
+        return $this->otp->available() && ($this->settings->bool('otp_required_for_cod', true) || $this->settings->bool('otp_required_for_guest', true));
     }
 
     public function cart() { return view('store.cart'); }

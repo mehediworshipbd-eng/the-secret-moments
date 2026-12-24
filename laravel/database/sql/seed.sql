@@ -5,7 +5,7 @@ SET NAMES utf8mb4;
 INSERT INTO settings (`group`, `key`, value, type, is_encrypted) VALUES
 ('general','site_name','The Secret Moments','string',0),
 ('general','site_tagline','Be Confidence, Inspiring Feelings.','string',0),
-('general','site_url','https://thesecretmoment.com','string',0),
+('general','site_url','https://thesecretmoments.com','string',0),
 ('general','logo','assets/img/logo.svg','image',0),
 ('general','logo_light','assets/img/logo-light.svg','image',0),
 ('general','currency_symbol','৳','string',0),
