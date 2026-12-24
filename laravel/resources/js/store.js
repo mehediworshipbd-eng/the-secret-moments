@@ -302,11 +302,11 @@
         var next = new DOMParser().parseFromString(html, 'text/html').querySelector('[data-shop]');
         if (!next) throw 0;
         // keep what the customer opened, scrolled and focused in the sidebar
-        var pane = $('[data-filter]', shop), y = pane.scrollTop, act = document.activeElement, sel = act && act.name && pane.contains(act) ? '[name="' + act.name + '"]' + (act.type === 'checkbox' ? '[value="' + CSS.escape(act.value) + '"]' : '') : '';
+        var pane = $('[data-filter]', shop), y = $('.shop-body', pane).scrollTop, act = document.activeElement, sel = act && act.id && pane.contains(act) ? '#' + act.id : act && act.name && pane.contains(act) ? '[name="' + act.name + '"]' + (act.type === 'checkbox' ? '[value="' + CSS.escape(act.value) + '"]' : '') : '';
         var was = $$('details', pane).map(function (d) { return d.open; }), panel = $('[data-shop-side]', shop).classList.contains('is-open');
         shop.innerHTML = next.innerHTML; pane = $('[data-filter]', shop);
         var ds = $$('details', pane); if (ds.length === was.length) ds.forEach(function (d, i) { d.open = was[i]; });
-        pane.scrollTop = y; if (panel) side(true);
+        $('.shop-body', pane).scrollTop = y; if (panel) side(true);
         var again = sel && $(sel, pane); if (again) again.focus({ preventScroll: true });
         if (push) history.pushState({ shop: 1 }, '', url);
         shop.classList.remove('is-busy'); paintWish(); applyText();
@@ -315,6 +315,17 @@
     };
     var applyText = function () { var b = $('[data-apply] button', shop), n = $('[data-total]', shop); if (b && n) b.textContent = 'Show ' + n.textContent; };
     applyText();
+    // price slider: handles write into the From / To boxes, which are what the form sends
+    shop.addEventListener('input', function (e) {
+      var box = e.target.type === 'range' && e.target.closest('[data-price-range]'); if (!box) return;
+      var st = JSON.parse(box.dataset.priceRange), lo = $('#pr-lo', box), hi = $('#pr-hi', box), n = st.length - 1;
+      if (+lo.value >= +hi.value) { if (e.target === lo) lo.value = +hi.value - 1; else hi.value = +lo.value + 1; }
+      var a = +lo.value, b = +hi.value;
+      $('#p-min', shop).value = a ? st[a] : ''; $('#p-max', shop).value = b < n ? st[b] : '';
+      lo.setAttribute('aria-valuetext', tk(st[a])); hi.setAttribute('aria-valuetext', tk(st[b]));
+      var f = $('.price-track span', box); f.style.left = a / n * 100 + '%'; f.style.right = 100 - b / n * 100 + '%';
+      $$('.price-bars i', box).forEach(function (el, i) { el.classList.toggle('on', i >= a && i < b); });
+    });
     shop.addEventListener('change', function (e) {
       var f = e.target.closest('[data-filter],[data-sort]'); if (f) load(formUrl(f), true);
     });

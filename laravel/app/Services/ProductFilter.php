@@ -79,10 +79,37 @@ class ProductFilter
             'ids' => $without(null)->pluck('id')->all(),
             'picked' => $picked,
             'groups' => $groups,
-            'price' => ['min' => (int) floor($rows->min('min_price') ?? 0), 'max' => (int) ceil($rows->max('min_price') ?? 0)],
+            'price' => $this->priceScale($rows, $without('price')),
             'stock' => $without('stock')->where('total_stock', '>', 0)->count(),
             'sale' => $without('sale')->filter(fn ($p) => $this->onSale($p))->count(),
         ];
+    }
+
+    /**
+     * Stops of the price slider and how many products sit between them (the small bars above it).
+     * Stops grow by percent, not by taka, so ৳50 soaps and ৳12,000 devices both get room on one slider.
+     */
+    private function priceScale(Collection $all, Collection $shown): array
+    {
+        $min = (int) floor($all->min('min_price') ?? 0);
+        $max = (int) ceil($all->max('min_price') ?? 0);
+        $steps = [$min];
+        if ($max > $min) {
+            $from = max(1, $min);
+            for ($i = 1; $i < 24; $i++) {
+                $v = $from * ($max / $from) ** ($i / 24);
+                $unit = 10 ** max(0, (int) floor(log10($v)) - 1); // 1,237 => 1,200
+                $v = (int) (round($v / $unit) * $unit);
+                if ($v > end($steps) && $v < $max) $steps[] = $v;
+            }
+            $steps[] = $max;
+        }
+        $bars = array_fill(0, max(0, count($steps) - 1), 0);
+        foreach ($shown as $p) {
+            for ($i = count($bars) - 1; $i > 0 && $p->min_price < $steps[$i]; $i--);
+            if ($bars) $bars[$i]++;
+        }
+        return ['min' => $min, 'max' => $max, 'steps' => $steps, 'bars' => $bars];
     }
 
     private function onSale(object $p): bool
@@ -157,19 +184,27 @@ class ProductFilter
         return array_values(array_unique($out));
     }
 
+    /** Small photo of a main category (the ready 96px copy when there is one). */
+    private function thumb(Category $c): string
+    {
+        $path = $c->image ?: 'assets/img/cat-'.$c->slug.'.webp';
+        $xs = preg_replace('/\.webp$/', '-xs.webp', $path);
+        return is_file(public_path($xs)) ? $xs : $path;
+    }
+
     /**
      * Category tree for the sidebar: every main category, and the open one with what is inside it.
      * Categories without products are left out (the one being viewed always stays).
      */
     public function tree(?Category $current): array
     {
-        $data = Cache::remember('cat_counts:'.Cache::get('page_cache_version', 1), 3600, function () {
-            $cats = Category::where('is_active', 1)->orderBy('sort_order')->orderBy('id')->get(['id', 'parent_id', 'name_en', 'slug', 'path']);
+        $data = Cache::remember('cat_tree:'.Cache::get('page_cache_version', 1), 3600, function () {
+            $cats = Category::where('is_active', 1)->orderBy('sort_order')->orderBy('id')->get(['id', 'parent_id', 'name_en', 'slug', 'path', 'image']);
             $parent = $cats->pluck('parent_id', 'id')->all();
             $in = [];
             $links = DB::table('category_product')->join('products', 'products.id', '=', 'product_id')->where('products.status', 'active')->whereNull('products.deleted_at')->get(['category_product.category_id', 'product_id']);
             foreach ($links as $l) for ($c = $l->category_id, $d = 0; $c && $d < 6; $c = $parent[$c] ?? null, $d++) $in[$c][$l->product_id] = 1;
-            return $cats->map(fn ($c) => ['id' => $c->id, 'parent' => $c->parent_id, 'name' => $c->name_en, 'slug' => $c->slug, 'count' => count($in[$c->id] ?? [])])->all();
+            return $cats->map(fn ($c) => ['id' => $c->id, 'parent' => $c->parent_id, 'name' => $c->name_en, 'slug' => $c->slug, 'thumb' => $c->parent_id ? null : $this->thumb($c), 'count' => count($in[$c->id] ?? [])])->all();
         });
         $by = collect($data)->groupBy(fn ($c) => $c['parent'] ?? 0);
         $parent = collect($data)->pluck('parent', 'id');
