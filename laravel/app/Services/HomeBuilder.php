@@ -127,8 +127,10 @@ class HomeBuilder
         $first = ['inner-garments', 'cosmetic', 'jewelry', 'pets-food'];
         $ordered = collect($first)->map(fn ($slug) => $mains->firstWhere('slug', $slug))->filter()
             ->concat($mains->whereNotIn('slug', array_merge($first, ['health-care'])));
+        $lines = ['inner-garments' => 'Lace, satin and everyday comfort', 'cosmetic' => 'Makeup, skin care and fragrance', 'jewelry' => 'For her, and for gifting', 'pets-food' => 'For cats, dogs and birds'];
+        $photos = ['jewelry' => 'assets/img/x-jewelry.webp', 'pets-food' => 'assets/img/x-pets-food.webp'];
         foreach ($ordered as $c) {
-            $list[] = ['type' => 'products', 'title' => $c->slug === 'cosmetic' ? 'Cosmetics' : $c->name_en, 'eyebrow' => 'Collection', 'link' => '/c/'.$c->slug, 'source' => 'category', 'category_id' => $c->id];
+            $list[] = ['type' => 'products', 'title' => $c->slug === 'cosmetic' ? 'Cosmetics' : $c->name_en, 'eyebrow' => $lines[$c->slug] ?? '', 'image' => $photos[$c->slug] ?? '', 'link' => '/c/'.$c->slug, 'source' => 'category', 'category_id' => $c->id];
         }
         $list[] = ['type' => 'info', 'title' => 'Discreet Packaging', 'text' => 'Your privacy, our priority. No product name on the box.'];
 
@@ -184,11 +186,15 @@ class HomeBuilder
     {
         $out = [];
         $firstGrid = true;
+        $boxes = 0;
         foreach ($sections as $s) {
             $d = $this->resolve($s);
             $d['show'] = $this->visible($s, $d) || ($preview && $this->visible(['active' => true] + $s, $d));
             if (! $d['show'] && ! $preview) continue;
-            if ($s['type'] === 'products' && $d['show']) { $d['lazyFrom'] = $firstGrid ? 2 : 0; $firstGrid = false; }
+            if ($s['type'] === 'products' && $d['show']) { $d['lazyFrom'] = $firstGrid ? 2 : 0; $firstGrid = false;
+                // photo block on the left, then right, then left...
+                if ($s['layout'] === 'grid' && $d['products']->count() >= 4) $d['flip'] = $boxes++ % 2 === 1;
+            }
             $out[] = $d + ['preview' => $preview];
         }
         return $out;

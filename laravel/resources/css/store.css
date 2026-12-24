@@ -3,25 +3,84 @@
 @tailwind utilities;
 
 @layer base {
+  /* fonts are served from our own site: no extra connection on slow internet */
+  @font-face { font-family: Jost; font-weight: 400 600; font-display: swap; src: url(../fonts/jost.woff2) format('woff2'); }
+  @font-face { font-family: Marcellus; font-weight: 400; font-display: swap; src: url(../fonts/marcellus.woff2) format('woff2'); }
+  @font-face { font-family: Taka; font-weight: 400 600; font-display: swap; src: url(../fonts/taka.woff2) format('woff2'); unicode-range: U+09F3; }
   html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
   body { @apply bg-white text-txt font-sans antialiased; }
   a { @apply text-goldd; }
-  :where(a:hover) { color: #6E4E16; }
-  :focus-visible { outline: 2px solid #C9A24A; outline-offset: 2px; }
+  :where(a:hover) { color: #000; }
+  :focus-visible { outline: 2px solid #C6A15B; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition-duration: .01ms !important; } }
 }
 @layer components {
-  .btn-gold { @apply inline-flex items-center justify-center min-h-[44px] px-7 rounded-full font-medium tracking-[.08em] text-sm text-[#1A1008] shadow-soft; background: linear-gradient(135deg,#9A6E26,#F3D98B 50%,#9A6E26); }
-  .btn-gold:hover { color: #000; filter: brightness(1.04); }
-  .btn-ink { @apply inline-flex items-center justify-center min-h-[44px] px-7 rounded-full bg-ink text-goldl tracking-[.08em] text-sm; }
-  .btn-ink:hover { color: #F9E380; }
+  .shell { @apply max-w-[1360px] mx-auto px-4 md:px-8; }
+  .btn-gold, .btn-ink, .btn-line { @apply inline-flex items-center justify-center gap-2 min-h-[50px] px-7 rounded font-medium text-[15px] transition-colors; }
+  .btn-gold { @apply bg-gold text-black; }
+  .btn-gold:hover { @apply bg-goldl text-black; }
+  .btn-ink { @apply bg-ink text-white; }
+  .btn-ink:hover { @apply text-goldl; }
+  .btn-line { @apply border border-txt text-txt bg-transparent; }
+  .btn-line:hover { @apply bg-ink text-white border-ink; }
   .btn-ink:disabled, .btn-gold:disabled { opacity: .6; }
-  .gold-line { height: 2px; background: linear-gradient(90deg,#996B28,#F9E380,#FFF18D,#B27E2B); }
-  .h-sec { @apply font-semibold text-[22px] md:text-3xl tracking-tight text-txt; }
-  .prose-tsm { @apply text-[15px] leading-relaxed text-[#4A3826]; }
-  .prose-tsm h2 { @apply text-xl font-semibold text-txt mt-7 mb-2; }
+  .h-page { @apply font-display text-[34px] md:text-[52px] leading-[1.08]; }
+  .h-sec { @apply font-display text-[26px] md:text-[34px] leading-tight text-txt; }
+  .field { @apply w-full min-h-[50px] px-4 rounded border border-[#CFC8BD] bg-white text-txt outline-none; }
+  .field:focus { @apply border-txt; }
+
+  /* sub-category filter: plain words with a gold underline on the chosen one */
+  .chip { @apply shrink-0 snap-start min-h-[44px] text-[15px] whitespace-nowrap text-mute border-b-2 border-transparent transition-colors; }
+  .chip:hover { @apply text-txt; }
+  .chip[aria-pressed="true"] { @apply text-txt border-gold; }
+  /* size / option buttons */
+  .opt { @apply min-w-[56px] min-h-[46px] px-4 rounded border border-[#CFC8BD] text-[15px] text-txt bg-white transition-colors; }
+  .opt:hover { @apply border-txt; }
+  .opt[aria-checked="true"] { @apply bg-ink text-white border-ink; }
+
+  /* product card: photos sit on one shared stone tile, so white pack shots and lifestyle photos match */
+  .shot { @apply block overflow-hidden rounded bg-tile; }
+  .shot img { @apply w-full aspect-square object-cover; mix-blend-mode: multiply; }
+  .card-btn { @apply w-9 h-9 rounded-full bg-white text-txt grid place-items-center transition; }
+  .card-btn:hover { @apply bg-ink text-goldl; }
+  @media (hover: hover) and (min-width: 768px) {
+    .card .card-btn { opacity: 0; }
+    .card:hover .card-btn, .card:focus-within .card-btn, .card .card-btn.is-saved { opacity: 1; }
+  }
+
+  /* home sections: a black "box" with the photo and the section name, products around it */
+  .lead { @apply relative flex overflow-hidden rounded bg-ink text-white; }
+  .lead-img { @apply w-1/2 object-cover; object-position: 50% 25%; }
+  .lead-txt { @apply flex-1 flex flex-col justify-center gap-1.5 px-5; }
+  .lead-title { @apply font-display text-[27px] leading-[1.1] text-goldl; }
+  .lead-sub { @apply text-[14px] leading-snug text-white/70; }
+  .lead-row { height: 168px; }
+  .lead-grid { @apply grid grid-cols-2 md:grid-cols-4 gap-x-3 gap-y-7 md:gap-x-6 md:gap-y-10; }
+  .lead-grid > .lead { @apply col-span-2; height: 168px; }
+  @media (min-width: 768px) {
+    .lead-row { height: 210px; }
+    .lead-row .lead-txt { @apply px-12; }
+    .lead-row .lead-img { width: 38%; object-position: 50% 30%; }
+    .lead-row .lead-title { @apply text-[44px]; }
+    .lead-grid { grid-auto-flow: dense; }
+    .lead-grid > .lead { height: auto; min-height: 0; grid-row: span 2; flex-direction: column; }
+    .lead-grid > .lead .lead-img { position: absolute; inset: 0 0 128px; width: 100%; height: calc(100% - 128px); }
+    .lead-grid > .lead .lead-txt { @apply px-8; flex: none; height: 128px; margin-top: auto; }
+    .lead-grid > .lead .lead-title { @apply text-[36px] lg:text-[44px]; }
+    .lead-grid > .lead .lead-sub { @apply text-[16px]; }
+    .flip .lead-grid > .lead { grid-column: 3 / span 2; }
+  }
+
+  /* sold out: swap the buy buttons for the WhatsApp question */
+  .is-out .when-in, .when-out { display: none; }
+  .is-out .when-out { display: flex; }
+
+  .prose-tsm { @apply text-[16px] leading-relaxed text-[#3D3630] max-w-[68ch]; overflow-wrap: anywhere; }
+  .prose-tsm h2 { @apply font-display text-2xl text-txt mt-8 mb-2; }
+  .prose-tsm > h2:first-child { margin-top: 0; }
   .prose-tsm p { @apply my-3; }
-  .prose-tsm ul { @apply list-disc pl-6 my-3 grid gap-1; }
-  .prose-tsm ol { @apply list-decimal pl-6 my-3 grid gap-1; }
+  .prose-tsm ul { @apply list-disc pl-5 my-3 grid gap-1; }
+  .prose-tsm ol { @apply list-decimal pl-5 my-3 grid gap-1; }
 }
 @layer utilities { .no-sb{scrollbar-width:none} .no-sb::-webkit-scrollbar{display:none} }
 summary::-webkit-details-marker{display:none}

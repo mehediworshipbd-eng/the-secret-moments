@@ -1,6 +1,6 @@
 # The Secret Moments: Laravel shop + dashboard
 
-Storefront (same black/gold/cream design as the approved preview) and admin dashboard for
+Storefront (black, flat gold and white design, fonts served from the site itself) and admin dashboard for
 **thesecretmoment.com**. Laravel 13, PHP 8.3+, MySQL/MariaDB, Blade + Tailwind + small vanilla JS.
 Built for Hostinger shared hosting: no Node, Redis or queue daemon needed on the server.
 

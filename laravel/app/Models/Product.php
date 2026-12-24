@@ -38,9 +38,18 @@ class Product extends Model
     /** thumbnail is stored as "assets/img/p1" style base (no extension); -sm.webp is the small size. */
     public function img(string $size = 'md'): string
     {
-        $base = $this->thumbnail ?: 'assets/img/ph-secret-care';
+        $base = $this->thumbnail ?: 'assets/img/ph-none';
         if (str_ends_with($base, '.webp') || str_ends_with($base, '.jpg') || str_ends_with($base, '.png')) return asset($base);
         return asset($base.($size === 'sm' ? '-sm' : '').'.webp');
+    }
+
+    /** Imported shops often write names in all capitals or all small letters; show those in normal case. */
+    public function getDisplayNameAttribute(): string
+    {
+        $n = trim($this->name_en);
+        if (mb_strtoupper($n) !== $n && mb_strtolower($n) !== $n) return $n;
+        $n = mb_convert_case($n, MB_CASE_TITLE);
+        return preg_replace_callback('/(\d)\s?(Ml|G|Gm|Kg|Mg|Pcs|Oz|Cm|Mm)\b/', fn ($m) => $m[1].' '.strtolower($m[2]), $n);
     }
 
     public function getUrlAttribute(): string { return route('product', $this->slug); }

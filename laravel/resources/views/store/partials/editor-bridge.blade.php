@@ -38,7 +38,7 @@ html,body{overflow-x:hidden}
     var d = e.data, x;
     if (d.type === 'select') mark(d.key, true);
     if (d.type === 'replace' && (x = el(d.key))) {
-      var n = frag(d.html); x.replaceWith(n);
+      var n = frag(d.html), fl = x.querySelector('.flip'), ns = n.querySelector('section'); if (fl && ns) ns.classList.add('flip'); x.replaceWith(n);
       if (d.on) n.classList.add('hs-on');
       n.classList.add('hs-flash');
     }
