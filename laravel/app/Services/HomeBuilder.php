@@ -24,6 +24,8 @@ use Illuminate\Support\Str;
 class HomeBuilder
 {
     public const TYPES = ['hero', 'flash', 'products', 'info'];
+    /** Which part of our own portrait photos a wide banner should show (top 0% to bottom 100%). */
+    private const FOCUS = ['hc-durex' => 45, 'hc-lube' => 55, 'ig-babydoll' => 12, 'x-jewelry' => 72, 'x-pets-food' => 14, 'cat-cosmetic' => 55, 'cat-jewelry' => 72, 'cat-pets-food' => 20];
     public const SOURCES = ['best' => 'Best sellers', 'featured' => 'Featured products', 'new' => 'Newest products', 'category' => 'From a category', 'manual' => 'Pick products by hand'];
 
     /** Sections customers see. */
@@ -178,6 +180,8 @@ class HomeBuilder
                 ];
                 break;
         }
+        if (! empty($data['banner'])) $data['banner']['focus'] = self::FOCUS[pathinfo($data['banner']['img'], PATHINFO_FILENAME)] ?? 40;
+
         return $data;
     }
 
@@ -186,14 +190,11 @@ class HomeBuilder
     {
         $out = [];
         $firstGrid = true;
-        $boxes = 0;
         foreach ($sections as $s) {
             $d = $this->resolve($s);
             $d['show'] = $this->visible($s, $d) || ($preview && $this->visible(['active' => true] + $s, $d));
             if (! $d['show'] && ! $preview) continue;
             if ($s['type'] === 'products' && $d['show']) { $d['lazyFrom'] = $firstGrid ? 2 : 0; $firstGrid = false;
-                // photo block on the left, then right, then left...
-                if ($s['layout'] === 'grid' && $d['products']->count() >= 4) $d['flip'] = $boxes++ % 2 === 1;
             }
             $out[] = $d + ['preview' => $preview];
         }

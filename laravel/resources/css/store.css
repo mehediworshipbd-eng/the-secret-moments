@@ -124,28 +124,14 @@
     .card:hover .card-btn, .card:focus-within .card-btn, .card .card-btn.is-saved { opacity: 1; }
   }
 
-  /* home sections: a black "box" with the photo and the section name, products around it */
-  .lead { @apply relative flex overflow-hidden rounded bg-ink text-white; }
-  .lead-img { @apply w-1/2 object-cover; object-position: 50% 25%; }
-  .lead-txt { @apply flex-1 flex flex-col justify-center gap-1.5 px-5; }
-  .lead-title { @apply font-display text-[27px] leading-[1.1] text-goldl; }
-  .lead-sub { @apply text-[14px] leading-snug text-white/70; }
-  .lead-row { height: 168px; }
-  .lead-grid { @apply grid grid-cols-2 md:grid-cols-4 gap-x-3 gap-y-7 md:gap-x-6 md:gap-y-10; }
-  .lead-grid > .lead { @apply col-span-2; height: 168px; }
-  @media (min-width: 768px) {
-    .lead-row { height: 210px; }
-    .lead-row .lead-txt { @apply px-12; }
-    .lead-row .lead-img { width: 38%; object-position: 50% 30%; }
-    .lead-row .lead-title { @apply text-[44px]; }
-    .lead-grid { grid-auto-flow: dense; }
-    .lead-grid > .lead { height: auto; min-height: 0; grid-row: span 2; flex-direction: column; }
-    .lead-grid > .lead .lead-img { position: absolute; inset: 0 0 128px; width: 100%; height: calc(100% - 128px); }
-    .lead-grid > .lead .lead-txt { @apply px-8; flex: none; height: 128px; margin-top: auto; }
-    .lead-grid > .lead .lead-title { @apply text-[36px] lg:text-[44px]; }
-    .lead-grid > .lead .lead-sub { @apply text-[16px]; }
-    .flip .lead-grid > .lead { grid-column: 3 / span 2; }
-  }
+  /* home sections: a slim black banner with the section name and its photo, products below it */
+  .lead { @apply relative flex overflow-hidden rounded bg-ink text-white mb-5 md:mb-8; height: 148px; }
+  .lead-txt { @apply flex-1 min-w-0 flex flex-col justify-center gap-1.5 pl-5 pr-3 md:pl-14 md:gap-3; }
+  .lead-title { @apply font-display text-[26px] md:text-[42px] lg:text-[54px] leading-[1.08] text-goldl; }
+  .lead-sub { @apply text-[14px] md:text-[17px] leading-snug text-white/75; }
+  .lead-img { @apply w-[46%] md:w-[36%] h-full object-cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); transform-origin: 100% 50%; }
+  @media (min-width: 768px) { .lead { height: 270px; } }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) { .lead:hover .lead-img { transform: scale(1.04); } }
 
   /* sold out: swap the buy buttons for the WhatsApp question */
   .is-out .when-in, .when-out { display: none; }
