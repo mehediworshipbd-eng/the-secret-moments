@@ -7,6 +7,7 @@ use App\Services\Courier\CourierManager;
 use App\Services\Import\CloviaClient;
 use App\Services\Import\ImageStore;
 use App\Services\Import\ProductImporter;
+use App\Services\Import\ShapeLingerieClient;
 use App\Services\Import\WooStoreClient;
 use App\Services\PhotoCleanup;
 use App\Models\Product;
@@ -57,13 +58,27 @@ Artisan::command('tsm:fetch-clovia {--rate=1.28 : rupee to taka} {--out=} {--lim
     $this->info("{$rows} rows saved to {$out}".($miss ? " ({$miss} product pages could not be read)" : ''));
 })->purpose('Download matching clovia.com products into an import CSV');
 
+// Bulk products from shapelingerie.com. Categories and short lines: config/import_shapelingerie.php
+// php artisan tsm:fetch-shape     (adult items go to a second file: import that one with --adult)
+Artisan::command('tsm:fetch-shape {--out=}', function (ShapeLingerieClient $client) {
+    $out = $this->option('out') ?: storage_path('app/imports/shapelingerie.csv');
+    $files = [$out => [], preg_replace('/\.csv$/', '-adult.csv', $out) => []];
+    $adult = array_keys($files)[1];
+    foreach ($products = $client->products() as $p) {
+        array_push($files[in_array($p['handle'], config('import_shapelingerie.adult'), true) ? $adult : $out], ...$client->rows($p));
+        if (! config('import_shapelingerie.products.'.$p['handle'])) $this->warn('Not in config/import_shapelingerie.php: '.$p['handle']);
+    }
+    foreach ($files as $file => $rows) { WooStoreClient::writeCsv($file, $rows); $this->line(count($rows)." rows saved to {$file}"); }
+    $this->info(count($products).' products read.');
+})->purpose('Download shapelingerie.com products into import CSV files');
+
 // Bulk products, step 2: import a CSV (our template or a WooCommerce export). Same SKU again = update, not duplicate.
 // php artisan tsm:import-products storage/app/imports/lacefitawala-com-colour-cosmetics.csv --root=cosmetic --status=draft --stock=10
-Artisan::command('tsm:import-products {file} {--root= : main category slug to match names inside, e.g. cosmetic} {--fallback= : category id for rows with no match} {--status=draft} {--stock=0 : opening stock for new products} {--no-images} {--no-update} {--skip-unmatched : leave out products whose category matches none of ours} {--adult : mark as adult (discreet name on parcel)}', function (string $file) {
+Artisan::command('tsm:import-products {file} {--root= : main category slug to match names inside, e.g. cosmetic} {--fallback= : category id for rows with no match} {--status=draft} {--stock=0 : opening stock for new products} {--no-images} {--no-update} {--skip-unmatched : leave out products whose category matches none of ours} {--adult : mark as adult (discreet name on parcel)} {--max-photos=5 : photos per product}', function (string $file) {
     if (! is_file($file)) { $this->error("File not found: {$file}"); return 1; }
     $importer = new ProductImporter(app(StockService::class), app(ImageStore::class), [
         'root' => $this->option('root'), 'fallback' => $this->option('fallback'), 'status' => $this->option('status'),
-        'default_stock' => (int) $this->option('stock'), 'images' => ! $this->option('no-images'), 'update' => ! $this->option('no-update'), 'skip_unmatched' => (bool) $this->option('skip-unmatched'), 'adult' => (bool) $this->option('adult'),
+        'default_stock' => (int) $this->option('stock'), 'images' => ! $this->option('no-images'), 'update' => ! $this->option('no-update'), 'skip_unmatched' => (bool) $this->option('skip-unmatched'), 'adult' => (bool) $this->option('adult'), 'max_images' => (int) $this->option('max-photos'),
     ]);
     $rows = ProductImporter::readCsv($file);
     $count = []; $notExact = [];

@@ -72,8 +72,10 @@
       $$('[data-main-add]').forEach(function (b) { if (b.hasAttribute('data-add')) b.dataset.add = v.dataset.variant; else b.dataset.buy = v.dataset.variant; });
       return;
     }
-    var th = e.target.closest('[data-thumb]');
-    if (th) { $('[data-main-img]').src = th.dataset.thumb; return; }
+    var oc = e.target.closest('[data-opt-color]'), oz = e.target.closest('[data-opt-size]');
+    if (oc || oz) { pickOption(oc ? oc.dataset.optColor : null, oz ? oz.dataset.optSize : null); return; }
+    var gs = e.target.closest('[data-gal-step]');
+    if (gs) { galGo(galAt() + (+gs.dataset.galStep)); return; }
     var w = e.target.closest('[data-wish]');
     if (w) {
       var wl = getWish(), id = w.dataset.wish, k = wl.indexOf(id);
@@ -217,6 +219,41 @@
       }
     });
   }
+
+  /* ---------- product page: photo gallery + colour circles and size boxes ---------- */
+  var gal = $('[data-gal-track]');
+  function galAt() { return Math.round(gal.scrollLeft / gal.clientWidth); }
+  function galGo(i) { gal.scrollTo({ left: Math.max(0, Math.min(gal.children.length - 1, i)) * gal.clientWidth, behavior: 'smooth' }); }
+  function galPaint() {
+    var i = galAt(), n = gal.children.length, c = $('[data-gal-count]'); if (!c) return;
+    c.textContent = (i + 1) + ' / ' + n;
+    $$('.gal-dots i').forEach(function (d, k) { d.classList.toggle('on', k === i); });
+    $('[data-gal-step="-1"]').disabled = i === 0; $('[data-gal-step="1"]').disabled = i === n - 1;
+  }
+  if (gal) {
+    var gr; gal.addEventListener('scroll', function () { cancelAnimationFrame(gr); gr = requestAnimationFrame(galPaint); }, { passive: true });
+    gal.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); galGo(galAt() + d); } });
+    galPaint();
+  }
+  // the circles and boxes drive the hidden list of real options, which sets price, stock and the buy buttons
+  function optionList() { return $$('[data-variant]').map(function (b) { var p = b.dataset.label.split(' / '), two = p.length > 1, col = !!$('[data-opt-color]'); return { b: b, color: col ? p[0] : null, size: two ? p[1] : (col ? null : p[0]), stock: +b.dataset.vstock }; }); }
+  function paintSizes(color) {
+    var all = optionList();
+    $$('[data-opt-size]').forEach(function (z) { z.classList.toggle('is-sold', !all.some(function (o) { return o.size === z.dataset.optSize && o.color === color && o.stock > 0; })); });
+  }
+  function pickOption(color, size) {
+    var all = optionList(), cur = all.filter(function (o) { return o.b.getAttribute('aria-checked') === 'true'; })[0] || all[0];
+    var c = color || cur.color, z = size || cur.size, same = all.filter(function (o) { return o.color === c; });
+    var hit = same.filter(function (o) { return o.size === z; })[0];
+    if (color && (!hit || hit.stock <= 0)) hit = same.filter(function (o) { return o.stock > 0; })[0] || hit || same[0];
+    if (!hit) return;
+    $$('[data-opt-color]').forEach(function (b) { b.setAttribute('aria-checked', b.dataset.optColor === hit.color); });
+    $$('[data-opt-size]').forEach(function (b) { b.setAttribute('aria-checked', b.dataset.optSize === hit.size); });
+    var n = $('[data-color-name]'); if (n) n.textContent = hit.color;
+    paintSizes(hit.color); hit.b.click();
+    if (color && gal) { var k = Array.prototype.findIndex.call(gal.children, function (im) { return im.dataset.color === color; }); if (k > -1) galGo(k); }
+  }
+  if ($('[data-options]')) paintSizes((optionList().filter(function (o) { return o.b.getAttribute('aria-checked') === 'true'; })[0] || {}).color);
 
   /* ---------- hero slider ---------- */
   $$('[data-slider]').forEach(function (sl) {

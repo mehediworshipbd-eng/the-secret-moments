@@ -11,6 +11,7 @@ use App\Models\FlashSale;
 use App\Models\Order;
 use App\Models\Page;
 use App\Models\Product;
+use App\Services\VariantOptions;
 use Illuminate\Http\Request;
 
 class ShopController extends Controller
@@ -66,7 +67,9 @@ class ShopController extends Controller
         )->take(4);
         Product::whereKey($product->id)->increment('view_count');
 
-        return view('store.product', compact('product', 'root', 'together', 'related'));
+        $options = app(VariantOptions::class)->split($product);
+
+        return view('store.product', compact('product', 'root', 'together', 'related', 'options'));
     }
 
     public function search(Request $request)

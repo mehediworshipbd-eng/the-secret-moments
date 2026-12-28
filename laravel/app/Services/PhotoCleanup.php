@@ -79,6 +79,7 @@ class PhotoCleanup
                     if (! ProductImage::where('path', $path)->exists() && ! Product::withTrashed()->where('thumbnail', $path)->exists()) {
                         @unlink(public_path($path.'.webp'));
                         @unlink(public_path($path.'-sm.webp'));
+                        @unlink(public_path($path.'-lg.webp'));
                     }
                 }
             });

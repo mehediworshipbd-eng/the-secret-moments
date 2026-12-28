@@ -159,7 +159,7 @@ class ProductFilter
     {
         $out = [];
         foreach (preg_split('#\s*[/,|]\s*#', $label) as $part) {
-            $t = strtoupper(trim(preg_replace('/^size\s*:?\s*/i', '', trim($part))));
+            $t = strtoupper(trim(preg_replace(['/^size\s*:?\s*/i', '/\s*\(.*$/'], '', trim($part)))); // "M (32-34)" is M
             if (preg_match('/^(\d{2})\s*([A-Z]{1,3})$/', $t, $m) && ! in_array($m[2], ['ML', 'GM', 'G', 'KG', 'MG', 'PCS', 'PC', 'CM', 'MM', 'OZ', 'L'], true)) $out[] = $m[1].$m[2];
             elseif (preg_match('/^(X{2,6})(L)$/', $t, $m)) $out[] = strlen($m[1]).'XL';
             elseif (preg_match('/^[2-6]\s*XL$/', $t)) $out[] = str_replace(' ', '', $t);

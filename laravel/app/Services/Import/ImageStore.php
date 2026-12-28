@@ -6,7 +6,9 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 
 /**
- * Saves product photos as square WebP in two sizes (800px and 420px "-sm").
+ * Saves product photos as WebP. Square-ish photos: 800px and 420px "-sm", on a white square.
+ * Tall photos keep their shape: the name ends in "_p" and there are three widths, 480px "-sm",
+ * 800px and up to 1400px "-lg". A tall photo is never enlarged, so it does not turn soft.
  * Returns the base path without extension, the format Product::img() expects.
  */
 class ImageStore
@@ -43,6 +45,7 @@ class ImageStore
             return $base.'.'.$ext;
         }
         $w = imagesx($src); $h = imagesy($src);
+        if ($w / $h <= 0.9) return $this->tall($src, $base.'_p', $w, $h);
         foreach (['' => 800, '-sm' => 420] as $suffix => $size) {
             // fit the whole photo inside a white square (no cropping of product shots)
             $dst = imagecreatetruecolor($size, $size);
@@ -51,6 +54,20 @@ class ImageStore
             $nw = (int) round($w * $scale); $nh = (int) round($h * $scale);
             imagecopyresampled($dst, $src, (int) (($size - $nw) / 2), (int) (($size - $nh) / 2), 0, 0, $nw, $nh, $w, $h);
             imagewebp($dst, public_path($base.$suffix.'.webp'), 80);
+            imagedestroy($dst);
+        }
+        imagedestroy($src);
+        return $base;
+    }
+
+    private function tall(\GdImage $src, string $base, int $w, int $h): string
+    {
+        foreach (['-sm' => [480, 82], '' => [800, 84], '-lg' => [1400, 86]] as $suffix => [$width, $quality]) {
+            $nw = min($width, $w); $nh = (int) round($h * $nw / $w);
+            $dst = imagecreatetruecolor($nw, $nh);
+            imagefill($dst, 0, 0, imagecolorallocate($dst, 255, 255, 255)); // see-through PNGs get a white back
+            imagecopyresampled($dst, $src, 0, 0, 0, 0, $nw, $nh, $w, $h);
+            imagewebp($dst, public_path($base.$suffix.'.webp'), $quality);
             imagedestroy($dst);
         }
         imagedestroy($src);
