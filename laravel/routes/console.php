@@ -6,6 +6,7 @@ use App\Models\Shipment;
 use App\Services\Courier\CourierManager;
 use App\Services\Import\CloviaClient;
 use App\Services\Import\ImageStore;
+use App\Services\Import\KalyaniClient;
 use App\Services\Import\ProductImporter;
 use App\Services\Import\ShapeLingerieClient;
 use App\Services\Import\WooStoreClient;
@@ -71,6 +72,17 @@ Artisan::command('tsm:fetch-shape {--out=}', function (ShapeLingerieClient $clie
     foreach ($files as $file => $rows) { WooStoreClient::writeCsv($file, $rows); $this->line(count($rows)." rows saved to {$file}"); }
     $this->info(count($products).' products read.');
 })->purpose('Download shapelingerie.com products into import CSV files');
+
+// Bulk products from kalyaniinnerwear.com > All sets. Prices are rupees x --rate. Names and facts: config/import_kalyani.php
+// php artisan tsm:fetch-kalyani --rate=1.28
+Artisan::command('tsm:fetch-kalyani {--rate=1.28 : rupee to taka} {--out=}', function () {
+    $out = $this->option('out') ?: storage_path('app/imports/kalyani-sets.csv');
+    $client = new KalyaniClient((float) $this->option('rate'));
+    $rows = [];
+    foreach ($products = $client->products() as $p) array_push($rows, ...$client->rows($p));
+    WooStoreClient::writeCsv($out, $rows);
+    $this->info(count($products).' products, '.count($rows)." rows saved to {$out}");
+})->purpose('Download kalyaniinnerwear.com sets into an import CSV');
 
 // Bulk products, step 2: import a CSV (our template or a WooCommerce export). Same SKU again = update, not duplicate.
 // php artisan tsm:import-products storage/app/imports/lacefitawala-com-colour-cosmetics.csv --root=cosmetic --status=draft --stock=10
