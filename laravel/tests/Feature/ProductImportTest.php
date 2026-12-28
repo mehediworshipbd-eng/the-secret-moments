@@ -218,4 +218,29 @@ class ProductImportTest extends TestCase
         $this->get('/p/'.$p->slug)->assertOk()->assertSee('data-opt-color="Black"', false)->assertSee('data-opt-size="L (34-36)"', false)->assertSee('-lg.webp 1080w', false);
         foreach ($p->images as $i) foreach (['-sm', '', '-lg'] as $s) @unlink(public_path($i->path.$s.'.webp'));
     }
+
+    public function test_kalyani_sets_get_clean_names_taka_prices_and_their_own_category(): void
+    {
+        $v = fn ($id, $o1, $o2) => ['id' => $id, 'option1' => $o1, 'option2' => $o2, 'price' => '649.00', 'compare_at_price' => '679.00', 'available' => true];
+        $p = fn ($id, $title, $v) => ['id' => $id, 'title' => $title, 'handle' => "p$id", 'images' => [], 'variants' => $v];
+        Http::fake(['kalyaniinnerwear.com/*' => Http::response(['products' => [
+            $p(1, 'Della Everyday Padded Lingerie Set-DARK VOILET', [$v(11, 'DARK VOILET', '30B'), $v(12, 'DARK VOILET', '32C')]),
+            $p(2, 'Nyra Minimalistic Lace Set | L.Wine', [$v(21, '32B', null), $v(22, '34B', null)]),
+        ]])]);
+        $client = new \App\Services\Import\KalyaniClient(1.28);
+        $importer = new \App\Services\Import\ProductImporter(app(\App\Services\StockService::class), app(\App\Services\Import\ImageStore::class), ['status' => 'active']);
+        foreach ($client->products() as $x) foreach ($client->rows($x) as $row) $this->assertContains($importer->importRow($row)['result'], ['created', 'variant']);
+
+        $d = \App\Models\Product::where('name_en', 'Della Everyday Padded Bra & Panty Set, Dark Violet')->with('variants', 'category')->firstOrFail();
+        $this->assertSame('bra-and-panty-sets', $d->category->slug);
+        $this->assertSame([831.0, 869.0], [(float) $d->min_price, (float) $d->compare_price]);
+        $this->assertSame(['30B', '32C'], $d->variants->pluck('label_en')->all());
+        $this->get('/c/bra-and-panty-sets')->assertOk()->assertSee('Nyra Lace Trim Bra &amp; Panty Set, Light Wine', false);
+
+        // a shop from before this category gets it once, right after Bras
+        \App\Models\Category::where('slug', 'bra-and-panty-sets')->update(['slug' => 'old']);
+        $m = require database_path('migrations/2026_12_29_000001_bra_and_panty_sets_category.php');
+        $m->up(); $m->up();
+        $this->assertSame(1, \App\Models\Category::where('slug', 'bra-and-panty-sets')->count());
+    }
 }
