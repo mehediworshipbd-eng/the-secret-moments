@@ -74,24 +74,20 @@ def mobile_tree(slug, en, bn):
 
 # Demo products (sample names and prices for the client preview)
 PRODUCTS = [
-    dict(id=1, sub="Bras", slug="lilac-bloom-lace-set", cat="inner-garments", en="Lilac Bloom Lace Set", bn="", price=1850, old=2200, img="p3", new=True, pairs=[4, 13, 2]),
-    dict(id=2, sub="Bras", slug="sky-lace-bralette-set", cat="inner-garments", en="Sky Lace Bralette Set", bn="", price=1650, old=1990, img="p2", new=True, pairs=[8, 13, 1]),
-    dict(id=3, sub="Panties", slug="burgundy-lace-gift-box", cat="inner-garments", en="Burgundy Lace Gift Box", bn="", price=2450, old=2900, img="p4", new=False, pairs=[8, 11, 10]),
-    dict(id=4, sub="Fragrance", slug="amber-attar-perfume", cat="cosmetic", en="Amber Attar Perfume", bn="", price=1200, old=1500, img="p1", new=True, pairs=[5, 1, 7]),
-    dict(id=5, sub="Skin Care", slug="golden-argan-elixir", cat="cosmetic", en="Golden Argan Elixir", bn="", price=1450, old=None, img="p5", new=False, pairs=[4, 1, 8]),
+    dict(id=4, sub="Fragrance", slug="amber-attar-perfume", cat="cosmetic", en="Amber Attar Perfume", bn="", price=1200, old=1500, img="p1", new=True, pairs=[5, 7]),
+    dict(id=5, sub="Skin Care", slug="golden-argan-elixir", cat="cosmetic", en="Golden Argan Elixir", bn="", price=1450, old=None, img="p5", new=False, pairs=[4, 8]),
     dict(id=6, sub="Fragrance", slug="emerald-oud-perfume", cat="cosmetic", en="Emerald Oud Perfume", bn="", price=1750, old=2100, img="p6", new=False, pairs=[7, 5, 9]),
     dict(id=7, sub="Fragrance", slug="royal-oud-eau-de-parfum", cat="cosmetic", en="Royal Oud Eau de Parfum", bn="", price=2200, old=None, img="p7", new=True, pairs=[6, 9, 5]),
-    dict(id=8, sub="Fragrance", slug="rose-heer-eau-de-parfum", cat="cosmetic", en="Rose Heer Eau de Parfum", bn="", price=2650, old=3100, img="p8", new=False, pairs=[3, 1, 5]),
-    dict(id=9, sub="Fragrance", slug="noir-gold-eau-de-parfum", cat="cosmetic", en="Noir Gold Eau de Parfum", bn="", price=2950, old=None, img="p9", new=False, pairs=[7, 3, 5]),
+    dict(id=8, sub="Fragrance", slug="rose-heer-eau-de-parfum", cat="cosmetic", en="Rose Heer Eau de Parfum", bn="", price=2650, old=3100, img="p8", new=False, pairs=[5]),
+    dict(id=9, sub="Fragrance", slug="noir-gold-eau-de-parfum", cat="cosmetic", en="Noir Gold Eau de Parfum", bn="", price=2950, old=None, img="p9", new=False, pairs=[7, 5]),
     dict(id=10, sub="Condom / Contraceptive", slug="durex-extra-safe-condoms-12", cat="health-care", en="Durex Extra Safe Condoms (12 pcs)", bn="", price=650, old=750, img="hc-durex", new=True, pairs=[11, 12, 13]),
     dict(id=11, sub="Personal Lubricant", slug="silk-touch-personal-lubricant", cat="health-care", en="Silk Touch Personal Lubricant 100 ml", bn="", price=890, old=1050, img="hc-lube", new=True, pairs=[10, 12, 13]),
     dict(id=12, sub="Secret Care", slug="gentle-intimate-wash", cat="health-care", en="Gentle Intimate Wash (Secret Care)", bn="", price=550, old=None, img="ph-secret-care", new=True, pairs=[11, 10, 15]),
     dict(id=13, sub="Condom / Contraceptive", slug="dotted-strawberry-condoms", cat="health-care", en="Dotted Strawberry Condoms (10 pcs)", bn="", price=420, old=500, img="ph-condom", new=False, pairs=[11, 10, 12]),
-    dict(id=14, sub="Breast Care", slug="breast-firming-cream", cat="health-care", en="Breast Firming Cream 100 g", bn="", price=980, old=1200, img="ph-breast-cream", new=False, pairs=[12, 1, 11]),
+    dict(id=14, sub="Breast Care", slug="breast-firming-cream", cat="health-care", en="Breast Firming Cream 100 g", bn="", price=980, old=1200, img="ph-breast-cream", new=False, pairs=[12, 11]),
     dict(id=15, sub="Emergency Pill", slug="emergency-contraceptive-pill", cat="health-care", en="Emergency Contraceptive Pill", bn="", price=180, old=None, img="ph-emergency-pill", new=False, pairs=[16, 10, 12]),
     dict(id=16, sub="Pregnancy Strip", slug="pregnancy-test-strip", cat="health-care", en="Pregnancy Test Strip", bn="", price=120, old=None, img="ph-pregnancy-strip", new=False, pairs=[15, 12, 10]),
     dict(id=17, sub="Personal Toy", slug="personal-body-massager", cat="health-care", en="Personal Body Massager", bn="", price=2490, old=2990, img="ph-personal-toy", new=True, pairs=[11, 10, 12]),
-    dict(id=18, sub="Nightwear", slug="satin-lace-babydoll", cat="inner-garments", en="Satin Lace Babydoll", bn="", price=1950, old=2400, img="ig-babydoll", new=True, pairs=[11, 10, 8]),
     dict(id=19, sub="Necklaces", slug="bridal-necklace-ring-set", cat="jewelry", en="Bridal Necklace & Ring Set", bn="", price=3450, old=3990, img="x-jewelry", new=True, pairs=[20, 21, 8]),
     dict(id=20, sub="Earrings", slug="crystal-drop-earrings", cat="jewelry", en="Crystal Drop Earrings", bn="", price=890, old=1100, img="ph-earrings", new=False, pairs=[19, 21, 4]),
     dict(id=21, sub="Bangles & Bracelets", slug="gold-plated-bangle-pair", cat="jewelry", en="Gold Plated Bangle Pair", bn="", price=1290, old=None, img="ph-bangles", new=False, pairs=[19, 20, 8]),
@@ -328,12 +324,12 @@ def discreet_band():
 def secret_box():
     return f'''<section class="max-w-[1160px] mx-auto px-4 md:px-6 py-8">
 <div class="flex flex-col md:flex-row rounded-2xl overflow-hidden bg-sand">
-<img src="assets/img/p4.webp" alt="Gold Secret Box gift set" width="800" height="1000" loading="lazy" class="md:w-1/2 h-[300px] md:h-[400px] object-cover object-[50%_40%]">
+<img src="assets/img/x-jewelry.webp" alt="Gold Secret Box gift set" width="800" height="1000" loading="lazy" class="md:w-1/2 h-[300px] md:h-[400px] object-cover object-[50%_40%]">
 <div class="relative md:w-1/2 p-8 md:p-12 flex flex-col gap-3 justify-center">
 <span class="text-[11px] md:text-[12px] font-semibold tracking-[.2em] uppercase text-goldd">{t("Our signature", "আমাদের সিগনেচার")}</span>
 <h2 class="font-serif font-semibold text-3xl md:text-4xl text-txt">The Secret Box</h2>
 <p class="text-[15px] text-[#5A4632] max-w-sm">{t("Pick an item, we add its perfect pairs and wrap it in gold. Plain outer box, premium inside.", "একটি পণ্য বাছুন, আমরা তার সাথে মানানসই পণ্য যোগ করে সোনালি বক্সে মুড়িয়ে দেব। একসাথে কিনুন, বেশি সাশ্রয়।")}</p>
-<a href="product-lilac-bloom-lace-set.html#together" class="btn-gold self-start mt-2">{t("BUILD MY BOX · SAVE 10%", "আমার বক্স বানান · ১০% সাশ্রয়")}</a>
+<a href="product-amber-attar-perfume.html#together" class="btn-gold self-start mt-2">{t("BUILD MY BOX · SAVE 10%", "আমার বক্স বানান · ১০% সাশ্রয়")}</a>
 </div>
 </div>
 </section>'''
@@ -433,8 +429,8 @@ def page_index():
             f'<div class="flex gap-3 overflow-x-auto snap-x scroll-px-4 no-sb -mx-4 px-4 pb-2 md:mx-0 md:px-0 md:grid md:grid-cols-5 md:gap-5 md:overflow-visible">{"".join(cat_tile(c[0], c[1], c[2], "shrink-0 w-[30%] snap-start md:w-auto") for c in CATS)}</div></section>')
     by = lambda c: [p for p in PRODUCTS if p["cat"] == c]
     hotsec = cat_section("health-care", "Hot Products", by("health-care"), eyebrow="Most loved", img="hc-durex")
-    featured = [P[i] for i in (18, 1, 19, 7, 11, 8, 26, 22)]
-    featsec = cat_section("health-care", "Featured Products", featured, eyebrow="Handpicked for you", img="ig-babydoll", href="search.html")
+    featured = [P[i] for i in (19, 7, 11, 8, 26, 22, 4, 10)]
+    featsec = cat_section("health-care", "Featured Products", featured, eyebrow="Handpicked for you", img="x-jewelry", href="search.html")
     ld = {"@context": "https://schema.org", "@type": "OnlineStore", "name": SITE, "url": "https://the-secret-moments.example/", "logo": "assets/img/logo.svg"}
     return (head(f"{SITE} | Sexual wellness, intimates & beauty in Bangladesh", "Condoms, lubricants, intimate care, lingerie, cosmetics, jewelry and pet food with discreet packaging and cash on delivery all over Bangladesh.", "index.html")
             + header() + f'<h1 class="sr-only">{SITE}: condoms, lubricants, intimate care, lingerie, cosmetics, jewelry and pet food in Bangladesh</h1>' + mhero + hotsec

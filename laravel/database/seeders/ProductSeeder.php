@@ -26,7 +26,7 @@ class ProductSeeder extends Seeder
                 'short_description_en' => 'Premium quality, chosen with care. Delivered in plain, discreet packaging with no product name on the box.',
                 'description_en' => '<p>'.$r['en'].' from The Secret Moments. 100% original product, stored and packed with care.</p><ul><li>Discreet packaging: no product name on the parcel</li><li>Cash on delivery all over Bangladesh</li><li>Customer care: 01669242140</li></ul>',
                 'thumbnail' => 'assets/img/'.$r['img'], 'status' => 'active', 'is_new_arrival' => $r['new'],
-                'is_featured' => in_array($r['id'], [18, 1, 19, 7, 11, 8, 26, 22]), 'is_best_seller' => $r['cat'] === 'health-care',
+                'is_featured' => in_array($r['id'], [19, 7, 11, 8, 26, 22, 4, 10]), 'is_best_seller' => $r['cat'] === 'health-care',
                 'is_adult' => $adult, 'discreet_name' => $adult ? 'Personal care item' : null, 'published_at' => now(),
                 'meta_title' => $r['en'].' | The Secret Moments',
             ]);

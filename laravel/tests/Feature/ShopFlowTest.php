@@ -17,7 +17,7 @@ class ShopFlowTest extends TestCase
 
     public function test_storefront_pages_load(): void
     {
-        foreach (['/', '/c/health-care', '/c/bras', '/p/lilac-bloom-lace-set', '/search?q=condom', '/cart', '/checkout', '/track', '/page/return-refund-policy', '/sitemap.xml'] as $url) {
+        foreach (['/', '/c/health-care', '/c/bras', '/p/amber-attar-perfume', '/search?q=condom', '/cart', '/checkout', '/track', '/page/return-refund-policy', '/sitemap.xml'] as $url) {
             $this->get($url)->assertOk();
         }
     }
@@ -91,6 +91,7 @@ class ShopFlowTest extends TestCase
 
     public function test_home_sections_show_their_full_banners(): void
     {
+        $this->lacySet('Lilac Bloom Lace Set', 1850); // a section with no products is hidden
         $home = app(\App\Services\HomeBuilder::class);
         $banners = array_map(fn ($n) => "cb-$n-sm.webp", ['hot-products', 'featured-products', 'health-care', 'inner-garments', 'cosmetic', 'jewelry', 'pets-food']);
         $this->get('/')->assertOk()->assertSeeInOrder($banners, false);
