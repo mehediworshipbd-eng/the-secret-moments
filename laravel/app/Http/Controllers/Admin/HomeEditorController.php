@@ -64,7 +64,7 @@ class HomeEditorController extends Controller
         return redirect()->route('admin.home.edit')->with('ok', 'Unpublished changes were discarded.');
     }
 
-    /** Image upload: resized to at most 1000px wide and saved as WebP so pages stay light. */
+    /** Image upload: resized to at most 1000px wide (2000px for wide banners) and saved as WebP so pages stay light. */
     public function upload(Request $r)
     {
         $r->validate(['image' => 'required|image|mimes:jpg,jpeg,png,webp|max:8192']);
@@ -76,11 +76,12 @@ class HomeEditorController extends Controller
         $src = function_exists('imagewebp') ? @imagecreatefromstring(file_get_contents($file->getRealPath())) : false;
         if ($src) {
             $w = imagesx($src); $h = imagesy($src);
-            if ($w > 1000) {
-                $nh = (int) round($h * 1000 / $w);
-                $dst = imagecreatetruecolor(1000, $nh);
+            $max = $w >= $h * 2 ? 2000 : 1000;
+            if ($w > $max) {
+                $nh = (int) round($h * $max / $w);
+                $dst = imagecreatetruecolor($max, $nh);
                 imagealphablending($dst, false); imagesavealpha($dst, true);
-                imagecopyresampled($dst, $src, 0, 0, 0, 0, 1000, $nh, $w, $h);
+                imagecopyresampled($dst, $src, 0, 0, 0, 0, $max, $nh, $w, $h);
                 imagedestroy($src); $src = $dst;
             }
             imagewebp($src, "$dir/$name.webp", 80);

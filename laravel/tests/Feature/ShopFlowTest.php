@@ -88,4 +88,17 @@ class ShopFlowTest extends TestCase
         auth('admin')->logout();
         $this->get('/admin')->assertRedirect('/admin/login');
     }
+
+    public function test_inner_garments_section_shows_its_full_banner(): void
+    {
+        $home = app(\App\Services\HomeBuilder::class);
+        $this->get('/')->assertOk()->assertSee('class="lead-full"', false)->assertSee('cb-inner-garments-sm.webp', false);
+
+        // a home page published before the banner existed gets it from the migration
+        $old = array_map(fn ($s) => $s['title'] === 'Inner Garments' ? ['image' => '', 'banner' => 'split'] + $s : $s, $home->defaults());
+        $home->publish($old);
+        $this->get('/')->assertDontSee('class="lead-full"', false);
+        (require database_path('migrations/2026_12_28_000001_inner_garments_full_banner.php'))->up();
+        $this->get('/')->assertSee('class="lead-full"', false);
+    }
 }
