@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Store;
 
 use App\Http\Controllers\Controller;
 use App\Services\HomeBuilder;
+use App\Services\ProductFilter;
 use App\Models\Banner;
 use App\Models\Category;
 use App\Models\FlashSale;
@@ -14,6 +15,8 @@ use Illuminate\Http\Request;
 
 class ShopController extends Controller
 {
+    public function __construct(private ProductFilter $filter) {}
+
     private function cardQuery()
     {
         return Product::active()->with(['variants' => fn ($q) => $q->where('is_active', 1)]);
@@ -24,33 +27,31 @@ class ShopController extends Controller
         return view('store.home', ['blocks' => $home->blocks($home->published())]);
     }
 
-    public function category(Request $request, string $slug)
+    /** Filters, sorting and paging shared by the category and search pages. */
+    private function listing(Request $request, $base, ?Category $category, string $defaultSort): array
     {
-        $category = Category::where('slug', $slug)->where('is_active', 1)->firstOrFail();
-        $ids = $category->subtreeIds();
-        $sort = $request->query('sort', 'new');
-        $products = $this->cardQuery()->with('categories:id')
-            ->whereHas('categories', fn ($q) => $q->whereIn('categories.id', $ids))
+        $sort = $request->query('sort');
+        if (! is_string($sort) || ! isset(ProductFilter::SORTS[$sort])) $sort = $defaultSort;
+        $filter = $this->filter->run($base, $request);
+        $products = $this->cardQuery()->whereIn('products.id', $filter['ids'])
             ->when($sort === 'price_asc', fn ($q) => $q->orderBy('min_price'))
             ->when($sort === 'price_desc', fn ($q) => $q->orderByDesc('min_price'))
             ->when($sort === 'popular', fn ($q) => $q->orderByDesc('sold_count'))
-            ->latest('id')->paginate(24);
+            ->latest('id')->paginate(24)->withQueryString();
 
-        // capsules = direct children (groups or subs); each card gets the ids of the capsule(s) it falls under
-        $capsules = $category->children()->where('is_active', 1)->get();
-        $capMap = [];
-        foreach ($capsules as $cap) foreach ($cap->subtreeIds() as $id) $capMap[$id][] = $cap->id;
-        foreach ($products as $p) {
-            $p->filter_ids = implode(' ', array_unique(array_merge(...array_map(fn ($c) => $capMap[$c->id] ?? [], $p->categories->all() ?: [new Category]))));
-        }
-        $capsules = $capsules->filter(fn ($c) => $products->contains(fn ($p) => in_array((string) $c->id, explode(' ', $p->filter_ids), true)))->values();
+        return ['products' => $products, 'filter' => $filter, 'sort' => $sort, 'defaultSort' => $defaultSort, 'tree' => $this->filter->tree($category), 'filtered' => ProductFilter::isFiltered($request)];
+    }
+
+    public function category(Request $request, string $slug)
+    {
+        $category = Category::where('slug', $slug)->where('is_active', 1)->firstOrFail();
+        $base = Product::active()->whereHas('categories', fn ($q) => $q->whereIn('categories.id', $category->subtreeIds()));
 
         $crumbs = collect();
         $p = $category->parent;
         while ($p) { $crumbs->prepend($p); $p = $p->parent; }
-        $groups = $category->children()->with('children')->get();
 
-        return view('store.category', compact('category', 'products', 'capsules', 'crumbs', 'groups'));
+        return view('store.category', compact('category', 'crumbs') + $this->listing($request, $base, $category, 'new'));
     }
 
     public function product(string $slug)
@@ -71,7 +72,7 @@ class ShopController extends Controller
     public function search(Request $request)
     {
         $q = trim((string) $request->query('q', ''));
-        $query = $this->cardQuery();
+        $query = Product::active();
         if ($request->boolean('flash') && ($flash = FlashSale::running()->with('items')->first())) {
             $query->whereIn('id', $flash->items->pluck('product_id'));
         }
@@ -82,8 +83,7 @@ class ShopController extends Controller
                     ->orWhereHas('categories', fn ($c) => $c->where('name_en', 'like', "%{$w}%")));
             }
         }
-        $products = $query->orderByDesc('sold_count')->paginate(24);
-        return view('store.search', compact('q', 'products'));
+        return view('store.search', compact('q') + $this->listing($request, $query, null, 'popular'));
     }
 
     public function page(string $slug)

@@ -24,6 +24,8 @@ use Illuminate\Support\Str;
 class HomeBuilder
 {
     public const TYPES = ['hero', 'flash', 'products', 'info'];
+    /** Which part of our own portrait photos a wide banner should show (top 0% to bottom 100%). */
+    private const FOCUS = ['hc-durex' => 45, 'hc-lube' => 55, 'ig-babydoll' => 12, 'x-jewelry' => 72, 'x-pets-food' => 14, 'cat-cosmetic' => 55, 'cat-jewelry' => 72, 'cat-pets-food' => 20];
     public const SOURCES = ['best' => 'Best sellers', 'featured' => 'Featured products', 'new' => 'Newest products', 'category' => 'From a category', 'manual' => 'Pick products by hand'];
 
     /** Sections customers see. */
@@ -127,8 +129,10 @@ class HomeBuilder
         $first = ['inner-garments', 'cosmetic', 'jewelry', 'pets-food'];
         $ordered = collect($first)->map(fn ($slug) => $mains->firstWhere('slug', $slug))->filter()
             ->concat($mains->whereNotIn('slug', array_merge($first, ['health-care'])));
+        $lines = ['inner-garments' => 'Lace, satin and everyday comfort', 'cosmetic' => 'Makeup, skin care and fragrance', 'jewelry' => 'For her, and for gifting', 'pets-food' => 'For cats, dogs and birds'];
+        $photos = ['jewelry' => 'assets/img/x-jewelry.webp', 'pets-food' => 'assets/img/x-pets-food.webp'];
         foreach ($ordered as $c) {
-            $list[] = ['type' => 'products', 'title' => $c->slug === 'cosmetic' ? 'Cosmetics' : $c->name_en, 'eyebrow' => 'Collection', 'link' => '/c/'.$c->slug, 'source' => 'category', 'category_id' => $c->id];
+            $list[] = ['type' => 'products', 'title' => $c->slug === 'cosmetic' ? 'Cosmetics' : $c->name_en, 'eyebrow' => $lines[$c->slug] ?? '', 'image' => $photos[$c->slug] ?? '', 'link' => '/c/'.$c->slug, 'source' => 'category', 'category_id' => $c->id];
         }
         $list[] = ['type' => 'info', 'title' => 'Discreet Packaging', 'text' => 'Your privacy, our priority. No product name on the box.'];
 
@@ -176,6 +180,8 @@ class HomeBuilder
                 ];
                 break;
         }
+        if (! empty($data['banner'])) $data['banner']['focus'] = self::FOCUS[pathinfo($data['banner']['img'], PATHINFO_FILENAME)] ?? 40;
+
         return $data;
     }
 
@@ -188,7 +194,8 @@ class HomeBuilder
             $d = $this->resolve($s);
             $d['show'] = $this->visible($s, $d) || ($preview && $this->visible(['active' => true] + $s, $d));
             if (! $d['show'] && ! $preview) continue;
-            if ($s['type'] === 'products' && $d['show']) { $d['lazyFrom'] = $firstGrid ? 2 : 0; $firstGrid = false; }
+            if ($s['type'] === 'products' && $d['show']) { $d['lazyFrom'] = $firstGrid ? 2 : 0; $firstGrid = false;
+            }
             $out[] = $d + ['preview' => $preview];
         }
         return $out;

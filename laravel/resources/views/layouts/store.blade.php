@@ -6,7 +6,7 @@
 @php($site = setting('site_name', 'The Secret Moments'))
 <title>{{ $title ?? $site }}</title>
 <meta name="description" content="{{ $description ?? setting('seo_meta_description') }}">
-<meta name="theme-color" content="#16110C">
+<meta name="theme-color" content="#000000">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <link rel="canonical" href="{{ $canonical ?? url()->current() }}">
 @if(!empty($noindex))<meta name="robots" content="noindex,follow">@endif
@@ -16,11 +16,10 @@
 <meta property="og:url" content="{{ $canonical ?? url()->current() }}">
 @isset($ogImage)<meta property="og:image" content="{{ $ogImage }}">@endisset
 <link rel="icon" href="{{ asset('assets/img/logo.svg') }}" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap">
+<link rel="preload" href="{{ asset('assets/fonts/jost.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ asset('assets/fonts/marcellus.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ asset('assets/css/store.css') }}?v={{ filemtime(public_path('assets/css/store.css')) }}">
-<script>window.TSM={base:@json(url('/')),api:@json(url('/api/v1')),csrf:@json(csrf_token())};</script>
+<script>document.documentElement.className='js';window.TSM={base:@json(url('/')),api:@json(url('/api/v1')),csrf:@json(csrf_token())};</script>
 <script defer src="{{ asset('assets/js/store.js') }}?v={{ filemtime(public_path('assets/js/store.js')) }}"></script>
 @stack('head')
 </head>

@@ -1,18 +1,19 @@
-/** Storefront theme: black + logo gold + cream (same as the approved preview design). */
+/** Storefront theme: true black, flat logo gold, white. Square-cut corners like the gift box. */
 module.exports = {
   content: ['./resources/views/layouts/store.blade.php', './resources/views/store/**/*.blade.php', './resources/views/components/*.blade.php', './resources/js/store.js'],
   theme: {
     extend: {
       colors: {
-        ink: '#16110C', gold: '#C9A24A', goldd: '#8A6420', goldl: '#E9C979',
-        cream: '#FBF6EC', sand: '#F7F0E3', line: '#E9DCC2', txt: '#2A1A0E', mute: '#6B5640', tile: '#F1E6D0'
+        ink: '#000000', gold: '#C6A15B', goldd: '#7D5C22', goldl: '#E6CD98',
+        cream: '#F8F6F3', sand: '#F5F3EF', line: '#E3DED6', txt: '#191512', mute: '#6A625A', tile: '#F5F3EF',
+        wine: '#7A1F30', leaf: '#2F6B3A'
       },
       fontFamily: {
-        serif: ['Jost', 'system-ui', 'sans-serif'],
-        display: ['"Playfair Display"', 'Georgia', 'serif'],
-        sans: ['Jost', 'system-ui', 'sans-serif'],
+        display: ['Marcellus', 'Taka', 'Georgia', 'serif'],
+        sans: ['Jost', 'Taka', 'system-ui', 'sans-serif'],
       },
-      boxShadow: { soft: '0 14px 30px rgba(120,90,40,.10)', lift: '0 18px 40px rgba(90,60,20,.20)' },
+      borderRadius: { DEFAULT: '2px', md: '2px', lg: '2px', xl: '2px', '2xl': '2px' },
+      boxShadow: { lift: '0 24px 60px rgba(0,0,0,.18)' },
     },
   },
   plugins: [],
