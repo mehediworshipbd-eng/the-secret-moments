@@ -243,4 +243,22 @@ class ProductImportTest extends TestCase
         $m->up(); $m->up();
         $this->assertSame(1, \App\Models\Category::where('slug', 'bra-and-panty-sets')->count());
     }
+
+    public function test_kalyani_panties_get_pack_names_sizes_and_the_model_photo_first(): void
+    {
+        $id = array_key_first(config('import_kalyani.feature'));
+        $img = fn ($n) => ['src' => 'https://cdn.shopify.com/s/files/1/0/2/files/'.$n.'?v=1'];
+        $v = fn ($id, $o1, $o2, $was) => ['id' => $id, 'option1' => $o1, 'option2' => $o2, 'price' => '518.00', 'compare_at_price' => $was, 'available' => true];
+        $client = new \App\Services\Import\KalyaniClient(1.28, 'panties');
+
+        [$main, $s] = $client->rows(['id' => $id, 'title' => 'Vami High Coverage | Pack of 3-COFFEE ORANGE RUST COFFEE', 'handle' => 'a', 'images' => [$img('pack.jpg'), $img(config("import_kalyani.feature.$id"))],
+            'options' => [['name' => 'Selected Color', 'values' => ['COFFEE ORANGE RUST COFFEE']], ['name' => 'Size', 'values' => ['S']]], 'variants' => [$v(1, 'COFFEE ORANGE RUST COFFEE', 'S', '499.00')]]);
+        $this->assertSame('Vami High Waist Hipster Panties (Pack of 3), Coffee / Orange Rust', $main['name']);
+        $this->assertSame(['663', '', 'S'], [$main['price'], $main['regular_price'], $s['variant_label']]); // a "was" price below the price is dropped
+        $this->assertStringContainsString(config("import_kalyani.feature.$id"), explode(' | ', $main['images'])[0]);
+
+        [$main, $s] = $client->rows(['id' => 5, 'title' => 'Kalyani 6072 Low Waist Bikini | Pack of 6', 'handle' => 'b', 'images' => [],
+            'options' => [['name' => 'Size', 'values' => ['M']], ['name' => 'Color', 'values' => ['ASSORTED']]], 'variants' => [$v(2, 'M', 'ASSORTED', '744.00')]]);
+        $this->assertSame(['Printed Cotton Bikini Panties 6072 (Pack of 6)', 'Inner Garments > Panties > Bikini', 'M'], [$main['name'], $main['category'], $s['variant_label']]);
+    }
 }
