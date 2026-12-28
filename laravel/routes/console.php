@@ -7,7 +7,10 @@ use App\Services\Courier\CourierManager;
 use App\Services\Import\CloviaClient;
 use App\Services\Import\ImageStore;
 use App\Services\Import\ProductImporter;
+use App\Services\Import\ShapeLingerieClient;
 use App\Services\Import\WooStoreClient;
+use App\Services\PhotoCleanup;
+use App\Models\Product;
 use App\Services\StockService;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
@@ -55,13 +58,27 @@ Artisan::command('tsm:fetch-clovia {--rate=1.28 : rupee to taka} {--out=} {--lim
     $this->info("{$rows} rows saved to {$out}".($miss ? " ({$miss} product pages could not be read)" : ''));
 })->purpose('Download matching clovia.com products into an import CSV');
 
+// Bulk products from shapelingerie.com. Categories and short lines: config/import_shapelingerie.php
+// php artisan tsm:fetch-shape     (adult items go to a second file: import that one with --adult)
+Artisan::command('tsm:fetch-shape {--out=}', function (ShapeLingerieClient $client) {
+    $out = $this->option('out') ?: storage_path('app/imports/shapelingerie.csv');
+    $files = [$out => [], preg_replace('/\.csv$/', '-adult.csv', $out) => []];
+    $adult = array_keys($files)[1];
+    foreach ($products = $client->products() as $p) {
+        array_push($files[in_array($p['handle'], config('import_shapelingerie.adult'), true) ? $adult : $out], ...$client->rows($p));
+        if (! config('import_shapelingerie.products.'.$p['handle'])) $this->warn('Not in config/import_shapelingerie.php: '.$p['handle']);
+    }
+    foreach ($files as $file => $rows) { WooStoreClient::writeCsv($file, $rows); $this->line(count($rows)." rows saved to {$file}"); }
+    $this->info(count($products).' products read.');
+})->purpose('Download shapelingerie.com products into import CSV files');
+
 // Bulk products, step 2: import a CSV (our template or a WooCommerce export). Same SKU again = update, not duplicate.
 // php artisan tsm:import-products storage/app/imports/lacefitawala-com-colour-cosmetics.csv --root=cosmetic --status=draft --stock=10
-Artisan::command('tsm:import-products {file} {--root= : main category slug to match names inside, e.g. cosmetic} {--fallback= : category id for rows with no match} {--status=draft} {--stock=0 : opening stock for new products} {--no-images} {--no-update} {--skip-unmatched : leave out products whose category matches none of ours} {--adult : mark as adult (discreet name on parcel)}', function (string $file) {
+Artisan::command('tsm:import-products {file} {--root= : main category slug to match names inside, e.g. cosmetic} {--fallback= : category id for rows with no match} {--status=draft} {--stock=0 : opening stock for new products} {--no-images} {--no-update} {--skip-unmatched : leave out products whose category matches none of ours} {--adult : mark as adult (discreet name on parcel)} {--max-photos=5 : photos per product}', function (string $file) {
     if (! is_file($file)) { $this->error("File not found: {$file}"); return 1; }
     $importer = new ProductImporter(app(StockService::class), app(ImageStore::class), [
         'root' => $this->option('root'), 'fallback' => $this->option('fallback'), 'status' => $this->option('status'),
-        'default_stock' => (int) $this->option('stock'), 'images' => ! $this->option('no-images'), 'update' => ! $this->option('no-update'), 'skip_unmatched' => (bool) $this->option('skip-unmatched'), 'adult' => (bool) $this->option('adult'),
+        'default_stock' => (int) $this->option('stock'), 'images' => ! $this->option('no-images'), 'update' => ! $this->option('no-update'), 'skip_unmatched' => (bool) $this->option('skip-unmatched'), 'adult' => (bool) $this->option('adult'), 'max_images' => (int) $this->option('max-photos'),
     ]);
     $rows = ProductImporter::readCsv($file);
     $count = []; $notExact = [];
@@ -77,6 +94,47 @@ Artisan::command('tsm:import-products {file} {--root= : main category slug to ma
     foreach ($count as $k => $n) $this->line(str_pad($k, 10).$n);
     if ($notExact) { $this->newLine(); $this->warn('Put in the nearest category (no exact match):'); foreach (array_keys($notExact) as $l) $this->line('  '.$l); }
 })->purpose('Bulk import products from a CSV file');
+
+// Product photos: remove copies / blurry / promo-badge photos and put the best full product shot first.
+// php artisan tsm:photo-cleanup            -> dry run, writes public/photo-audit.html to look at first
+// php artisan tsm:photo-cleanup --apply    -> does it
+Artisan::command('tsm:photo-cleanup {--apply} {--product= : one product id} {--limit=0}', function (PhotoCleanup $cleanup) {
+    $apply = (bool) $this->option('apply');
+    $q = Product::query()->whereHas('images')->orderBy('id');
+    if ($this->option('product')) $q->whereKey($this->option('product'));
+    if ((int) $this->option('limit')) $q->limit((int) $this->option('limit'));
+    $total = $q->count(); $changes = []; $removed = 0; $reordered = 0;
+    $bar = $this->output->createProgressBar($total);
+    $q->chunkById(100, function ($products) use ($cleanup, $apply, &$changes, &$removed, &$reordered, $bar) {
+        foreach ($products as $p) {
+            $c = $cleanup->product($p, $apply);
+            if ($c) { $changes[] = $c; $removed += count($c['removed']); if ($c['after'][0] !== $c['before'][0]) $reordered++; }
+            $bar->advance();
+        }
+    });
+    $bar->finish(); $this->newLine(2);
+    $this->line("Products checked: {$total}");
+    $this->line("Products changed: ".count($changes));
+    $this->line("Main photo changed: {$reordered}");
+    $this->line("Photos removed: {$removed}");
+    if (! $apply) {
+        $e = fn ($s) => htmlspecialchars((string) $s, ENT_QUOTES);
+        $img = fn ($p, $bad = false) => '<img src="/'.$e($p).'-sm.webp" style="width:110px;height:110px;object-fit:contain;border:2px solid '.($bad ? '#c00' : '#ddd').';margin:2px">';
+        $html = '<!doctype html><meta charset="utf-8"><title>Photo cleanup preview</title><body style="font:14px sans-serif;margin:20px">'
+            .'<h2>Photo cleanup preview: '.count($changes).' products change, '.$removed.' photos removed (red), main photo changes for '.$reordered.'</h2><p>Left = now, right = after. Nothing has changed yet; run with --apply.</p><table>';
+        foreach ($changes as $c) {
+            $gone = array_column($c['removed'], 'path');
+            $html .= '<tr><td style="padding:6px;border-top:1px solid #eee;width:220px">#'.$c['product'].' '.$e($c['name']).'<br><small style="color:#888">'.$e(implode(' · ', array_column($c['removed'], 'why'))).'</small></td><td style="border-top:1px solid #eee">'
+                .implode('', array_map(fn ($p) => $img($p, in_array($p, $gone, true)), $c['before'])).'</td><td style="border-top:1px solid #eee;padding-left:20px">'
+                .implode('', array_map(fn ($p) => $img($p), $c['after'])).'</td></tr>';
+        }
+        file_put_contents(public_path('photo-audit.html'), $html.'</table>');
+        $this->info('Preview: open /photo-audit.html on the site. Then run again with --apply.');
+    } else {
+        @unlink(public_path('photo-audit.html'));
+        \App\Http\Middleware\PageCache::flush();
+    }
+})->purpose('Remove bad product photos and set the best main photo');
 
 // Pull courier status for parcels not updated by webhook in the last 2 hours
 Artisan::command('tsm:sync-shipments', function (CourierManager $couriers) {

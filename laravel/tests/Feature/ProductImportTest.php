@@ -161,4 +161,61 @@ class ProductImportTest extends TestCase
         $this->assertSame('CL-BR1', $rows[2]['parent_sku']);
         $this->assertSame('Push Up', (new CategoryMatcher('inner-garments'))->match($rows[0]['category'])['category']->name_en);
     }
+
+    public function test_photo_cleanup_drops_badge_and_copies_and_sets_best_main_photo(): void
+    {
+        $store = new \App\Services\Import\ImageStore;
+        $photo = function (bool $badge, int $seed) use ($store) {
+            $im = imagecreatetruecolor(400, 600);
+            imagefill($im, 0, 0, imagecolorallocate($im, 150, 160, 175));
+            mt_srand($seed);
+            for ($i = 0; $i < 400; $i++) imagefilledellipse($im, mt_rand(0, 400), mt_rand(0, 600), mt_rand(5, 60), mt_rand(5, 60), imagecolorallocate($im, mt_rand(0, 255), mt_rand(0, 255), mt_rand(0, 255)));
+            if ($badge) { // pink heart-like badge with white text, top right
+                imagefilledellipse($im, 345, 100, 80, 70, imagecolorallocate($im, 255, 40, 140));
+                imagefilledrectangle($im, 325, 92, 365, 108, imagecolorallocate($im, 255, 255, 255)); // its "30K" text
+            }
+            ob_start(); imagejpeg($im, null, 92); $bytes = ob_get_clean();
+            return $store->fromBytes($bytes);
+        };
+        $p = Product::first();
+        $p->images()->delete();
+        $a = $photo(true, 1); $b = $photo(false, 2); $c = $photo(false, 2); $d = $photo(false, 3);
+        foreach ([$a, $b, $c, $d] as $i => $path) $p->images()->create(['path' => $path, 'sort_order' => $i]);
+        $p->update(['thumbnail' => $a]);
+
+        $res = app(\App\Services\PhotoCleanup::class)->product($p->fresh(), true);
+        $this->assertNotNull($res);
+        $this->assertEqualsCanonicalizing([$a, $c], array_column($res['removed'], 'path'));
+        $this->assertSame($b, $p->fresh()->thumbnail);
+        $this->assertSame([$b, $d], $p->images()->orderBy('sort_order')->pluck('path')->all());
+        $this->assertFileDoesNotExist(public_path($a.'.webp'));
+        // running again changes nothing
+        $this->assertNull(app(\App\Services\PhotoCleanup::class)->product($p->fresh(), true));
+    }
+
+    public function test_shape_lingerie_products_keep_colours_sizes_and_sharp_tall_photos(): void
+    {
+        $im = imagecreatetruecolor(1080, 1350); ob_start(); imagejpeg($im); $jpg = ob_get_clean();
+        $src = fn ($n) => "https://cdn.shopify.com/s/files/1/0590/7375/7383/files/$n.jpg?v=1";
+        $v = fn ($id, $c, $s, $img, $ok) => ['id' => $id, 'option1' => $c, 'option2' => $s, 'option3' => null, 'price' => '1940.00', 'compare_at_price' => null, 'available' => $ok, 'featured_image' => ['src' => $src($img)]];
+        Http::fake(['shapelingerie.com/products.json*' => Http::response(['products' => [[
+            'id' => 77, 'title' => 'Softline Bra', 'handle' => 'softline-bra', 'vendor' => 'SHAPE Lingerie',
+            'body_html' => '<p>Visit any SHAPE store</p><table><tr><td>Fabric</td><td>Nylon</td></tr><tr><td>Colours</td><td>Brown</td></tr></table>',
+            'images' => [['src' => $src('small'), 'width' => 400, 'height' => 500], ['src' => $src('brown'), 'width' => 1080, 'height' => 1350], ['src' => $src('black'), 'width' => 1080, 'height' => 1350]],
+            'variants' => [$v(1, 'Brown', 'M (32-34)', 'brown', true), $v(2, 'Brown', 'L (34-36)', 'brown', false), $v(3, 'Black', 'M (32-34)', 'black', true)],
+        ]]]), 'shapelingerie.com/cdn/*' => Http::response($jpg)]);
+
+        $client = new \App\Services\Import\ShapeLingerieClient;
+        $importer = new \App\Services\Import\ProductImporter(app(\App\Services\StockService::class), app(\App\Services\Import\ImageStore::class), ['status' => 'active', 'default_stock' => 3, 'max_images' => 24]);
+        foreach ($client->rows($client->products()[0]) as $row) $this->assertContains($importer->importRow($row)['result'], ['created', 'variant']);
+
+        $p = \App\Models\Product::where('name_en', 'Softline Bra')->with('images', 'variants')->firstOrFail();
+        $this->assertCount(2, $p->images); // the small photo is left out, a colour's photo is not saved twice
+        $this->assertSame(['Brown / M (32-34)', 'Black / M (32-34)'], $p->images->map(fn ($i) => $p->variants->firstWhere('id', $i->variant_id)->label_en)->all());
+        $this->assertSame([3, 0, 3], $p->variants->pluck('stock_qty')->map(fn ($n) => (int) $n)->all());
+        $this->assertSame([1080, 1350], array_slice(getimagesize(public_path($p->thumbnail.'-lg.webp')), 0, 2));
+        $this->assertStringNotContainsString('SHAPE', $p->description_en);
+        $this->get('/p/'.$p->slug)->assertOk()->assertSee('data-opt-color="Black"', false)->assertSee('data-opt-size="L (34-36)"', false)->assertSee('-lg.webp 1080w', false);
+        foreach ($p->images as $i) foreach (['-sm', '', '-lg'] as $s) @unlink(public_path($i->path.$s.'.webp'));
+    }
 }

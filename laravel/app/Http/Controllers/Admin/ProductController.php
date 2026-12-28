@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Services\Import\ImageStore;
 use App\Http\Middleware\PageCache;
 use App\Models\Brand;
 use App\Models\Category;
@@ -135,8 +136,10 @@ class ProductController extends Controller
         $base = $dir.'/'.Str::lower(Str::random(16));
         $src = @imagecreatefromstring(file_get_contents($file->getRealPath()));
         if (! $src) { $file->move(public_path($dir), basename($base).'.'.$file->extension()); return $base.'.'.$file->extension(); }
+        $w = imagesx($src); $h = imagesy($src);
+        if ($w / $h <= 0.9) return app(ImageStore::class)->fromFile($file->getRealPath()); // tall photos are not cropped
         foreach (['' => 800, '-sm' => 420] as $suffix => $size) {
-            $w = imagesx($src); $h = imagesy($src); $side = min($w, $h);
+            $side = min($w, $h);
             $dst = imagecreatetruecolor($size, $size);
             imagecopyresampled($dst, $src, 0, 0, (int) (($w - $side) / 2), (int) (($h - $side) / 2), $size, $size, $side, $side);
             imagewebp($dst, public_path($base.$suffix.'.webp'), 80);

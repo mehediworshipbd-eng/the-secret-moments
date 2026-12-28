@@ -44,6 +44,8 @@ class ProductImporter
 
     private CategoryMatcher $matcher;
     private ?Category $fallback;
+    /** photo address => saved photo id, for the product being imported: a colour row can point at a photo its product already has */
+    private array $saved = [];
 
     /**
      * @param array{root?: ?string, fallback?: ?string, status?: string, default_stock?: int, images?: bool, update?: bool, max_images?: int} $opt
@@ -181,9 +183,9 @@ class ProductImporter
         }
 
         $variant = ProductVariant::withTrashed()->where('sku', $sku)->first();
-        $this->saveVariant($parent, $variant, ['sku' => $sku, 'label_en' => $label, 'price' => $price, 'compare_price' => $compare,
+        $variant = $this->saveVariant($parent, $variant, ['sku' => $sku, 'label_en' => $label, 'price' => $price, 'compare_price' => $compare,
             'cost_price' => $row['cost_price'] ?? null, 'stock' => $row['stock'] ?? null, 'out' => $this->soldOut($row), 'is_default' => $parent->variants()->count() === 0 ? 1 : 0]);
-        $this->images($parent, $row['images'] ?? '', append: true);
+        $this->images($parent, $row['images'] ?? '', append: true, variant: $variant);
         $parent->refresh()->refreshCache();
         return ['result' => 'variant', 'message' => "{$parent->name_en} · {$label}", 'product_id' => $parent->id];
     }
@@ -195,7 +197,7 @@ class ProductImporter
             ?? ProductVariant::withTrashed()->where('sku', $sku.'~main')->first();
     }
 
-    private function saveVariant(Product $product, ?ProductVariant $variant, array $v): void
+    private function saveVariant(Product $product, ?ProductVariant $variant, array $v): ProductVariant
     {
         $isNew = ! $variant;
         $variant ??= new ProductVariant(['product_id' => $product->id, 'stock_qty' => 0]);
@@ -215,10 +217,11 @@ class ProductImporter
         if ($target !== null && $target !== (int) $variant->stock_qty) {
             $this->stock->move($variant, $target - (int) $variant->stock_qty, $isNew ? 'opening' : 'adjustment', ['note' => 'Bulk import']);
         }
+        return $variant;
     }
 
     /** Download photos (comma or | separated URLs). Skips when the product already has photos. */
-    private function images(Product $product, string $urls, bool $append = false): int
+    private function images(Product $product, string $urls, bool $append = false, ?ProductVariant $variant = null): int
     {
         if (! $this->opt['images'] || trim($urls) === '') return 0;
         $has = $product->images()->count();
@@ -226,9 +229,15 @@ class ProductImporter
         $list = array_slice(array_values(array_unique(array_filter(array_map('trim', preg_split('/\s*[|,]\s*(?=https?:)|\s*\|\s*/', $urls))))), 0, $append ? 1 : $this->opt['max_images']);
         $n = 0;
         foreach ($list as $i => $url) {
+            if ($variant && ($id = $this->saved[$product->id][$url] ?? null)) { // same photo: only note which colour it shows
+                $product->images()->whereKey($id)->whereNull('variant_id')->update(['variant_id' => $variant->id]);
+                continue;
+            }
             $path = $this->images->fromUrl($url);
             if (! $path) continue;
-            $product->images()->create(['path' => $path, 'alt_en' => $product->name_en, 'sort_order' => $has + $i]);
+            $size = @getimagesize(public_path($path.(str_ends_with($path, '_p') ? '-lg' : '').'.webp'));
+            $im = $product->images()->create(['path' => $path, 'alt_en' => $product->name_en, 'sort_order' => $has + $i, 'variant_id' => $variant?->id, 'width' => $size[0] ?? null, 'height' => $size[1] ?? null]);
+            $this->saved[$product->id][$url] = $im->id;
             if (! $product->thumbnail) $product->thumbnail = $path;
             $n++;
         }

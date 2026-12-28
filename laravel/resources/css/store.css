@@ -109,14 +109,49 @@
   .size-box:has(:focus-visible) { outline: 2px solid #C6A15B; outline-offset: 2px; }
   [data-shop].is-busy [data-shop-main] { opacity: .45; transition: opacity .15s .1s; }
 
+  /* product page: swipe gallery, colour circles, size boxes, fold-out details */
+  .gal { @apply relative overflow-hidden rounded-[14px] bg-tile max-md:-mx-4 max-md:rounded-none; }
+  .gal-track { @apply flex overflow-x-auto outline-offset-[-3px]; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+  .gal-track img { @apply shrink-0 w-full h-auto object-cover; aspect-ratio: 1; scroll-snap-align: center; scroll-snap-stop: always; }
+  .gal.is-tall .gal-track img { aspect-ratio: 4/5; }
+  .gal-count { @apply absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-[13px] text-txt tabular-nums; }
+  .gal-nav { @apply absolute top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 text-txt hidden md:grid place-items-center transition-colors; }
+  .gal-nav:hover { @apply bg-ink text-goldl; }
+  .gal-nav:disabled { @apply opacity-0; }
+  .gal-dots { @apply absolute bottom-3 inset-x-0 flex justify-center gap-1.5 pointer-events-none; }
+  .gal-dots i { @apply h-[5px] w-[5px] rounded-full; background: rgba(0,0,0,.28); box-shadow: 0 0 0 1px rgba(255,255,255,.35); transition: width .2s; }
+  .gal-dots i.on { @apply w-5 bg-ink; }
+  .dot { @apply p-[3px] w-11 h-11 rounded-full border border-line transition-colors; }
+  .dot span { @apply block w-full h-full rounded-full; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+  .dot:hover { border-color: #A79F93; }
+  .dot[aria-checked="true"] { @apply border-ink; box-shadow: inset 0 0 0 1px #000; }
+  .size-opt { @apply flex flex-col items-center justify-center min-h-[52px] px-1 rounded-[10px] border border-[#CFC8BD] text-txt bg-white transition-colors; }
+  .size-opt b { @apply font-normal text-[16px] leading-tight; }
+  .size-opt small { @apply text-[13px] text-mute leading-tight; }
+  .size-opt:hover { @apply border-txt; }
+  .size-opt[aria-checked="true"] { @apply bg-ink text-white border-ink; }
+  .size-opt[aria-checked="true"] small { @apply text-white/75; }
+  .size-opt.is-sold b { @apply line-through; }
+  .size-opt.is-sold:not([aria-checked="true"]) { @apply text-mute bg-sand; }
+  .fold { @apply border-t border-line; }
+  .fold > summary { @apply flex items-center justify-between min-h-[60px] cursor-pointer list-none text-[18px]; }
+  .fold > summary span { @apply relative w-4 h-4 shrink-0; }
+  .fold > summary span::before, .fold > summary span::after { content: ''; @apply absolute left-0 top-1/2 w-4 h-px bg-txt; transition: transform .2s; }
+  .fold > summary span::after { transform: rotate(90deg); }
+  .fold[open] > summary span::after { transform: none; }
+  .fold > .prose-tsm { @apply max-w-none pb-6; }
+  .fold > .prose-tsm > :first-child { margin-top: 0; }
+
   /* size / option buttons */
   .opt { @apply min-w-[56px] min-h-[46px] px-4 rounded border border-[#CFC8BD] text-[15px] text-txt bg-white transition-colors; }
   .opt:hover { @apply border-txt; }
   .opt[aria-checked="true"] { @apply bg-ink text-white border-ink; }
 
   /* product card: photos sit on one shared stone tile, so white pack shots and lifestyle photos match */
-  .shot { @apply block overflow-hidden rounded bg-tile; }
-  .shot img { @apply w-full aspect-square object-cover; mix-blend-mode: multiply; }
+  .shot { @apply block overflow-hidden rounded-[12px] bg-tile; aspect-ratio: 4/5; }
+  .shot img { @apply w-full h-full object-contain; mix-blend-mode: multiply; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .shot.is-tall img { @apply object-cover; object-position: 50% 20%; mix-blend-mode: normal; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) { .card:hover .shot.is-tall img { transform: scale(1.03); } }
   .card-btn { @apply w-9 h-9 rounded-full bg-white text-txt grid place-items-center transition; }
   .card-btn:hover { @apply bg-ink text-goldl; }
   @media (hover: hover) and (min-width: 768px) {
@@ -143,6 +178,10 @@
   .prose-tsm h2 { @apply font-display text-2xl text-txt mt-8 mb-2; }
   .prose-tsm > h2:first-child { margin-top: 0; }
   .prose-tsm p { @apply my-3; }
+  .prose-tsm h3 { @apply text-[16px] font-medium text-txt mt-6 mb-2; }
+  .prose-tsm table { @apply w-full border-collapse text-[15px]; }
+  .prose-tsm td, .prose-tsm th { @apply border border-line px-4 py-3 text-left align-top; }
+  .prose-tsm td:first-child { @apply text-mute w-[36%]; }
   .prose-tsm ul { @apply list-disc pl-5 my-3 grid gap-1; }
   .prose-tsm ol { @apply list-decimal pl-5 my-3 grid gap-1; }
 }
