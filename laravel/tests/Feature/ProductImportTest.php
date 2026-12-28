@@ -161,4 +161,35 @@ class ProductImportTest extends TestCase
         $this->assertSame('CL-BR1', $rows[2]['parent_sku']);
         $this->assertSame('Push Up', (new CategoryMatcher('inner-garments'))->match($rows[0]['category'])['category']->name_en);
     }
+
+    public function test_photo_cleanup_drops_badge_and_copies_and_sets_best_main_photo(): void
+    {
+        $store = new \App\Services\Import\ImageStore;
+        $photo = function (bool $badge, int $seed) use ($store) {
+            $im = imagecreatetruecolor(400, 600);
+            imagefill($im, 0, 0, imagecolorallocate($im, 150, 160, 175));
+            mt_srand($seed);
+            for ($i = 0; $i < 400; $i++) imagefilledellipse($im, mt_rand(0, 400), mt_rand(0, 600), mt_rand(5, 60), mt_rand(5, 60), imagecolorallocate($im, mt_rand(0, 255), mt_rand(0, 255), mt_rand(0, 255)));
+            if ($badge) { // pink heart-like badge with white text, top right
+                imagefilledellipse($im, 345, 100, 80, 70, imagecolorallocate($im, 255, 40, 140));
+                imagefilledrectangle($im, 325, 92, 365, 108, imagecolorallocate($im, 255, 255, 255)); // its "30K" text
+            }
+            ob_start(); imagejpeg($im, null, 92); $bytes = ob_get_clean();
+            return $store->fromBytes($bytes);
+        };
+        $p = Product::first();
+        $p->images()->delete();
+        $a = $photo(true, 1); $b = $photo(false, 2); $c = $photo(false, 2); $d = $photo(false, 3);
+        foreach ([$a, $b, $c, $d] as $i => $path) $p->images()->create(['path' => $path, 'sort_order' => $i]);
+        $p->update(['thumbnail' => $a]);
+
+        $res = app(\App\Services\PhotoCleanup::class)->product($p->fresh(), true);
+        $this->assertNotNull($res);
+        $this->assertEqualsCanonicalizing([$a, $c], array_column($res['removed'], 'path'));
+        $this->assertSame($b, $p->fresh()->thumbnail);
+        $this->assertSame([$b, $d], $p->images()->orderBy('sort_order')->pluck('path')->all());
+        $this->assertFileDoesNotExist(public_path($a.'.webp'));
+        // running again changes nothing
+        $this->assertNull(app(\App\Services\PhotoCleanup::class)->product($p->fresh(), true));
+    }
 }
