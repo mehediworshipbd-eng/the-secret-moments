@@ -89,16 +89,20 @@ class ShopFlowTest extends TestCase
         $this->get('/admin')->assertRedirect('/admin/login');
     }
 
-    public function test_inner_garments_section_shows_its_full_banner(): void
+    public function test_home_sections_show_their_full_banners(): void
     {
         $home = app(\App\Services\HomeBuilder::class);
-        $this->get('/')->assertOk()->assertSee('class="lead-full"', false)->assertSee('cb-inner-garments-sm.webp', false);
+        $this->get('/')->assertOk()->assertSeeInOrder(['cb-hot-products-sm.webp', 'cb-health-care-sm.webp', 'cb-inner-garments-sm.webp'], false);
 
-        // a home page published before the banner existed gets it from the migration
-        $old = array_map(fn ($s) => $s['title'] === 'Inner Garments' ? ['image' => '', 'banner' => 'split'] + $s : $s, $home->defaults());
+        // a home page published before the banners existed gets them from the migration
+        $old = array_filter($home->defaults(), fn ($s) => $s['title'] !== 'Health Care');
+        $old = array_map(fn ($s) => ['image' => '', 'banner' => 'split'] + $s, $old);
         $home->publish($old);
         $this->get('/')->assertDontSee('class="lead-full"', false);
-        (require database_path('migrations/2026_12_28_000001_inner_garments_full_banner.php'))->up();
-        $this->get('/')->assertSee('class="lead-full"', false);
+        $migration = require database_path('migrations/2026_12_28_000001_home_category_banners.php');
+        $migration->up();
+        $migration->up(); // safe to run twice
+        $this->get('/')->assertSeeInOrder(['cb-hot-products-sm.webp', 'cb-health-care-sm.webp', 'cb-inner-garments-sm.webp'], false);
+        $this->assertCount(count($old) + 1, $home->published());
     }
 }
