@@ -126,14 +126,14 @@ class HomeBuilder
         if ($hc) {
             $list[] = ['type' => 'products', 'title' => 'Hot Products', 'eyebrow' => 'Most loved', 'image' => 'assets/img/cb-hot-products.webp', 'banner' => 'full', 'link' => '/c/'.$hc->slug, 'source' => 'best'];
         }
-        $list[] = ['type' => 'products', 'title' => 'Featured Products', 'eyebrow' => 'Handpicked for you', 'image' => 'assets/img/ig-babydoll.webp', 'link' => '/search', 'source' => 'featured'];
+        $list[] = ['type' => 'products', 'title' => 'Featured Products', 'eyebrow' => 'Handpicked for you', 'image' => 'assets/img/cb-featured-products.webp', 'banner' => 'full', 'link' => '/search', 'source' => 'featured'];
         $first = ['health-care', 'inner-garments', 'cosmetic', 'jewelry', 'pets-food'];
         $ordered = collect($first)->map(fn ($slug) => $mains->firstWhere('slug', $slug))->filter()
             ->concat($mains->whereNotIn('slug', $first));
         $lines = ['health-care' => 'Private care, packed discreetly', 'inner-garments' => 'Lace, satin and everyday comfort', 'cosmetic' => 'Makeup, skin care and fragrance', 'jewelry' => 'For her, and for gifting', 'pets-food' => 'For cats, dogs and birds'];
-        $photos = ['health-care' => 'assets/img/cb-health-care.webp', 'inner-garments' => 'assets/img/cb-inner-garments.webp', 'jewelry' => 'assets/img/x-jewelry.webp', 'pets-food' => 'assets/img/x-pets-food.webp'];
+        $photos = ['health-care' => 'assets/img/cb-health-care.webp', 'inner-garments' => 'assets/img/cb-inner-garments.webp', 'cosmetic' => 'assets/img/cb-cosmetic.webp', 'jewelry' => 'assets/img/cb-jewelry.webp', 'pets-food' => 'assets/img/cb-pets-food.webp'];
         foreach ($ordered as $c) {
-            $list[] = ['type' => 'products', 'title' => $c->slug === 'cosmetic' ? 'Cosmetics' : $c->name_en, 'eyebrow' => $lines[$c->slug] ?? '', 'image' => $photos[$c->slug] ?? '', 'banner' => in_array($c->slug, ['health-care', 'inner-garments'], true) ? 'full' : 'split', 'link' => '/c/'.$c->slug, 'source' => 'category', 'category_id' => $c->id];
+            $list[] = ['type' => 'products', 'title' => $c->slug === 'cosmetic' ? 'Cosmetics' : $c->name_en, 'eyebrow' => $lines[$c->slug] ?? '', 'image' => $photos[$c->slug] ?? '', 'banner' => isset($photos[$c->slug]) ? 'full' : 'split', 'link' => '/c/'.$c->slug, 'source' => 'category', 'category_id' => $c->id];
         }
         $list[] = ['type' => 'info', 'title' => 'Discreet Packaging', 'text' => 'Your privacy, our priority. No product name on the box.'];
 
