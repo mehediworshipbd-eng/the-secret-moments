@@ -255,6 +255,10 @@ function imgField(s, label){
     + (s.image ? '<button type="button" class="sbtn" data-noimg>'+(s.type === 'products' && s.source === 'category' ? 'Use category image' : 'Remove')+'</button>' : '')
     + '</div></div>');
 }
+function bannerField(s){
+  if (!s.image) return '';
+  return field('Banner style', '<select class="inp" data-f="banner"><option value="split">Name on black, image on the right</option><option value="full" '+(s.banner === 'full' ? 'selected' : '')+'>Whole image (the name is already on it)</option></select>');
+}
 function openSection(k){
   var s = find(k); if (!s) return;
   $('#listView').hidden = true; $('#editView').hidden = false;
@@ -269,14 +273,14 @@ function openSection(k){
     h += '<p class="note">Shows the running flash sale. Products and end time come from <a href="'+R.flash+'" target="_blank" rel="noopener">Flash sales</a>. Leave a box empty to use the flash sale\'s own text.</p>'
       + field('Title', input('title', s.title, 'Flash sale name'))
       + field('Small line above the title', input('eyebrow', s.eyebrow, 'Ends 20 Dec, 9:00 PM'))
-      + imgField(s, 'Banner image')
+      + imgField(s, 'Banner image') + bannerField(s)
       + field('Link when clicked', input('link', s.link, '/search?flash=1'))
       + layoutField(s);
   }
   if (s.type === 'products') {
     h += field('Title', input('title', s.title, 'e.g. Hot Products'))
       + field('Small line above the title', input('eyebrow', s.eyebrow, 'e.g. Most loved'))
-      + imgField(s, 'Banner image (right side of the title)')
+      + imgField(s, 'Banner image') + bannerField(s)
       + field('Link when the title is clicked', input('link', s.link, 'e.g. /c/health-care (empty = automatic)'))
       + field('Which products to show', '<select class="inp" data-f="source">' + Object.keys(SOURCES).map(function(k2){ return '<option value="'+k2+'" '+(s.source === k2 ? 'selected' : '')+'>'+SOURCES[k2]+'</option>'; }).join('') + '</select>');
     if (s.source === 'category') {
@@ -311,7 +315,7 @@ form.addEventListener('input', function(e){
 form.addEventListener('click', function(e){
   var s = find(cur), t = e.target; if (!s) return;
   if (t.closest('[data-reload]')) { location.reload(); }
-  if (t.closest('[data-noimg]')) { s.image = ''; changed(cur); openSection(cur); }
+  if (t.closest('[data-noimg]')) { s.image = ''; s.banner = 'split'; changed(cur); openSection(cur); }
   if (t.closest('[data-rm]')) { var id = +t.closest('[data-rm]').dataset.rm; s.product_ids = s.product_ids.filter(function(x){ return x !== id; }); changed(cur); openSection(cur); }
   if (t.closest('[data-mv]')) { var b = t.closest('[data-mv]'), i = +b.dataset.mv, j = i + (+b.dataset.d); if (j >= 0 && j < s.product_ids.length) { var a = s.product_ids; var tmp = a[i]; a[i] = a[j]; a[j] = tmp; changed(cur); openSection(cur); } }
   if (t.closest('[data-addp]')) { var r = t.closest('[data-addp]'), pid = +r.dataset.addp; if (s.product_ids.indexOf(pid) < 0) { PICKED[pid] = {id:pid, name:r.dataset.name, img:r.dataset.img}; s.product_ids.push(pid); if (s.limit < s.product_ids.length) s.limit = Math.min(24, Math.ceil(s.product_ids.length / 4) * 4); changed(cur); openSection(cur); var q = $('#psearch'); q && q.focus(); } }

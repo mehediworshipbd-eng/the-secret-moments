@@ -107,6 +107,7 @@ class HomeBuilder
             'eyebrow' => $str($s['eyebrow'] ?? '', 60),
             'image' => $image,
             'link' => $link,
+            'banner' => ($s['banner'] ?? '') === 'full' && $image !== '' ? 'full' : 'split',
             'source' => array_key_exists($s['source'] ?? '', self::SOURCES) ? $s['source'] : 'featured',
             'category_id' => (int) ($s['category_id'] ?? 0) ?: null,
             'product_ids' => array_values(array_slice(array_unique(array_filter(array_map('intval', (array) ($s['product_ids'] ?? [])))), 0, 24)),
@@ -123,16 +124,16 @@ class HomeBuilder
         $list = [['type' => 'hero', 'title' => 'Hero banner slider'], ['type' => 'flash', 'title' => '', 'image' => 'assets/img/hc-lube.webp']];
         $hc = $mains->firstWhere('slug', 'health-care') ?? $mains->first();
         if ($hc) {
-            $list[] = ['type' => 'products', 'title' => 'Hot Products', 'eyebrow' => 'Most loved', 'image' => 'assets/img/hc-durex.webp', 'link' => '/c/'.$hc->slug, 'source' => 'best'];
+            $list[] = ['type' => 'products', 'title' => 'Hot Products', 'eyebrow' => 'Most loved', 'image' => 'assets/img/cb-hot-products.webp', 'banner' => 'full', 'link' => '/c/'.$hc->slug, 'source' => 'best'];
         }
-        $list[] = ['type' => 'products', 'title' => 'Featured Products', 'eyebrow' => 'Handpicked for you', 'image' => 'assets/img/ig-babydoll.webp', 'link' => '/search', 'source' => 'featured'];
-        $first = ['inner-garments', 'cosmetic', 'jewelry', 'pets-food'];
+        $list[] = ['type' => 'products', 'title' => 'Featured Products', 'eyebrow' => 'Handpicked for you', 'image' => 'assets/img/cb-featured-products.webp', 'banner' => 'full', 'link' => '/search', 'source' => 'featured'];
+        $first = ['health-care', 'inner-garments', 'cosmetic', 'jewelry', 'pets-food'];
         $ordered = collect($first)->map(fn ($slug) => $mains->firstWhere('slug', $slug))->filter()
-            ->concat($mains->whereNotIn('slug', array_merge($first, ['health-care'])));
-        $lines = ['inner-garments' => 'Lace, satin and everyday comfort', 'cosmetic' => 'Makeup, skin care and fragrance', 'jewelry' => 'For her, and for gifting', 'pets-food' => 'For cats, dogs and birds'];
-        $photos = ['jewelry' => 'assets/img/x-jewelry.webp', 'pets-food' => 'assets/img/x-pets-food.webp'];
+            ->concat($mains->whereNotIn('slug', $first));
+        $lines = ['health-care' => 'Private care, packed discreetly', 'inner-garments' => 'Lace, satin and everyday comfort', 'cosmetic' => 'Makeup, skin care and fragrance', 'jewelry' => 'For her, and for gifting', 'pets-food' => 'For cats, dogs and birds'];
+        $photos = ['health-care' => 'assets/img/cb-health-care.webp', 'inner-garments' => 'assets/img/cb-inner-garments.webp', 'cosmetic' => 'assets/img/cb-cosmetic.webp', 'jewelry' => 'assets/img/cb-jewelry.webp', 'pets-food' => 'assets/img/cb-pets-food.webp'];
         foreach ($ordered as $c) {
-            $list[] = ['type' => 'products', 'title' => $c->slug === 'cosmetic' ? 'Cosmetics' : $c->name_en, 'eyebrow' => $lines[$c->slug] ?? '', 'image' => $photos[$c->slug] ?? '', 'link' => '/c/'.$c->slug, 'source' => 'category', 'category_id' => $c->id];
+            $list[] = ['type' => 'products', 'title' => $c->slug === 'cosmetic' ? 'Cosmetics' : $c->name_en, 'eyebrow' => $lines[$c->slug] ?? '', 'image' => $photos[$c->slug] ?? '', 'banner' => isset($photos[$c->slug]) ? 'full' : 'split', 'link' => '/c/'.$c->slug, 'source' => 'category', 'category_id' => $c->id];
         }
         $list[] = ['type' => 'info', 'title' => 'Discreet Packaging', 'text' => 'Your privacy, our priority. No product name on the box.'];
 
@@ -180,9 +181,23 @@ class HomeBuilder
                 ];
                 break;
         }
-        if (! empty($data['banner'])) $data['banner']['focus'] = self::FOCUS[pathinfo($data['banner']['img'], PATHINFO_FILENAME)] ?? 40;
+        if (! empty($data['banner'])) {
+            $data['banner']['focus'] = self::FOCUS[pathinfo($data['banner']['img'], PATHINFO_FILENAME)] ?? 40;
+            $data['banner']['full'] = $s['banner'] === 'full' ? $this->fullBanner($s['image']) : null;
+        }
 
         return $data;
+    }
+
+    /** A ready-made banner with its own lettering: real size (so the page does not jump) and a small file for phones. */
+    private function fullBanner(string $image): ?array
+    {
+        $size = @getimagesize(public_path($image));
+        if (! $size) return null;
+        $sm = preg_replace('/(\.\w+)$/', '-sm$1', $image);
+        $smSize = @getimagesize(public_path($sm));
+
+        return ['w' => $size[0], 'h' => $size[1], 'srcset' => $smSize ? asset($sm).' '.$smSize[0].'w, '.asset($image).' '.$size[0].'w' : null];
     }
 
     /** View data for a list of sections. $preview keeps hidden/empty ones so the editor can show them. */

@@ -126,6 +126,8 @@
 
   /* home sections: a slim black banner with the section name and its photo, products below it */
   .lead { @apply relative flex overflow-hidden rounded bg-ink text-white mb-5 md:mb-8; height: 148px; }
+  .lead-full { @apply block overflow-hidden rounded mb-5 md:mb-8; }
+  .lead-full img { @apply block w-full h-auto; }
   .lead-txt { @apply flex-1 min-w-0 flex flex-col justify-center gap-1.5 pl-5 pr-3 md:pl-14 md:gap-3; }
   .lead-title { @apply font-display text-[26px] md:text-[42px] lg:text-[54px] leading-[1.08] text-goldl; }
   .lead-sub { @apply text-[14px] md:text-[17px] leading-snug text-white/75; }

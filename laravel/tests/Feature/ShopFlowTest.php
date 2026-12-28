@@ -88,4 +88,24 @@ class ShopFlowTest extends TestCase
         auth('admin')->logout();
         $this->get('/admin')->assertRedirect('/admin/login');
     }
+
+    public function test_home_sections_show_their_full_banners(): void
+    {
+        $home = app(\App\Services\HomeBuilder::class);
+        $banners = array_map(fn ($n) => "cb-$n-sm.webp", ['hot-products', 'featured-products', 'health-care', 'inner-garments', 'cosmetic', 'jewelry', 'pets-food']);
+        $this->get('/')->assertOk()->assertSeeInOrder($banners, false);
+
+        // a home page published before the banners existed gets them from the migration
+        $old = array_filter($home->defaults(), fn ($s) => $s['title'] !== 'Health Care');
+        $old = array_map(fn ($s) => ['image' => '', 'banner' => 'split'] + $s, $old);
+        $home->publish($old);
+        $this->get('/')->assertDontSee('class="lead-full"', false);
+        foreach (['000001_home_category_banners', '000002_more_home_banners'] as $name) {
+            $migration = require database_path("migrations/2026_12_28_$name.php");
+            $migration->up();
+            $migration->up(); // safe to run twice
+        }
+        $this->get('/')->assertSeeInOrder($banners, false);
+        $this->assertCount(count($old) + 1, $home->published());
+    }
 }
