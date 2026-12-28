@@ -37,7 +37,8 @@ class ShopFilterTest extends TestCase
 
     public function test_size_colour_price_stock_and_brand_narrow_the_list(): void
     {
-        $lilac = Product::where('slug', 'lilac-bloom-lace-set')->firstOrFail();
+        $lilac = $this->lacySet('Lilac Bloom Lace Set', 1850);
+        $this->lacySet('Sky Lace Bralette Set', 1650);
         $this->assertContains($lilac->name_en, $this->names('/c/inner-garments?color[]=Purple'));
         $this->assertNotContains($lilac->name_en, $this->names('/c/inner-garments?color[]=Blue'));
 
@@ -62,6 +63,7 @@ class ShopFilterTest extends TestCase
         foreach (['size=x', 'size[a][b]=1', 'min=abc&max[]=2', 'color[]=%3Cscript%3E', 'sort[]=1', 'page=99'] as $q) {
             $this->get('/c/inner-garments?'.$q)->assertOk()->assertDontSee('<script>"', false);
         }
+        $this->lacySet('Lilac Bloom Lace Set', 1850);
         $this->get('/search?q=lace&color[]=Purple')->assertOk()->assertSee('Lilac Bloom Lace Set');
     }
 

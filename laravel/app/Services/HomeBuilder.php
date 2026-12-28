@@ -25,7 +25,7 @@ class HomeBuilder
 {
     public const TYPES = ['hero', 'flash', 'products', 'info'];
     /** Which part of our own portrait photos a wide banner should show (top 0% to bottom 100%). */
-    private const FOCUS = ['hc-durex' => 45, 'hc-lube' => 55, 'ig-babydoll' => 12, 'x-jewelry' => 72, 'x-pets-food' => 14, 'cat-cosmetic' => 55, 'cat-jewelry' => 72, 'cat-pets-food' => 20];
+    private const FOCUS = ['hc-durex' => 45, 'hc-lube' => 55, 'x-jewelry' => 72, 'x-pets-food' => 14, 'cat-cosmetic' => 55, 'cat-jewelry' => 72, 'cat-pets-food' => 20];
     public const SOURCES = ['best' => 'Best sellers', 'featured' => 'Featured products', 'new' => 'Newest products', 'category' => 'From a category', 'manual' => 'Pick products by hand'];
 
     /** Sections customers see. */
@@ -176,7 +176,7 @@ class HomeBuilder
                 $data['products'] = $products;
                 $data['banner'] = [
                     'title' => $s['title'] ?: ($cat?->name_en ?? 'Products'), 'eyebrow' => $s['eyebrow'],
-                    'img' => $s['image'] ? asset($s['image']) : ($cat ? $cat->image_url : asset('assets/img/ig-babydoll.webp')),
+                    'img' => $s['image'] ? asset($s['image']) : ($cat ? $cat->image_url : asset('assets/img/cb-featured-products.webp')),
                     'href' => $this->url($s['link']) ?: ($cat ? route('category', $cat->slug) : route('search')),
                 ];
                 break;
