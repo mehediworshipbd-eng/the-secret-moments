@@ -22,7 +22,7 @@
 <div class="mt-4 border-t border-line pt-3 grid gap-1 text-[14px] text-mute">@foreach($order->histories->where('is_customer_visible', true) as $h)<div>{{ $h->created_at->timezone('Asia/Dhaka')->format('j M, g:i A') }} · {{ \App\Models\Order::STATUSES[$h->to_status] ?? $h->to_status }}</div>@endforeach</div>
 </div>
 @elseif(request()->filled('order'))
-<div class="rounded-2xl border border-line p-6 text-wine">We could not find an order with that number and phone. Please check and try again, or call {{ setting('contact_phone') }}.</div>
+<div class="rounded-2xl border border-line p-6 text-wine">We could not find an order with that number and phone. Please check and try again, or message us on WhatsApp: <a href="{{ wa_link() }}" target="_blank" rel="noopener" class="wa-link text-txt"><x-icon name="wa" size="16"/>{{ wa_number() }}</a></div>
 @else
 <div class="rounded-2xl border border-line p-6 text-mute text-[14px]">Enter your order number (from the SMS or thank-you page) and the phone number you used. Live courier updates from Steadfast, Pathao and RedX show here.</div>
 @endif

@@ -13,6 +13,6 @@
 <div class="flex justify-between font-semibold text-lg"><span>{{ $order->due_amount > 0 ? 'Pay on delivery' : 'Total paid' }}</span><span>{{ tk($order->due_amount > 0 ? $order->due_amount : $order->total) }}</span></div>
 </div>
 <div class="mt-6 flex flex-wrap gap-3 justify-center"><a href="{{ route('track', ['order' => $order->order_number, 'phone' => $order->phone]) }}" class="btn-ink">Track order</a><a href="{{ route('home') }}" class="btn-gold">Continue shopping</a></div>
-<p class="text-[14px] text-mute mt-6">Your parcel comes in plain, discreet packaging. Questions? Call or WhatsApp {{ setting('contact_phone') }}.</p>
+<p class="text-[14px] text-mute mt-6">Your parcel comes in plain, discreet packaging. Questions? WhatsApp us: <a href="{{ wa_link() }}" target="_blank" rel="noopener" class="wa-link text-txt"><x-icon name="wa" size="16"/>{{ wa_number() }}</a></p>
 </section>
 @endsection

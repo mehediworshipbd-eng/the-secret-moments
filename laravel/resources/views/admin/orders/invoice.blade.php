@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8"><title>Invoice {{ $order->order_number }}</title>
 <style>body{font-family:Arial,sans-serif;color:#222;margin:24px;font-size:13px}table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #ddd;text-align:left}.r{text-align:right}.label{border:2px dashed #000;padding:14px;margin-top:28px}h1{margin:0}@media print{button{display:none}}</style></head>
 <body><button onclick="print()">Print</button>
-<div style="display:flex;justify-content:space-between;align-items:center"><div><h1>{{ setting('site_name') }}</h1><div>{{ setting('contact_phone') }} · {{ setting('contact_email') }}</div></div><div class="r"><b>Invoice {{ $order->order_number }}</b><br>{{ $order->created_at->timezone('Asia/Dhaka')->format('j M Y') }}</div></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><div><h1>{{ setting('site_name') }}</h1><div>WhatsApp: {{ wa_number() }} · {{ setting('contact_email') }}</div></div><div class="r"><b>Invoice {{ $order->order_number }}</b><br>{{ $order->created_at->timezone('Asia/Dhaka')->format('j M Y') }}</div></div>
 <p><b>Bill to:</b> {{ $order->name }}, {{ $order->phone }}<br>{{ $order->address }}, {{ $order->area }} {{ $order->district }}</p>
 <table><tr><th>Item</th><th class="r">Price</th><th class="r">Qty</th><th class="r">Total</th></tr>
 @foreach($order->items as $i)<tr><td>{{ $i->product_name }} {{ $i->variant_label }}</td><td class="r">{{ tk($i->unit_price) }}</td><td class="r">{{ $i->quantity }}</td><td class="r">{{ tk($i->line_total) }}</td></tr>@endforeach

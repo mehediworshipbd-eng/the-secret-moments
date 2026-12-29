@@ -28,6 +28,24 @@ if (! function_exists('bd_phone')) {
     }
 }
 
+if (! function_exists('wa_number')) {
+    /** The WhatsApp number shown to customers (the customer care phone when no other one is set). */
+    function wa_number(): string
+    {
+        return setting('contact_whatsapp') ?: setting('contact_phone', '01669242140');
+    }
+}
+
+if (! function_exists('wa_link')) {
+    /** Opens a chat with the WhatsApp number, with an optional first message. */
+    function wa_link(string $text = ''): string
+    {
+        $n = bd_phone(wa_number());
+        $url = $n ? 'https://wa.me/88'.$n : (setting('whatsapp_link') ?: 'https://wa.me/8801669242140');
+        return $text === '' ? $url : $url.(str_contains($url, '?') ? '&' : '?').'text='.rawurlencode($text);
+    }
+}
+
 if (! function_exists('admin_url')) {
     function admin_path(): string { return trim(config('shop.admin_path'), '/'); }
 }

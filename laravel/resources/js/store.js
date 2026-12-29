@@ -21,6 +21,47 @@
   $$('[data-menu-open]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); setMenu(menu.classList.contains('hidden')); }); });
   $$('[data-menu-close]').forEach(function (b) { b.addEventListener('click', function () { setMenu(false); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+
+  /* ---------- desktop mega menu ----------
+     Mouse: opens on hover; a short wait lets the pointer cross other links on its way to the panel.
+     Touch: first tap opens, second tap follows the link. Keyboard: the arrow button after each link, Esc closes. */
+  var mega = $('[data-mega]');
+  if (mega) (function () {
+    var shade = $('[data-mega-shade]'), all = $$('[data-mega-item]', mega), now = null, timer, touch = false;
+    function show(it) {
+      clearTimeout(timer);
+      if (it && !$('.mm-panel', it)) it = null;
+      if (it === now) return;
+      mega.classList.toggle('is-fresh', !now);
+      if (now) { now.classList.remove('is-open'); $('[data-mega-key]', now).setAttribute('aria-expanded', 'false'); }
+      now = it;
+      if (it) {
+        it.classList.add('is-open'); $('[data-mega-key]', it).setAttribute('aria-expanded', 'true');
+        var p = $('.mm-panel', it); p.scrollTop = 0;
+        p.style.maxHeight = Math.max(240, window.innerHeight - p.getBoundingClientRect().top) + 'px';
+      }
+      shade.classList.toggle('is-on', !!it);
+    }
+    function later(it, ms) { clearTimeout(timer); timer = setTimeout(function () { show(it); }, ms); }
+    all.forEach(function (it) {
+      it.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') later(it, now ? 160 : 90); });
+      it.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') later(null, 260); });
+      var top = $('.mm-top', it), key = $('[data-mega-key]', it);
+      top.addEventListener('pointerdown', function (e) { touch = e.pointerType === 'touch'; });
+      top.addEventListener('click', function (e) { if (touch && key && now !== it) { e.preventDefault(); show(it); } touch = false; });
+      if (key) key.addEventListener('click', function () { show(now === it ? null : it); });
+    });
+    mega.addEventListener('focusout', function (e) { if (now && e.relatedTarget && !now.contains(e.relatedTarget)) show(null); });
+    document.addEventListener('pointerdown', function (e) { if (now && !mega.contains(e.target)) show(null); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !now) return;
+      var it = now, inside = it.contains(document.activeElement); show(null);
+      if (inside) $('[data-mega-key]', it).focus();
+    });
+    window.addEventListener('pageshow', function () { show(null); }); // after the Back button
+    window.addEventListener('resize', function () { show(null); });
+  })();
+
   var path = location.pathname.replace(/\/$/, '') || '/';
   $$('[data-tab]').forEach(function (a) {
     var on = a.dataset.tab === path || (a.dataset.tab === '/' && path === '');

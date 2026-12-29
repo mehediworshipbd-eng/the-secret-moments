@@ -1,31 +1,39 @@
-@php($phone = setting('contact_phone', '01669242140'))
-<div class="bg-ink border-b border-white/15 text-[13px] text-white/75 py-1.5 px-4 flex justify-center md:gap-x-10">
+@php($here = request()->routeIs('category') ? request()->route('slug') : null)
+@php($hereMain = $here ? $menuCats->first(fn ($c) => $c->slug === $here || $c->children->contains(fn ($g) => $g->slug === $here || $g->children->contains('slug', $here)))?->id : null)
+<div class="relative z-40 bg-ink border-b border-white/15 text-[13px] text-white/75 py-1.5 px-4 flex justify-center md:gap-x-10">
 <span>Discreet packaging on every order</span>
-<span class="hidden md:inline">Customer care: <a href="tel:+88{{ $phone }}" class="text-white/75 hover:text-goldl">{{ $phone }}</a></span>
+<a href="{{ wa_link() }}" target="_blank" rel="noopener" class="wa-link !hidden md:!inline-flex text-white hover:text-goldl"><x-icon name="wa" size="15"/>WhatsApp: {{ wa_number() }}</a>
 <span class="hidden lg:inline">Cash on delivery all over Bangladesh</span>
 </div>
 <header class="sticky top-0 z-40 bg-ink">
 <div class="max-w-[1360px] mx-auto px-3 md:px-8 py-2 flex items-center gap-3">
 <div class="flex-1 flex items-center gap-2">
-<button class="md:hidden w-11 h-11 grid place-items-center text-white hover:text-goldl" aria-label="Open menu" data-menu-open><x-icon name="menu"/></button>
-<nav class="hidden md:flex flex-wrap gap-x-4 xl:gap-x-7 text-[14px] xl:text-[15px]" aria-label="Main">
+<button class="lg:hidden w-11 h-11 grid place-items-center text-white hover:text-goldl" aria-label="Open menu" data-menu-open><x-icon name="menu"/></button>
+<nav class="mm hidden lg:flex" aria-label="Main" data-mega>
 @foreach($menuCats as $c)
-<div class="group"><a href="{{ route('category', $c->slug) }}" class="inline-block py-3 text-white border-b border-transparent hover:text-goldl group-hover:border-gold">{{ $c->name_en }}</a>
-<div class="absolute left-0 right-0 top-full hidden group-hover:block group-focus-within:block bg-white shadow-lift"><div class="max-w-[1360px] mx-auto px-8 py-10 flex gap-10">
-<div class="flex-1 {{ $c->children->count() > 4 ? 'columns-4' : 'columns-3' }} gap-8">
-@if($c->children->every(fn($g) => $g->children->isEmpty()))
-<div class="font-display text-[18px] text-txt mb-1.5">{{ $c->name_en }}</div>
-@foreach($c->children as $s)<a href="{{ route('category', $s->slug) }}" class="block py-1 text-[15px] text-mute hover:text-txt">{{ $s->name_en }}</a>@endforeach
+@php($groups = $c->children)
+@php($flat = $groups->every(fn ($g) => $g->children->isEmpty()))
+<div class="mm-item" data-mega-item>
+<a href="{{ route('category', $c->slug) }}" class="mm-top" @if($here === $c->slug) aria-current="page" @elseif($hereMain === $c->id) data-here @endif>{{ $c->name_en }}</a>
+@if($groups->isNotEmpty())
+<button type="button" class="mm-key" aria-expanded="false" aria-controls="mm-{{ $c->id }}" aria-label="Show {{ $c->name_en }} categories" data-mega-key><x-icon name="down" size="16"/></button>
+<div class="mm-panel" id="mm-{{ $c->id }}"><div class="mm-in">
+@if($flat)
+<ul class="mm-tiles" style="--n:{{ max(4, $groups->count() > 7 ? (int) ceil($groups->count() / 2) : $groups->count()) }}">
+@foreach($groups as $g)<li><a href="{{ route('category', $g->slug) }}" class="mm-tile" @if($here === $g->slug) aria-current="page" @endif><span class="mm-pic">@isset($menuPhotos[$g->id])<img src="{{ $menuPhotos[$g->id] }}" alt="" width="200" height="200" loading="lazy" decoding="async">@else{{ mb_substr($g->name_en, 0, 1) }}@endisset</span><span class="mm-name">{{ $g->name_en }}</span></a></li>@endforeach
+</ul>
 @else
-@foreach($c->children as $g)
-<div class="break-inside-avoid mb-5"><a href="{{ route('category', $g->slug) }}" class="block font-display text-[18px] text-txt mb-1.5">{{ $g->name_en }}</a>
-@foreach($g->children as $s)<a href="{{ route('category', $s->slug) }}" class="block py-1 text-[15px] text-mute hover:text-txt">{{ $s->name_en }}</a>@endforeach
+<div class="mm-cols">
+@foreach($groups as $g)
+<div class="mm-group"><a href="{{ route('category', $g->slug) }}" class="mm-head" @if($here === $g->slug) aria-current="page" @endif><span class="mm-pic">@isset($menuPhotos[$g->id])<img src="{{ $menuPhotos[$g->id] }}" alt="" width="44" height="44" loading="lazy" decoding="async">@else{{ mb_substr($g->name_en, 0, 1) }}@endisset</span><span class="mm-name">{{ $g->name_en }}</span></a>
+@foreach($g->children as $s)<a href="{{ route('category', $s->slug) }}" class="mm-sub" @if($here === $s->slug) aria-current="page" @endif>{{ $s->name_en }}</a>@endforeach
 </div>
 @endforeach
-@endif
 </div>
-<a href="{{ route('category', $c->slug) }}" class="shrink-0 w-[220px]"><img src="{{ $c->image_url }}" alt="" width="480" height="480" loading="lazy" class="w-full aspect-square object-cover rounded"></a>
+@endif
+<a href="{{ route('category', $c->slug) }}" class="mm-side" tabindex="-1"><span class="mm-side-pic"><img src="{{ $c->image_url }}" alt="" width="480" height="480" loading="lazy" decoding="async"></span><span class="mm-side-txt"><span class="font-display text-[25px] leading-tight text-goldl">{{ $c->name_en }}</span><span class="mm-all">See all products</span></span></a>
 </div></div>
+@endif
 </div>
 @endforeach
 </nav>
@@ -46,7 +54,8 @@
 <button type="submit" class="btn-ink px-5" tabindex="-1">Search</button></form></div>
 </div>
 </header>
-<div class="md:hidden fixed inset-0 z-50 hidden" data-menu>
+<div class="mm-shade" data-mega-shade></div>
+<div class="lg:hidden fixed inset-0 z-50 hidden" data-menu>
 <div class="absolute inset-0 bg-black/50" data-menu-close></div>
 <aside class="absolute left-0 top-0 h-full w-[86%] max-w-[360px] bg-ink overflow-y-auto overscroll-contain shadow-lift" aria-label="Menu">
 <div class="flex items-center justify-between px-4 py-3 border-b border-white/15"><img src="{{ asset('assets/img/logo.svg') }}" alt="{{ setting('site_name') }}" width="110" height="63" class="h-[46px] w-auto"><button class="w-11 h-11 grid place-items-center text-white hover:text-goldl" aria-label="Close menu" data-menu-close><x-icon name="x"/></button></div>
@@ -66,6 +75,6 @@
 @endforeach
 <a href="{{ route('track') }}" class="py-3.5 border-b border-white/15 text-white">Track order</a>
 <a href="{{ route('cart') }}" class="py-3.5 border-b border-white/15 text-white">My bag</a>
-<a href="{{ setting('whatsapp_link', 'https://wa.me/8801669242140') }}" class="py-3.5 border-b border-white/15 text-white" rel="noopener" target="_blank">WhatsApp us</a></nav>
+<a href="{{ wa_link() }}" class="wa-link py-3.5 border-b border-white/15 text-white" rel="noopener" target="_blank"><x-icon name="wa" size="19"/>WhatsApp: {{ wa_number() }}</a></nav>
 </aside>
 </div>

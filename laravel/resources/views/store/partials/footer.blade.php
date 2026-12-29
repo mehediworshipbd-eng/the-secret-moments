@@ -16,8 +16,8 @@
 <a href="{{ route('page', 'privacy-policy') }}" class="text-white/70">Privacy policy</a>
 <a href="{{ route('page', 'terms-and-conditions') }}" class="text-white/70">Terms &amp; conditions</a>
 <a href="{{ route('page', 'faq') }}" class="text-white/70">FAQ</a>
-<a href="tel:+88{{ $phone }}" class="text-white/70">Call: {{ $phone }}</a>
-<a href="{{ setting('whatsapp_link', 'https://wa.me/8801669242140') }}" class="text-white/70" target="_blank" rel="noopener">WhatsApp: {{ setting('contact_whatsapp', $phone) }}</a>
+<a href="{{ wa_link() }}" class="wa-link self-start text-white" target="_blank" rel="noopener"><x-icon name="wa" size="18"/>WhatsApp: {{ wa_number() }}</a>
+@if(bd_phone($phone) !== bd_phone(wa_number()))<a href="tel:+88{{ $phone }}" class="text-white/70">Call: {{ $phone }}</a>@endif
 <a href="mailto:{{ $email }}" class="text-white/70 break-all">{{ $email }}</a></div>
 <form class="col-span-2 md:col-span-1 flex flex-col gap-2" data-newsletter>
 <b class="font-display font-normal text-[20px] text-goldl mb-1">Secret offers by email</b>
