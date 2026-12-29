@@ -26,7 +26,7 @@
 </form>
 <div class="rounded-2xl border border-line p-6 grid gap-3 content-start">
 <h2 class="font-display text-[24px]">Quick links</h2>
-<a href="{{ route('track') }}" class="text-txt">Track an order</a><a href="{{ route('wishlist') }}" class="text-txt">My wishlist</a><a href="{{ route('cart') }}" class="text-txt">My bag</a><a href="{{ route('page', 'return-refund-policy') }}" class="text-txt">Return &amp; refund policy</a><a href="{{ setting('whatsapp_link') }}" class="text-txt" target="_blank" rel="noopener">WhatsApp us</a>
+<a href="{{ route('track') }}" class="text-txt">Track an order</a><a href="{{ route('wishlist') }}" class="text-txt">My wishlist</a><a href="{{ route('cart') }}" class="text-txt">My bag</a><a href="{{ route('page', 'return-refund-policy') }}" class="text-txt">Return &amp; refund policy</a><a href="{{ wa_link() }}" class="wa-link text-txt justify-self-start" target="_blank" rel="noopener"><x-icon name="wa" size="17"/>WhatsApp {{ wa_number() }}</a>
 </div></div>
 @endif
 </section>

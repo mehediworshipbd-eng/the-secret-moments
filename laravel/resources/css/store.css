@@ -29,6 +29,53 @@
   .field { @apply w-full min-h-[50px] px-4 rounded border border-[#CFC8BD] bg-white text-txt outline-none; }
   .field:focus { @apply border-txt; }
 
+  /* contact number: always with the WhatsApp logo, so it reads as a WhatsApp number */
+  .wa-link { @apply inline-flex items-center gap-1.5; }
+  .wa-link svg { @apply shrink-0; color: #25D366; }
+  .bg-sand .wa-link svg, main .wa-link svg { color: #128C4B; }
+
+  /* desktop mega menu. The panel is display:none until it opens, so its photos load only then. */
+  .mm { @apply gap-x-4 xl:gap-x-7 text-[14px] xl:text-[15.5px] -my-2; }
+  .mm-item { @apply flex items-center; }
+  .mm-top { @apply relative flex items-center min-h-[90px] text-white whitespace-nowrap transition-colors; }
+  .mm-top::after { content: ''; @apply absolute inset-x-0 bottom-0 h-[3px] bg-gold; transform: scaleX(0); transform-origin: 0 50%; transition: transform .22s ease-out; }
+  .mm-top:hover, .mm-item.is-open .mm-top, .mm-top[aria-current], .mm-top[data-here] { @apply text-goldl; }
+  .mm-item.is-open .mm-top::after, .mm-top:hover::after { transform: none; }
+  .mm-key { @apply sr-only; }
+  .mm-key:focus-visible { @apply not-sr-only grid place-items-center text-goldl; width: 24px; height: 24px; margin-left: 4px; }
+  .mm-panel { @apply absolute inset-x-0 top-full hidden bg-white text-txt overflow-y-auto overscroll-contain; max-height: calc(100vh - 124px); box-shadow: 0 30px 50px -20px rgba(0,0,0,.35); }
+  .mm-item.is-open .mm-panel, html:not(.js) .mm-item:hover .mm-panel { @apply block; }
+  .mm.is-fresh .mm-in { animation: mm-in .24s cubic-bezier(.2,.7,.2,1); }
+  .mm-in { @apply max-w-[1360px] mx-auto px-8 grid gap-x-14; }
+  @media (min-width: 1280px) { .mm-in { grid-template-columns: minmax(0,1fr) 290px; } }
+  .mm-pic { @apply grid place-items-center overflow-hidden bg-tile font-display text-goldd; }
+  .mm-pic img { @apply w-full h-full object-cover; object-position: 50% 20%; }
+
+  .mm-cols { @apply py-8 columns-4 gap-x-6; }
+  .mm-group { @apply break-inside-avoid pb-6; }
+  .mm-head { @apply flex items-center gap-3 mb-1 font-display text-[18px] leading-tight text-txt; }
+  .mm-head .mm-pic { @apply w-11 h-11 shrink-0 rounded-full text-[19px]; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #E3DED6; transition: box-shadow .2s; }
+  .mm-head:hover .mm-pic, .mm-head[aria-current] .mm-pic { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #C6A15B; }
+  .mm-sub { @apply block w-fit ml-14 py-[4px] text-[15px] leading-snug text-mute; }
+  .mm-sub:hover, .mm-sub[aria-current], a:hover > .mm-name, a[aria-current] > .mm-name { @apply text-txt underline decoration-gold decoration-2 underline-offset-[5px]; }
+
+  .mm-tiles { @apply py-8 grid gap-x-5 gap-y-6 content-center; grid-template-columns: repeat(var(--n), minmax(0,1fr)); }
+  .mm-tile { @apply block text-[15px] leading-snug text-txt; }
+  .mm-tile .mm-pic { @apply w-full aspect-square rounded-[12px] mb-2.5 text-[40px]; box-shadow: 0 0 0 0 #C6A15B; transition: box-shadow .2s; }
+  .mm-tile:hover .mm-pic, .mm-tile[aria-current] .mm-pic { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #C6A15B; }
+
+  .mm-side { @apply relative hidden xl:flex flex-col bg-ink text-white; min-height: 330px; }
+  .mm-side-pic { @apply relative flex-1; }
+  .mm-side-pic img { @apply absolute inset-0 w-full h-full object-cover; }
+  .mm-side-txt { @apply flex flex-col items-start gap-3 p-6; }
+  .mm-all { @apply inline-flex items-center min-h-[42px] px-5 rounded bg-gold text-black text-[15px] font-medium transition-colors; }
+  .mm-side:hover .mm-all { @apply bg-goldl; }
+
+  .mm-shade { @apply fixed inset-0 z-30 bg-black/50 opacity-0 pointer-events-none transition-opacity duration-200; }
+  .mm-shade.is-on { @apply opacity-100; }
+  @keyframes mm-in { from { opacity: 0; transform: translateY(-10px); } }
+  @media (prefers-reduced-motion: reduce) { .mm.is-fresh .mm-in { animation: none; } }
+
   /* filter sidebar: a column on computers, a slide-in panel on phones */
   [data-shop] { scroll-margin-top: 78px; }
   .side-scroll { scrollbar-width: thin; scrollbar-color: #CFC8BD transparent; }

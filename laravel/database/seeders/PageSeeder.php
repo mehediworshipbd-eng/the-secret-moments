@@ -12,7 +12,7 @@ class PageSeeder extends Seeder
     {
         $phone = '01669242140';
         $email = 'thesecretmoments.ko@gmail.com';
-        $contact = "<p>Call or WhatsApp: <a href=\"tel:+880".substr($phone, 1)."\">{$phone}</a> (10 AM to 10 PM, every day)<br>Email: <a href=\"mailto:{$email}\">{$email}</a></p>";
+        $contact = "<p>WhatsApp: <a href=\"https://wa.me/88{$phone}\">{$phone}</a> (10 AM to 10 PM, every day)<br>Email: <a href=\"mailto:{$email}\">{$email}</a></p>";
 
         $pages = [
             'return-refund-policy' => ['Return & Refund Policy', <<<HTML
@@ -133,7 +133,7 @@ HTML],
 {$contact}
 HTML],
             'about-us' => ['About Us', "<p>The Secret Moments is a Bangladeshi online shop for sexual wellness, intimate care, lingerie, cosmetics, jewelry and pet food. Our promise is simple: original products, honest prices and 100% discreet delivery to every district of Bangladesh.</p><p>Every order is packed in a plain box with no product name, and our team is ready to help on phone and WhatsApp.</p>{$contact}"],
-            'how-to-order' => ['How to Order', "<ol><li>Choose a product and tap <strong>Add to bag</strong> or <strong>Buy now</strong>.</li><li>Open your bag and tap <strong>Checkout</strong>.</li><li>Write your name, mobile number and full address, and pick your delivery area.</li><li>Verify your phone with the 6-digit code we send by SMS.</li><li>Choose cash on delivery or online payment and confirm. You will get an order number to track your parcel.</li></ol><p>Need help? Call or WhatsApp <a href=\"tel:+8801669242140\">{$phone}</a>.</p>"],
+            'how-to-order' => ['How to Order', "<ol><li>Choose a product and tap <strong>Add to bag</strong> or <strong>Buy now</strong>.</li><li>Open your bag and tap <strong>Checkout</strong>.</li><li>Write your name, mobile number and full address, and pick your delivery area.</li><li>Verify your phone with the 6-digit code we send by SMS.</li><li>Choose cash on delivery or online payment and confirm. You will get an order number to track your parcel.</li></ol><p>Need help? WhatsApp us: <a href=\"https://wa.me/8801669242140\">{$phone}</a>.</p>"],
             'faq' => ['FAQ', "<h2>Will anyone know what I ordered?</h2><p>No. Parcels are plain with no product names, and our SMS never mention products.</p><h2>How much is delivery?</h2><p>Inside Dhaka ৳60, outside Dhaka ৳120 (shown at checkout).</p><h2>Can I pay cash on delivery?</h2><p>Yes, all over Bangladesh.</p><h2>Are the products original?</h2><p>Yes, 100% original products only.</p><h2>How do I track my order?</h2><p>Use <a href=\"/track\">Track order</a> with your order number and phone number.</p>"],
         ];
         foreach ($pages as $slug => [$title, $html]) {

@@ -56,9 +56,8 @@
 <button class="btn-ink flex-1 !rounded-full" data-add="{{ $dv?->id }}" data-with-qty data-main-add>Add to bag</button>
 </div>
 <a href="{{ route('checkout') }}" class="btn-gold when-in !rounded-full -mt-2 max-md:!hidden" data-buy="{{ $dv?->id }}" data-main-add>Buy now, pay on delivery</a>
-@php($wa = setting('whatsapp_link', 'https://wa.me/8801669242140').'?text=')
-<a href="{{ $wa.urlencode('Hi, I want to order: '.$product->name_en) }}" target="_blank" rel="noopener" class="when-in inline-flex items-center gap-2 text-[15px] text-txt underline underline-offset-4 decoration-gold"><x-icon name="wa" size="19"/>Order on WhatsApp</a>
-<a href="{{ $wa.urlencode('Hi, when will this be back in stock? '.$product->name_en) }}" target="_blank" rel="noopener" class="when-out btn-line !rounded-full"><x-icon name="wa" size="19"/>Ask when it is back</a>
+<a href="{{ wa_link('Hi, I want to order: '.$product->name_en) }}" target="_blank" rel="noopener" class="when-in inline-flex items-center gap-2 text-[15px] text-txt underline underline-offset-4 decoration-gold"><x-icon name="wa" size="19"/>Order on WhatsApp</a>
+<a href="{{ wa_link('Hi, when will this be back in stock? '.$product->name_en) }}" target="_blank" rel="noopener" class="when-out btn-line !rounded-full"><x-icon name="wa" size="19"/>Ask when it is back</a>
 <p class="text-[17px] leading-relaxed pt-5 border-t border-line">{{ $product->short_description_en ?: 'Premium quality, chosen with care. Delivered in plain, discreet packaging with no product name on the box.' }}</p>
 <ul class="text-[15px] text-mute grid gap-2.5">
 <li class="flex gap-3"><x-icon name="lock" size="20" sw="1.2" class="shrink-0 text-goldd"/>Plain parcel, no product name on the box</li>
@@ -94,7 +93,7 @@
 <section class="shell pt-10 md:pt-16"><h2 class="h-sec mb-6 md:mb-8">You may also love</h2>
 <div class="grid grid-cols-2 md:grid-cols-4 gap-x-3 gap-y-7 md:gap-x-6 md:gap-y-10">@foreach($related as $r)@include('store.partials.card', ['p' => $r])@endforeach</div></section>
 @endif
-<div data-buybox class="{{ $inStock ? '' : 'is-out' }} md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-line p-3 pb-[calc(12px+env(safe-area-inset-bottom))] flex gap-2"><button class="btn-line when-in flex-1 !px-3 !rounded-full" data-add="{{ $dv?->id }}" data-with-qty data-main-add><x-icon name="bag" size="18"/>Add to bag</button><a href="{{ route('checkout') }}" class="btn-ink when-in flex-1 !px-3 !rounded-full" data-buy="{{ $dv?->id }}" data-main-add>Buy now</a><a href="{{ $wa.urlencode('Hi, when will this be back in stock? '.$product->name_en) }}" target="_blank" rel="noopener" class="when-out btn-ink flex-1 !rounded-full"><x-icon name="wa" size="19"/>Ask when it is back</a></div>
+<div data-buybox class="{{ $inStock ? '' : 'is-out' }} md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-line p-3 pb-[calc(12px+env(safe-area-inset-bottom))] flex gap-2"><button class="btn-line when-in flex-1 !px-3 !rounded-full" data-add="{{ $dv?->id }}" data-with-qty data-main-add><x-icon name="bag" size="18"/>Add to bag</button><a href="{{ route('checkout') }}" class="btn-ink when-in flex-1 !px-3 !rounded-full" data-buy="{{ $dv?->id }}" data-main-add>Buy now</a><a href="{{ wa_link('Hi, when will this be back in stock? '.$product->name_en) }}" target="_blank" rel="noopener" class="when-out btn-ink flex-1 !rounded-full"><x-icon name="wa" size="19"/>Ask when it is back</a></div>
 <style>@media(max-width:767px){[data-appnav]{display:none}}</style>
 <script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@type' => 'Product', 'name' => $product->name_en, 'image' => $product->img(), 'sku' => $dv?->sku, 'category' => $root->name_en, 'brand' => ['@type' => 'Brand', 'name' => $product->brand?->name ?? setting('site_name')], 'offers' => ['@type' => 'Offer', 'priceCurrency' => 'BDT', 'price' => (float) $dv?->price, 'availability' => $product->total_stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', 'url' => route('product', $product->slug)]], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 @endsection
