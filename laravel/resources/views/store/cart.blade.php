@@ -1,7 +1,7 @@
 @extends('layouts.store', ['title' => 'Your bag | '.setting('site_name'), 'noindex' => true])
 @section('content')
+@include('store.partials.page-banner', ['banner' => \App\Services\PageBanner::forPage('bag'), 'title' => 'Your bag'])
 <section class="shell py-8" data-cart-page>
-<h1 class="h-page mb-6">Your bag</h1>
 <div class="grid md:grid-cols-[1fr_340px] gap-8 items-start">
 <div data-cart-list class="grid gap-3"><div class="p-10 text-center text-mute">Loading…</div></div>
 <aside class="bg-sand rounded-2xl p-6 flex flex-col gap-3 md:sticky md:top-28">

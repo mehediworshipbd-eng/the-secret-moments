@@ -1,8 +1,8 @@
 @extends('layouts.store', ['title' => 'Track order | '.setting('site_name'), 'noindex' => true])
 @section('content')
+@include('store.partials.page-banner', ['banner' => \App\Services\PageBanner::forPage('track'), 'title' => 'Track your order'])
 <section class="max-w-[1000px] mx-auto px-4 md:px-6 py-8 md:py-12 grid md:grid-cols-2 gap-6 items-start">
 <form method="get" action="{{ route('track') }}" class="bg-sand rounded-2xl p-6 grid gap-3">
-<h1 class="font-display text-[28px]">Track your order</h1>
 <label class="text-[14px] text-mute" for="to">Order number</label><input id="to" name="order" required value="{{ request('order') }}" placeholder="TSM2612160001" class="field uppercase">
 <label class="text-[14px] text-mute" for="tp">Phone number used for the order</label><input id="tp" name="phone" required value="{{ request('phone') }}" pattern="01[0-9]{9}" placeholder="01XXXXXXXXX" class="field">
 <button class="btn-ink mt-1">Track</button>
