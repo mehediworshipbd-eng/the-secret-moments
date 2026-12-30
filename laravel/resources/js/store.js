@@ -22,6 +22,10 @@
   $$('[data-menu-close]').forEach(function (b) { b.addEventListener('click', function () { setMenu(false); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
+  // the neon line in the top bar rests while it is scrolled out of view
+  var neon = $('[data-neon]');
+  if (neon && window.IntersectionObserver) new IntersectionObserver(function (e) { neon.classList.toggle('is-off', !e[0].isIntersecting); }).observe(neon);
+
   /* ---------- desktop mega menu ----------
      Mouse: opens on hover; a short wait lets the pointer cross other links on its way to the panel.
      Touch: first tap opens, second tap follows the link. Keyboard: the arrow button after each link, Esc closes. */
