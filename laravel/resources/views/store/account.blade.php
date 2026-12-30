@@ -1,8 +1,9 @@
 @extends('layouts.store', ['title' => 'My account | '.setting('site_name'), 'noindex' => true])
 @section('content')
+@include('store.partials.page-banner', ['banner' => \App\Services\PageBanner::forPage('account'), 'title' => 'My account'])
 <section class="max-w-[1000px] mx-auto px-4 md:px-6 py-8 md:py-12">
 @if($customer)
-<div class="flex flex-wrap justify-between items-end gap-3 mb-6"><div><h1 class="h-page">Hi, {{ $customer->name ?: 'there' }}</h1><p class="text-mute">{{ $customer->phone }}</p></div>
+<div class="flex flex-wrap justify-between items-end gap-3 mb-6"><div><h2 class="h-sec">Hi, {{ $customer->name ?: 'there' }}</h2><p class="text-mute">{{ $customer->phone }}</p></div>
 <form method="post" action="{{ route('account.logout') }}">@csrf<button class="btn-ink">Log out</button></form></div>
 <h2 class="font-display text-[26px] mb-3">My orders</h2>
 <div class="grid gap-3">
@@ -17,7 +18,7 @@
 @else
 <div class="grid md:grid-cols-2 gap-6 items-start">
 <form class="bg-sand rounded-2xl p-6 grid gap-3" data-login>
-<h1 class="font-display text-[28px]">Log in with your phone</h1>
+<h2 class="font-display text-[28px]">Log in with your phone</h2>
 <p class="text-[14px] text-mute">No password needed. We send a one-time code by SMS.</p>
 <label class="text-[14px] text-mute" for="lp">Mobile number</label><input id="lp" name="phone" required pattern="01[3-9][0-9]{8}" placeholder="01XXXXXXXXX" class="field">
 <div class="hidden grid gap-2" data-login-otp><label class="text-[14px] text-mute" for="lc">6-digit code</label><input id="lc" name="code" inputmode="numeric" maxlength="6" class="field tracking-[.4em] text-center"></div>

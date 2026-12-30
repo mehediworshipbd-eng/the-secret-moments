@@ -1,6 +1,7 @@
 /** Storefront theme: true black, flat logo gold, white. Square-cut corners like the gift box. */
 module.exports = {
   content: ['./resources/views/layouts/store.blade.php', './resources/views/store/**/*.blade.php', './resources/views/components/*.blade.php', './resources/js/store.js'],
+  safelist: ['pb-petal', 'pb-care', 'pb-lace', 'pb-gem', 'pb-paw'], // chosen in config/page_banners.php
   theme: {
     extend: {
       colors: {

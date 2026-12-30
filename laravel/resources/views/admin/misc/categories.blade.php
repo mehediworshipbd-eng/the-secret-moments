@@ -28,6 +28,11 @@
 <input type="file" name="image" accept="image/jpeg,image/png,image/webp" class="text-[12px] min-w-0"></div>
 @if($edit && $c->image)<label class="flex items-center gap-2 text-[12px] mt-1"><input type="checkbox" name="remove_image" value="1"> Remove image (use the default)</label>@endif
 <p class="cat-help">Square photo, used for the category tile.</p></div>
+<div><label class="lbl" for="c-banner">Page banner <span class="font-normal">(optional)</span></label>
+@if($edit && $c->banner)<img src="{{ asset($c->banner) }}" alt="" class="w-full h-10 rounded object-cover border border-line mb-2">@endif
+<input id="c-banner" type="file" name="banner" accept="image/jpeg,image/png,image/webp" class="text-[12px] min-w-0">
+@if($edit && $c->banner)<label class="flex items-center gap-2 text-[12px] mt-1"><input type="checkbox" name="remove_banner" value="1"> Remove banner (use the ready-made one)</label>@endif
+<p class="cat-help">Your own image for the top of this page, 1920 × 130 (or 3840 × 260 for extra sharp). Put the category name on the image. Leave empty to use the ready-made banner.</p></div>
 <details class="rounded-lg border border-line px-3 py-2" @if($c->meta_title || $c->meta_description) open @endif><summary class="text-[13px] font-medium cursor-pointer">SEO (Google)</summary>
 <div class="grid gap-2 mt-2"><div><label class="lbl" for="c-mt">SEO title</label><input id="c-mt" name="meta_title" maxlength="255" value="{{ old('meta_title', $c->meta_title) }}" class="inp"></div>
 <div><label class="lbl" for="c-md">SEO description</label><textarea id="c-md" name="meta_description" rows="2" maxlength="500" class="inp py-2">{{ old('meta_description', $c->meta_description) }}</textarea></div></div></details>

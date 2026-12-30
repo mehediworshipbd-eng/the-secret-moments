@@ -1,9 +1,14 @@
 @php($here = request()->routeIs('category') ? request()->route('slug') : null)
 @php($hereMain = $here ? $menuCats->first(fn ($c) => $c->slug === $here || $c->children->contains(fn ($g) => $g->slug === $here || $g->children->contains('slug', $here)))?->id : null)
-<div class="relative z-40 bg-ink border-b border-white/15 text-[13px] text-white/75 py-1.5 px-4 flex justify-center md:gap-x-10">
-<span>Discreet packaging on every order</span>
-<a href="{{ wa_link() }}" target="_blank" rel="noopener" class="wa-link !hidden md:!inline-flex text-white hover:text-goldl"><x-icon name="wa" size="15"/>WhatsApp: {{ wa_number() }}</a>
-<span class="hidden lg:inline">Cash on delivery all over Bangladesh</span>
+<div class="tb">
+<div class="tb-in">
+<p class="tb-neon"><span data-t="{{ setting('site_tagline', 'Be Confidence, Inspiring Feelings.') }}">{{ setting('site_tagline', 'Be Confidence, Inspiring Feelings.') }}</span></p>
+<div class="tb-info">
+<span class="hidden lg:inline">Discreet packaging on every order</span>
+<span class="hidden xl:inline">Cash on delivery all over Bangladesh</span>
+<a href="{{ wa_link() }}" target="_blank" rel="noopener" class="wa-link text-white hover:text-goldl" aria-label="WhatsApp: {{ wa_number() }}"><x-icon name="wa" size="17"/><span class="hidden md:inline">WhatsApp: {{ wa_number() }}</span></a>
+</div>
+</div>
 </div>
 <header class="sticky top-0 z-40 bg-ink">
 <div class="max-w-[1360px] mx-auto px-3 md:px-8 py-2 flex items-center gap-3">

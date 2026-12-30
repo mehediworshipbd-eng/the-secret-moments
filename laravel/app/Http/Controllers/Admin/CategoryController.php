@@ -46,6 +46,7 @@ class CategoryController extends Controller
             'parent_id' => 'nullable|exists:categories,id', 'description_en' => 'nullable|string|max:2000',
             'meta_title' => 'nullable|string|max:255', 'meta_description' => 'nullable|string|max:500',
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
+            'banner' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
         ];
     }
 
@@ -72,10 +73,12 @@ class CategoryController extends Controller
 
     private function saveImage(Request $r, Category $c): void
     {
-        if (! $r->hasFile('image')) return;
-        $name = $c->slug.'-'.time().'.'.$r->file('image')->extension();
-        $r->file('image')->move(public_path('uploads/categories'), $name);
-        $c->image = 'uploads/categories/'.$name;
+        foreach (['image' => '', 'banner' => '-banner'] as $field => $suffix) {
+            if (! $r->hasFile($field)) continue;
+            $name = $c->slug.$suffix.'-'.time().'.'.$r->file($field)->extension();
+            $r->file($field)->move(public_path('uploads/categories'), $name);
+            $c->$field = 'uploads/categories/'.$name;
+        }
     }
 
     /** Recalculate path + depth for a category and everything below it. */
@@ -93,7 +96,7 @@ class CategoryController extends Controller
         $d = $r->validate($this->rules());
         $parent = ($d['parent_id'] ?? null) ? Category::find($d['parent_id']) : null;
         if ($err = $this->checkParent($parent, null)) return back()->withInput()->with('err', $err);
-        $c = new Category(collect($d)->except(['image', 'slug'])->all() + [
+        $c = new Category(collect($d)->except(['image', 'banner', 'slug'])->all() + [
             'slug' => $this->slugFor(($d['slug'] ?? null) ?: $d['name_en']), 'is_active' => true,
             'show_in_menu' => $r->boolean('show_in_menu', true), 'show_on_home' => $r->boolean('show_on_home'),
             'sort_order' => (int) Category::where('parent_id', $parent?->id)->max('sort_order') + 1, 'depth' => 0, 'path' => '',
@@ -117,11 +120,12 @@ class CategoryController extends Controller
         $parent = ($d['parent_id'] ?? null) ? Category::find($d['parent_id']) : null;
         if ($err = $this->checkParent($parent, $category)) return back()->withInput()->with('err', $err);
         $moved = (int) $category->parent_id !== (int) $parent?->id;
-        $category->fill(collect($d)->except(['image', 'slug'])->all() + [
+        $category->fill(collect($d)->except(['image', 'banner', 'slug'])->all() + [
             'slug' => ($d['slug'] ?? null) ? $this->slugFor($d['slug'], $category->id) : $category->slug,
             'is_active' => $r->boolean('is_active'), 'show_in_menu' => $r->boolean('show_in_menu'), 'show_on_home' => $r->boolean('show_on_home'),
         ]);
         if ($r->boolean('remove_image')) $category->image = null;
+        if ($r->boolean('remove_banner')) $category->banner = null;
         $this->saveImage($r, $category);
         if ($moved) $category->sort_order = (int) Category::where('parent_id', $parent?->id)->max('sort_order') + 1;
         $category->save();
