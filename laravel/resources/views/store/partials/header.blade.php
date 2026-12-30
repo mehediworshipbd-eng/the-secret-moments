@@ -2,11 +2,12 @@
 @php($hereMain = $here ? $menuCats->first(fn ($c) => $c->slug === $here || $c->children->contains(fn ($g) => $g->slug === $here || $g->children->contains('slug', $here)))?->id : null)
 <div class="tb">
 <div class="tb-in">
-<p class="tb-neon"><span data-t="{{ setting('site_tagline', 'Be Confidence, Inspiring Feelings.') }}">{{ setting('site_tagline', 'Be Confidence, Inspiring Feelings.') }}</span></p>
+@php($line = trim(setting('site_tagline') ?: 'Be Confidence, Inspiring Feelings.'))
+<p class="tb-neon" style="--c:{{ max(12, mb_strlen($line)) }}" data-neon><span>{{ $line }}</span><svg aria-hidden="true"><text y="72%">@foreach(mb_str_split($line) as $i => $ch)<tspan style="--i:{{ $i }}">{{ $ch }}</tspan>@endforeach</text></svg></p>
 <div class="tb-info">
 <span class="hidden lg:inline">Discreet packaging on every order</span>
 <span class="hidden xl:inline">Cash on delivery all over Bangladesh</span>
-<a href="{{ wa_link() }}" target="_blank" rel="noopener" class="wa-link text-white hover:text-goldl" aria-label="WhatsApp: {{ wa_number() }}"><x-icon name="wa" size="17"/><span class="hidden md:inline">WhatsApp: {{ wa_number() }}</span></a>
+<a href="{{ wa_link() }}" target="_blank" rel="noopener" class="wa-link text-black hover:underline" aria-label="WhatsApp: {{ wa_number() }}"><x-icon name="wa" size="17"/><span class="hidden md:inline">WhatsApp: {{ wa_number() }}</span></a>
 </div>
 </div>
 </div>

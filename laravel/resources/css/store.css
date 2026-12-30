@@ -34,17 +34,30 @@
   .wa-link svg { @apply shrink-0; color: #25D366; }
   .bg-sand .wa-link svg, main .wa-link svg { color: #128C4B; }
 
-  /* top bar: wine background, the shop's line as a lit neon sign. Only opacity is animated, so it costs nothing on slow phones. */
-  .tb { @apply relative z-40 text-[14px]; background: #4A0A24 linear-gradient(90deg, #2A0414, #6E1036 38%, #8A1745 60%, #3A071C); color: #F6DCE4; }
-  .tb-in { @apply max-w-[1360px] mx-auto px-3 md:px-8 min-h-[44px] flex items-center justify-between gap-4; }
+  /* top bar: logo gold, with the shop's line on a black sign at the left. Its letters are drawn one after the
+     other like a neon tube being lit, and every new round has the next colour (gold, red, blue). CSS only. */
+  .tb { @apply relative z-40 bg-gold text-black text-[14.5px]; }
+  .tb-in { @apply max-w-[1360px] mx-auto pl-0 pr-3 md:px-8 min-h-[48px] flex items-stretch justify-between gap-4; }
   .tb-info { @apply flex items-center gap-x-8 shrink-0 max-md:min-w-[44px] max-md:justify-end; }
   .tb-info .wa-link { @apply min-h-[44px]; }
-  .tb-neon { @apply font-display whitespace-nowrap rounded-full px-4 md:px-5 text-[15.5px] md:text-[18px] leading-[30px]; background: #16020B; color: #FFF6FA; box-shadow: 0 0 0 1px #FF5FA2, 0 0 12px rgba(255,79,154,.55), inset 0 0 10px rgba(255,79,154,.35); }
-  .tb-neon span { @apply relative inline-block; text-shadow: 0 0 2px #FFD3E6, 0 0 7px #FF4F9A; }
-  .tb-neon span::after { content: attr(data-t) / ''; @apply absolute inset-0; color: transparent; text-shadow: 0 0 6px #FF8CC0, 0 0 14px #FF2E88, 0 0 26px #FF2E88; animation: neon 2.8s ease-in-out infinite alternate; will-change: opacity; }
-  @media (max-width: 359px) { .tb-neon { font-size: 13.5px; padding: 0 11px; } }
-  @keyframes neon { from { opacity: .25; } to { opacity: 1; } }
-  @media (prefers-reduced-motion: reduce) { .tb-neon span::after { animation: none; } }
+  .tb-info .wa-link svg { color: #0B4F2B; }
+  .tb-neon { @apply relative flex items-center bg-black font-sans font-semibold whitespace-nowrap px-3.5 md:px-6 leading-none; font-kerning: none; font-size: min(18px, calc((100vw - 104px) / (var(--c) * .48))); } /* --c = number of letters, so a longer line still fits */
+  @media (min-width: 768px) { .tb-neon { font-size: min(25px, calc(46vw / (var(--c) * .48))); } }
+  .tb-neon span { color: transparent; }
+  .tb-neon svg { @apply absolute inset-y-0 left-3.5 md:left-6 h-full overflow-visible pointer-events-none; width: calc(100% - 28px); filter: drop-shadow(0 0 2px var(--g)) drop-shadow(0 0 7px var(--g)); --g: #FFB02E; animation: neon-glow 27s step-end infinite; }
+  .tb-neon tspan { stroke: currentColor; stroke-width: 1.9; paint-order: stroke; fill: #5E3C06; stroke-dasharray: 90; color: #FFE2A0;
+    animation: neon-draw 9s linear calc(var(--i) * 75ms) infinite backwards, neon-hue 27s step-end calc(var(--i) * 75ms) infinite backwards; }
+  .tb-neon.is-off * { animation-play-state: paused; }
+  @media (max-width: 767px) { .tb-neon tspan { stroke-width: 1.4; } }
+  @keyframes neon-draw {
+    0% { stroke-dashoffset: 90; stroke-opacity: 1; fill-opacity: 0; }
+    9% { stroke-dashoffset: 0; fill-opacity: 0; }
+    12%, 86% { stroke-dashoffset: 0; stroke-opacity: 1; fill-opacity: 1; }
+    90%, 100% { stroke-dashoffset: 0; stroke-opacity: 0; fill-opacity: 0; }
+  }
+  @keyframes neon-hue { 0% { color: #FFE2A0; fill: #5E3C06; } 33.333% { color: #FF9A9A; fill: #7A0A1C; } 66.667% { color: #9DEEFF; fill: #06456B; } }
+  @keyframes neon-glow { 0% { --g: #FFB02E; } 33.333% { --g: #FF1F3D; } 66.667% { --g: #12A8FF; } }
+  @media (prefers-reduced-motion: reduce) { .tb-neon svg, .tb-neon tspan { animation: none; } }
 
   /* slim page banner under the header: 130px, colour and pattern per category, products on the right */
   .pb { @apply relative overflow-hidden; height: 130px; background: linear-gradient(100deg, var(--c1) 20%, var(--c2)); color: var(--ink); }
@@ -77,7 +90,7 @@
   .mm-item.is-open .mm-top::after, .mm-top:hover::after { transform: none; }
   .mm-key { @apply sr-only; }
   .mm-key:focus-visible { @apply not-sr-only grid place-items-center text-goldl; width: 24px; height: 24px; margin-left: 4px; }
-  .mm-panel { @apply absolute inset-x-0 top-full hidden bg-white text-txt overflow-y-auto overscroll-contain; max-height: calc(100vh - 136px); box-shadow: 0 30px 50px -20px rgba(0,0,0,.35); }
+  .mm-panel { @apply absolute inset-x-0 top-full hidden bg-white text-txt overflow-y-auto overscroll-contain; max-height: calc(100vh - 140px); box-shadow: 0 30px 50px -20px rgba(0,0,0,.35); }
   .mm-item.is-open .mm-panel, html:not(.js) .mm-item:hover .mm-panel { @apply block; }
   .mm.is-fresh .mm-in { animation: mm-in .24s cubic-bezier(.2,.7,.2,1); }
   .mm-in { @apply max-w-[1360px] mx-auto px-8 grid gap-x-14; }
