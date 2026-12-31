@@ -7,7 +7,7 @@
 <div class="tb-info">
 <span class="hidden lg:inline">Discreet packaging on every order</span>
 <span class="hidden xl:inline">Cash on delivery all over Bangladesh</span>
-<a href="{{ wa_link() }}" target="_blank" rel="noopener" class="wa-link text-black hover:underline" aria-label="WhatsApp: {{ wa_number() }}"><x-icon name="wa" size="17"/><span class="hidden md:inline">WhatsApp: {{ wa_number() }}</span></a>
+<a href="{{ wa_link() }}" target="_blank" rel="noopener" class="wa-link text-white hover:text-goldl" aria-label="WhatsApp: {{ wa_number() }}"><x-icon name="wa" size="17"/><span class="hidden md:inline">WhatsApp: {{ wa_number() }}</span></a>
 </div>
 </div>
 </div>
