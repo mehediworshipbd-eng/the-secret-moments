@@ -15,32 +15,33 @@
 <div class="max-w-[1360px] mx-auto px-3 md:px-8 py-2 flex items-center gap-3">
 <div class="flex-1 flex items-center gap-2">
 <button class="lg:hidden w-11 h-11 grid place-items-center text-white hover:text-goldl" aria-label="Open menu" data-menu-open><x-icon name="menu"/></button>
+{{-- one dropdown: main categories on the black strip, what is inside the chosen one beside it --}}
 <nav class="mm hidden lg:flex" aria-label="Main" data-mega>
+<button type="button" class="mm-btn" aria-expanded="false" aria-controls="mm-panel" data-mega-btn><x-icon name="menu" size="21"/>Categories<x-icon name="down" size="17" class="mm-arrow"/></button>
+<div class="mm-panel" id="mm-panel" data-mega-panel><ul class="mm-in" style="--n:{{ $menuCats->count() }}">
 @foreach($menuCats as $c)
 @php($groups = $c->children)
-@php($flat = $groups->every(fn ($g) => $g->children->isEmpty()))
-<div class="mm-item" data-mega-item>
-<a href="{{ route('category', $c->slug) }}" class="mm-top" @if($here === $c->slug) aria-current="page" @elseif($hereMain === $c->id) data-here @endif>{{ $c->name_en }}</a>
-@if($groups->isNotEmpty())
-<button type="button" class="mm-key" aria-expanded="false" aria-controls="mm-{{ $c->id }}" aria-label="Show {{ $c->name_en }} categories" data-mega-key><x-icon name="down" size="16"/></button>
-<div class="mm-panel" id="mm-{{ $c->id }}"><div class="mm-in">
-<div class="{{ $flat ? 'mm-flat' : 'mm-cols' }}">
-@if($flat)
-<a href="{{ route('category', $c->slug) }}" class="mm-head" @if($here === $c->slug) aria-current="page" @endif><span class="mm-name">{{ $c->name_en }}</span></a>
+<li class="mm-cat{{ ($hereMain ? $hereMain === $c->id : $loop->first) ? ' is-on' : '' }}" style="--i:{{ $loop->iteration }}" data-mega-cat>
+<a href="{{ route('category', $c->slug) }}" class="mm-main" @if($here === $c->slug) aria-current="page" @endif>{{ $c->name_en }}<x-icon name="next" size="17"/></a>
+<div class="mm-pane">
+@if($groups->every(fn ($g) => $g->children->isEmpty()))
+<div class="mm-flat">
+<a href="{{ route('category', $c->slug) }}" class="mm-head" @if($here === $c->slug) aria-current="page" @endif><span class="mm-name">All {{ $c->name_en }}</span></a>
 <ul>@foreach($groups as $g)<li><a href="{{ route('category', $g->slug) }}" class="mm-sub" @if($here === $g->slug) aria-current="page" @endif>{{ $g->name_en }}</a></li>@endforeach</ul>
+</div>
 @else
+<div class="mm-cols">
 @foreach($groups as $g)
 <div class="mm-group"><a href="{{ route('category', $g->slug) }}" class="mm-head" @if($here === $g->slug) aria-current="page" @endif><span class="mm-name">{{ $g->name_en }}</span></a>
 @foreach($g->children as $s)<a href="{{ route('category', $s->slug) }}" class="mm-sub" @if($here === $s->slug) aria-current="page" @endif>{{ $s->name_en }}</a>@endforeach
 </div>
 @endforeach
-@endif
 </div>
-<a href="{{ route('category', $c->slug) }}" class="mm-side" tabindex="-1"><span class="mm-side-pic"><img src="{{ $c->image_url }}" alt="" width="480" height="480" loading="lazy" decoding="async"></span><span class="mm-side-txt"><span class="font-display text-[25px] leading-tight text-goldl">{{ $c->name_en }}</span><span class="mm-all">See all products</span></span></a>
-</div></div>
 @endif
-</div>
+<a href="{{ route('category', $c->slug) }}" class="mm-side" tabindex="-1"><img src="{{ $c->image_url }}" alt="" width="480" height="480" loading="lazy" decoding="async"><span class="mm-all">See all {{ $c->name_en }}</span></a>
+</div></li>
 @endforeach
+</ul></div>
 </nav>
 </div>
 <a href="{{ route('home') }}" aria-label="{{ setting('site_name') }} home" class="shrink-0"><img src="{{ asset(setting('logo', 'assets/img/logo.svg')) }}" alt="{{ setting('site_name') }}" width="134" height="76" class="h-[54px] md:h-[74px] w-auto"></a>
