@@ -24,19 +24,18 @@
 @if($groups->isNotEmpty())
 <button type="button" class="mm-key" aria-expanded="false" aria-controls="mm-{{ $c->id }}" aria-label="Show {{ $c->name_en }} categories" data-mega-key><x-icon name="down" size="16"/></button>
 <div class="mm-panel" id="mm-{{ $c->id }}"><div class="mm-in">
+<div class="{{ $flat ? 'mm-flat' : 'mm-cols' }}">
 @if($flat)
-<ul class="mm-tiles" style="--n:{{ max(4, $groups->count() > 7 ? (int) ceil($groups->count() / 2) : $groups->count()) }}">
-@foreach($groups as $g)<li><a href="{{ route('category', $g->slug) }}" class="mm-tile" @if($here === $g->slug) aria-current="page" @endif><span class="mm-pic">@isset($menuPhotos[$g->id])<img src="{{ $menuPhotos[$g->id] }}" alt="" width="200" height="200" loading="lazy" decoding="async">@else{{ mb_substr($g->name_en, 0, 1) }}@endisset</span><span class="mm-name">{{ $g->name_en }}</span></a></li>@endforeach
-</ul>
+<a href="{{ route('category', $c->slug) }}" class="mm-head" @if($here === $c->slug) aria-current="page" @endif><span class="mm-name">{{ $c->name_en }}</span></a>
+<ul>@foreach($groups as $g)<li><a href="{{ route('category', $g->slug) }}" class="mm-sub" @if($here === $g->slug) aria-current="page" @endif>{{ $g->name_en }}</a></li>@endforeach</ul>
 @else
-<div class="mm-cols">
 @foreach($groups as $g)
-<div class="mm-group"><a href="{{ route('category', $g->slug) }}" class="mm-head" @if($here === $g->slug) aria-current="page" @endif><span class="mm-pic">@isset($menuPhotos[$g->id])<img src="{{ $menuPhotos[$g->id] }}" alt="" width="44" height="44" loading="lazy" decoding="async">@else{{ mb_substr($g->name_en, 0, 1) }}@endisset</span><span class="mm-name">{{ $g->name_en }}</span></a>
+<div class="mm-group"><a href="{{ route('category', $g->slug) }}" class="mm-head" @if($here === $g->slug) aria-current="page" @endif><span class="mm-name">{{ $g->name_en }}</span></a>
 @foreach($g->children as $s)<a href="{{ route('category', $s->slug) }}" class="mm-sub" @if($here === $s->slug) aria-current="page" @endif>{{ $s->name_en }}</a>@endforeach
 </div>
 @endforeach
-</div>
 @endif
+</div>
 <a href="{{ route('category', $c->slug) }}" class="mm-side" tabindex="-1"><span class="mm-side-pic"><img src="{{ $c->image_url }}" alt="" width="480" height="480" loading="lazy" decoding="async"></span><span class="mm-side-txt"><span class="font-display text-[25px] leading-tight text-goldl">{{ $c->name_en }}</span><span class="mm-all">See all products</span></span></a>
 </div></div>
 @endif

@@ -67,6 +67,27 @@ class ShopFilterTest extends TestCase
         $this->get('/search?q=lace&color[]=Purple')->assertOk()->assertSee('Lilac Bloom Lace Set');
     }
 
+    public function test_categories_are_check_boxes_that_can_be_combined(): void
+    {
+        $link = function (string $url, string $slug) {
+            $c = \App\Models\Category::where('slug', $slug)->value('id');
+            preg_match('/<a href="([^"]+)" id="cat-'.$c.'"/', $this->get($url)->assertOk()->getContent(), $m);
+            return str_replace(url('/'), '', urldecode(html_entity_decode($m[1] ?? '')));
+        };
+        $two = $link('/c/jewelry', 'pets-food');
+        $this->assertSame('/search?cat[0]=jewelry&cat[1]=pets-food', $two);
+        $all = array_merge($this->names('/c/jewelry'), $this->names('/c/pets-food'));
+        $this->assertEqualsCanonicalizing($all, $this->names($two));
+        $this->get($two)->assertSee('Jewelry and Pets Food');
+
+        $this->assertSame('/c/pets-food', $link($two, 'jewelry'));                       // untick one: the other's own page
+        $this->assertSame('/search', $link('/c/jewelry', 'jewelry'));                    // untick the last: everything
+        $this->assertSame('/c/earrings?stock=1', $link('/c/jewelry?stock=1', 'earrings')); // a part replaces the whole, filters stay
+        $this->assertSame('/c/jewelry', $link('/c/earrings', 'jewelry'));                // and the other way round
+        $this->assertSame('/search?q=a&cat[0]=jewelry', $link('/search?q=a', 'jewelry')); // the search words stay
+        foreach (['cat=x', 'cat[a][b]=1', 'cat[]=no-such'] as $q) $this->get('/search?'.$q)->assertOk();
+    }
+
     public function test_filtered_pages_are_not_stored_in_the_page_cache(): void
     {
         config(['shop.page_cache' => true, 'shop.page_cache_ttl' => 60]);

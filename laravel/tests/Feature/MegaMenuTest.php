@@ -5,8 +5,6 @@ namespace Tests\Feature;
 use App\Http\Middleware\PageCache;
 use App\Models\Category;
 use App\Models\Page;
-use App\Models\Product;
-use App\Services\MenuPhotos;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
@@ -23,22 +21,6 @@ class MegaMenuTest extends TestCase
         $html = $this->get('/')->assertOk()->getContent();
         $nav = substr($html, $a = strpos($html, 'data-mega>'), strpos($html, '</nav>', $a) - $a);
         foreach (Category::where('is_active', 1)->pluck('slug') as $slug) $this->assertStringContainsString('href="'.route('category', $slug).'"', $nav);
-    }
-
-    public function test_group_photo_is_a_product_photo_or_the_dashboard_image(): void
-    {
-        $lips = Category::where('slug', 'lips')->first();
-        $this->assertArrayNotHasKey($lips->id, app(MenuPhotos::class)->all());
-
-        $p = Product::active()->first();
-        $p->update(['thumbnail' => 'uploads/products/menu-test_p', 'is_featured' => 1]);
-        $p->categories()->attach(Category::where('slug', 'lipstick')->value('id')); // one level below Lips
-        PageCache::flush();
-        $this->assertSame(asset('uploads/products/menu-test_p-sm.webp'), app(MenuPhotos::class)->all()[$lips->id]);
-
-        $lips->update(['image' => 'uploads/categories/lips.webp']);
-        PageCache::flush();
-        $this->assertSame(asset('uploads/categories/lips.webp'), app(MenuPhotos::class)->all()[$lips->id]);
     }
 
     public function test_contact_number_is_a_whatsapp_link(): void

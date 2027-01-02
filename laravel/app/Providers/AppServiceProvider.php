@@ -4,7 +4,6 @@ namespace App\Providers;
 
 use App\Database\PatientMySqlConnector;
 use App\Models\Category;
-use App\Services\MenuPhotos;
 use App\Services\Settings;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Pagination\Paginator;
@@ -34,6 +33,5 @@ class AppServiceProvider extends ServiceProvider
                 ->with(['children' => fn ($q) => $q->where('is_active', 1)->with(['children' => fn ($q) => $q->where('is_active', 1)])])
                 ->orderBy('sort_order')->get()));
         });
-        View::composer('store.partials.header', fn ($view) => $view->with('menuPhotos', app(MenuPhotos::class)->all()));
     }
 }
