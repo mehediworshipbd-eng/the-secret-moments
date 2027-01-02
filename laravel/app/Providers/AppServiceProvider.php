@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Database\PatientMySqlConnector;
 use App\Models\Category;
 use App\Services\MenuPhotos;
 use App\Services\Settings;
@@ -17,6 +18,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->singleton(Settings::class);
+        $this->app->bind('db.connector.mysql', PatientMySqlConnector::class);
     }
 
     public function boot(): void
