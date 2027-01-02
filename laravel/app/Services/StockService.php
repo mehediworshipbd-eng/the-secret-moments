@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Http\Middleware\PageCache;
 use App\Models\ProductVariant;
 use App\Models\StockMovement;
 use Illuminate\Support\Facades\DB;
@@ -27,6 +28,7 @@ class StockService
                 'admin_id' => $ref['admin_id'] ?? auth('admin')->id(),
             ]);
             $v->product?->refreshCache();
+            if ($v->stock_qty <= 0 && $v->stock_qty - $qty > 0) DB::afterCommit(fn () => PageCache::flush()); // sold out: show it at once
             return $m;
         });
     }

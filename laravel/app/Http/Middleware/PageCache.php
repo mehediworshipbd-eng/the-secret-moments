@@ -27,7 +27,7 @@ class PageCache
         }
         $response = $next($request);
         if ($response->getStatusCode() === 200 && str_contains((string) $response->headers->get('Content-Type'), 'text/html')) {
-            Cache::put($key, $response->getContent(), (int) config('shop.page_cache_ttl'));
+            Cache::put($key, $response->getContent(), $request->routeIs('home') ? min(600, (int) config('shop.page_cache_ttl')) : (int) config('shop.page_cache_ttl'));
             $response->headers->set('X-Page-Cache', 'MISS');
         }
         return $response;
