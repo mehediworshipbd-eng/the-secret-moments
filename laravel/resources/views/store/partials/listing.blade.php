@@ -20,36 +20,16 @@
 <div class="shop-side" data-shop-side>
 <div class="absolute inset-0 bg-black/60 lg:hidden" data-side-close></div>
 <form method="get" action="{{ strtok($reset, '?') }}" class="shop-panel" aria-label="Filter products" data-filter>
-@foreach($keep ?? [] as $k => $v)<input type="hidden" name="{{ $k }}" value="{{ $v }}">@endforeach
+@foreach($keep ?? [] as $k => $v)@foreach((array) $v as $x)<input type="hidden" name="{{ is_array($v) ? $k.'[]' : $k }}" value="{{ $x }}">@endforeach @endforeach
 @if($sort !== $defaultSort)<input type="hidden" name="sort" value="{{ $sort }}">@endif
 <div class="shop-head"><h2 class="font-display text-[24px] leading-none text-goldl">Filter</h2>
 @if($pills)<a href="{{ $drop(\App\Services\ProductFilter::KEYS) }}" class="ml-auto text-[15px] text-white underline underline-offset-4 decoration-white/40 hover:text-goldl" data-soft>Clear all ({{ count($pills) }})</a>@endif
 <button type="button" class="lg:hidden w-11 h-11 -mr-3 grid place-items-center text-white {{ $pills ? '' : 'ml-auto' }}" aria-label="Close filter" data-side-close><x-icon name="x"/></button></div>
 
 <div class="shop-body">
-<nav aria-label="Categories" class="py-3">
-@foreach($tree as $m)
-<div class="{{ $m['open'] ? 'pb-2' : '' }}">
-<a href="{{ route('category', $m['slug']) }}" class="cat-row {{ $m['open'] ? 'is-open' : '' }}" @if($m['current']) aria-current="page" @endif><img src="{{ asset($m['thumb']) }}" alt="" width="44" height="44" loading="lazy"><span>{{ $m['name'] }}</span><span class="side-n">{{ $m['count'] }}</span></a>
-@if($m['children'])
-<ul class="cat-sub">
-@foreach($m['children'] as $g)
-<li>
-@if($g['children'])
-<details @if($g['open']) open @endif><summary class="side-link cursor-pointer list-none {{ $g['open'] ? '!text-txt' : '' }}"><span>{{ $g['name'] }}</span><span class="side-n">{{ $g['count'] }}</span><x-icon name="down" size="16" class="side-sign"/></summary>
-<ul class="pl-4 pb-1">
-<li><a href="{{ route('category', $g['slug']) }}" class="side-link" @if($g['current']) aria-current="page" @endif><span>All {{ $g['name'] }}</span></a></li>
-@foreach($g['children'] as $s)<li><a href="{{ route('category', $s['slug']) }}" class="side-link" @if($s['current']) aria-current="page" @endif><span>{{ $s['name'] }}</span><span class="side-n">{{ $s['count'] }}</span></a></li>@endforeach
-</ul></details>
-@else
-<a href="{{ route('category', $g['slug']) }}" class="side-link" @if($g['current']) aria-current="page" @endif><span>{{ $g['name'] }}</span><span class="side-n">{{ $g['count'] }}</span></a>
-@endif
-</li>
-@endforeach
-</ul>
-@endif
-</div>
-@endforeach
+<nav aria-label="Categories">
+<div class="side-title">Categories</div>
+@foreach($tree as $m)<div class="cat-main">@include('store.partials.cat-line', ['c' => $m])</div>@endforeach
 </nav>
 
 @if($ps['max'] > $ps['min'])

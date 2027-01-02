@@ -29,7 +29,7 @@ class ShopController extends Controller
     }
 
     /** Filters, sorting and paging shared by the category and search pages. */
-    private function listing(Request $request, $base, ?Category $category, string $defaultSort): array
+    private function listing(Request $request, $base, \Illuminate\Support\Collection $cats, string $defaultSort): array
     {
         $sort = $request->query('sort');
         if (! is_string($sort) || ! isset(ProductFilter::SORTS[$sort])) $sort = $defaultSort;
@@ -40,7 +40,7 @@ class ShopController extends Controller
             ->when($sort === 'popular', fn ($q) => $q->orderByDesc('sold_count'))
             ->latest('id')->paginate(24)->withQueryString();
 
-        return ['products' => $products, 'filter' => $filter, 'sort' => $sort, 'defaultSort' => $defaultSort, 'tree' => $this->filter->tree($category), 'filtered' => ProductFilter::isFiltered($request)];
+        return ['products' => $products, 'filter' => $filter, 'sort' => $sort, 'defaultSort' => $defaultSort, 'tree' => $this->filter->tree($cats, $request), 'filtered' => ProductFilter::isFiltered($request)];
     }
 
     public function category(Request $request, string $slug)
@@ -52,7 +52,7 @@ class ShopController extends Controller
         $p = $category->parent;
         while ($p) { $crumbs->prepend($p); $p = $p->parent; }
 
-        return view('store.category', compact('category', 'crumbs') + $this->listing($request, $base, $category, 'new'));
+        return view('store.category', compact('category', 'crumbs') + $this->listing($request, $base, collect([$category]), 'new'));
     }
 
     public function product(string $slug)
@@ -86,7 +86,12 @@ class ShopController extends Controller
                     ->orWhereHas('categories', fn ($c) => $c->where('name_en', 'like', "%{$w}%")));
             }
         }
-        return view('store.search', compact('q') + $this->listing($request, $query, null, 'popular'));
+        $cats = ProductFilter::pickedCategories($request);
+        if ($cats->isNotEmpty()) {
+            $ids = $cats->flatMap(fn ($c) => $c->subtreeIds())->unique();
+            $query->whereHas('categories', fn ($c) => $c->whereIn('categories.id', $ids));
+        }
+        return view('store.search', compact('q', 'cats') + $this->listing($request, $query, $cats, 'popular'));
     }
 
     public function page(string $slug)

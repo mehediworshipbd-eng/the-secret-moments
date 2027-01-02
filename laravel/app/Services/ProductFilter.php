@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -184,39 +185,55 @@ class ProductFilter
         return array_values(array_unique($out));
     }
 
-    /** Small photo of a main category (the ready 96px copy when there is one). */
-    private function thumb(Category $c): string
+    /** Categories ticked on the search page (?cat[]=bras&cat[]=rings); a category page has its own one. */
+    public static function pickedCategories(Request $r): Collection
     {
-        $path = $c->image ?: 'assets/img/cat-'.$c->slug.'.webp';
-        $xs = preg_replace('/\.webp$/', '-xs.webp', $path);
-        return is_file(public_path($xs)) ? $xs : $path;
+        $slugs = array_slice(array_filter((array) $r->query('cat', []), 'is_string'), 0, 20);
+
+        return $slugs ? Category::whereIn('slug', $slugs)->where('is_active', 1)->orderBy('depth')->orderBy('sort_order')->get() : collect();
     }
 
     /**
-     * Category tree for the sidebar: every main category, and the open one with what is inside it.
-     * Categories without products are left out (the one being viewed always stays).
+     * Category tree for the sidebar, as check boxes. Each line has the address of the page you get by
+     * ticking (or unticking) it: one category is its own page, several are the search page with cat[].
+     * Ticking a category replaces the ones inside or around it. Other filters stay on.
+     * Categories without products are left out (the ticked ones always stay).
      */
-    public function tree(?Category $current): array
+    public function tree(Collection $picked, Request $request): array
     {
         $data = Cache::remember('cat_tree:'.Cache::get('page_cache_version', 1), 3600, function () {
-            $cats = Category::where('is_active', 1)->orderBy('sort_order')->orderBy('id')->get(['id', 'parent_id', 'name_en', 'slug', 'path', 'image']);
+            $cats = Category::where('is_active', 1)->orderBy('sort_order')->orderBy('id')->get(['id', 'parent_id', 'name_en', 'slug']);
             $parent = $cats->pluck('parent_id', 'id')->all();
             $in = [];
             $links = DB::table('category_product')->join('products', 'products.id', '=', 'product_id')->where('products.status', 'active')->whereNull('products.deleted_at')->get(['category_product.category_id', 'product_id']);
             foreach ($links as $l) for ($c = $l->category_id, $d = 0; $c && $d < 6; $c = $parent[$c] ?? null, $d++) $in[$c][$l->product_id] = 1;
-            return $cats->map(fn ($c) => ['id' => $c->id, 'parent' => $c->parent_id, 'name' => $c->name_en, 'slug' => $c->slug, 'thumb' => $c->parent_id ? null : $this->thumb($c), 'count' => count($in[$c->id] ?? [])])->all();
+            return $cats->map(fn ($c) => ['id' => $c->id, 'parent' => $c->parent_id, 'name' => $c->name_en, 'slug' => $c->slug, 'count' => count($in[$c->id] ?? [])])->all();
         });
         $by = collect($data)->groupBy(fn ($c) => $c['parent'] ?? 0);
         $parent = collect($data)->pluck('parent', 'id');
-        $open = [];
-        for ($c = $current?->id, $d = 0; $c && $d < 6; $c = $parent[$c] ?? null, $d++) $open[] = $c;
+        $slug = collect($data)->pluck('slug', 'id');
+        $up = function ($id) use ($parent) {
+            for ($out = [], $c = $parent[$id] ?? null; $c && count($out) < 6; $c = $parent[$c] ?? null) $out[] = $c;
+            return $out;
+        };
+        $on = $picked->pluck('id')->filter(fn ($id) => isset($slug[$id]))->values()->all();
+        $part = array_unique(array_merge([], ...array_map($up, $on)));
+        $keep = Arr::except($request->query(), ['page', 'cat']);
+        $search = $request->routeIs('search') && ($request->filled('q') || $request->boolean('flash'));
+        $url = function ($id) use ($on, $up, $slug, $keep, $search) {
+            $next = in_array($id, $on, true) ? array_diff($on, [$id])
+                : [...array_filter($on, fn ($o) => ! in_array($o, $up($id), true) && ! in_array($id, $up($o), true)), $id];
+            $slugs = array_values(array_map(fn ($i) => $slug[$i], $next));
+            if (count($slugs) === 1 && ! $search) return route('category', [$slugs[0]] + $keep);
+            return route('search', $keep + ($slugs ? ['cat' => $slugs] : []));
+        };
 
-        $walk = function ($id, $depth) use (&$walk, $by, $open, $current) {
-            return collect($by[$id] ?? [])->filter(fn ($c) => $c['count'] || in_array($c['id'], $open, true))->map(fn ($c) => $c + [
-                'open' => in_array($c['id'], $open, true), 'current' => $c['id'] === $current?->id,
-                'children' => $depth === 0 && ! in_array($c['id'], $open, true) ? [] : $walk($c['id'], $depth + 1),
+        $walk = function ($id) use (&$walk, $by, $on, $part, $url) {
+            return collect($by[$id] ?? [])->filter(fn ($c) => $c['count'] || in_array($c['id'], $on, true) || in_array($c['id'], $part, true))->map(fn ($c) => $c + [
+                'on' => $o = in_array($c['id'], $on, true), 'part' => $p = ! $o && in_array($c['id'], $part, true), 'open' => $o || $p,
+                'url' => $url($c['id']), 'children' => $walk($c['id']),
             ])->values()->all();
         };
-        return $walk(0, 0);
+        return $walk(0);
     }
 }

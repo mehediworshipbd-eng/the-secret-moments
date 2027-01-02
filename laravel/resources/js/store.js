@@ -372,6 +372,7 @@
   if (shop) {
     var wide = window.matchMedia('(min-width:1024px)'), ask;
     var side = function (open) { $('[data-shop-side]').classList.toggle('is-open', open); document.documentElement.style.overflow = open ? 'hidden' : ''; };
+    var fold = function (b, open) { b.setAttribute('aria-expanded', open); document.getElementById(b.getAttribute('aria-controls')).hidden = !open; };
     var formUrl = function (f) {
       var p = new URLSearchParams();
       new FormData(f).forEach(function (v, k) { if (v !== '') p.append(k, v); });
@@ -381,13 +382,18 @@
       if (ask) ask.abort();
       ask = new AbortController(); shop.classList.add('is-busy');
       return fetch(url, { signal: ask.signal, credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw r; return r.text(); }).then(function (html) {
-        var next = new DOMParser().parseFromString(html, 'text/html').querySelector('[data-shop]');
+        var doc = new DOMParser().parseFromString(html, 'text/html'), next = doc.querySelector('[data-shop]');
         if (!next) throw 0;
         // keep what the customer opened, scrolled and focused in the sidebar
         var pane = $('[data-filter]', shop), y = $('.shop-body', pane).scrollTop, act = document.activeElement, sel = act && act.id && pane.contains(act) ? '#' + act.id : act && act.name && pane.contains(act) ? '[name="' + act.name + '"]' + (act.type === 'checkbox' ? '[value="' + CSS.escape(act.value) + '"]' : '') : '';
         var was = $$('details', pane).map(function (d) { return d.open; }), panel = $('[data-shop-side]', shop).classList.contains('is-open');
+        var seen = $$('[data-cat-more][aria-expanded="true"]', pane).map(function (b) { return b.getAttribute('aria-controls'); });
+        var pb = $('.pb'), pb2 = doc.querySelector('.pb'); // another category: its banner and page name come along
+        if (pb && pb2 && pb.outerHTML !== pb2.outerHTML) pb.replaceWith(pb2);
+        document.title = doc.title;
         shop.innerHTML = next.innerHTML; pane = $('[data-filter]', shop);
         var ds = $$('details', pane); if (ds.length === was.length) ds.forEach(function (d, i) { d.open = was[i]; });
+        seen.forEach(function (id) { var b = $('[aria-controls="' + id + '"]', pane); if (b) fold(b, true); });
         $('.shop-body', pane).scrollTop = y; if (panel) side(true);
         var again = sel && $(sel, pane); if (again) again.focus({ preventScroll: true });
         if (push) history.pushState({ shop: 1 }, '', url);
@@ -418,6 +424,7 @@
     shop.addEventListener('click', function (e) {
       if (e.target.closest('[data-side-open]')) side(true);
       else if (e.target.closest('[data-side-close]')) side(false);
+      var more = e.target.closest('[data-cat-more]'); if (more) fold(more, more.getAttribute('aria-expanded') !== 'true');
       var a = e.target.closest('a[data-soft]');
       if (a && !e.metaKey && !e.ctrlKey) { e.preventDefault(); load(a.href, true); }
     });
