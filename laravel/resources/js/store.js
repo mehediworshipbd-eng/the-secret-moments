@@ -26,44 +26,51 @@
   var neon = $('[data-neon]');
   if (neon && window.IntersectionObserver) new IntersectionObserver(function (e) { neon.classList.toggle('is-off', !e[0].isIntersecting); }).observe(neon);
 
-  /* ---------- desktop mega menu ----------
-     Mouse: opens on hover; a short wait lets the pointer cross other links on its way to the panel.
-     Touch: first tap opens, second tap follows the link. Keyboard: the arrow button after each link, Esc closes. */
+  /* ---------- desktop mega menu: one dropdown, main categories at the left, the chosen one's list beside it ----------
+     Mouse: hover opens and switches; a short wait, started again while the pointer heads right, lets it cross
+     other names on its way to the list. Touch: tap opens, first tap on a name shows its list, second tap goes there.
+     Keyboard: Enter opens, Tab walks a name and then its list, arrows move between names, Esc closes. */
   var mega = $('[data-mega]');
   if (mega) (function () {
-    var shade = $('[data-mega-shade]'), all = $$('[data-mega-item]', mega), now = null, timer, touch = false;
-    function show(it) {
-      clearTimeout(timer);
-      if (it && !$('.mm-panel', it)) it = null;
-      if (it === now) return;
-      mega.classList.toggle('is-fresh', !now);
-      if (now) { now.classList.remove('is-open'); $('[data-mega-key]', now).setAttribute('aria-expanded', 'false'); }
-      now = it;
-      if (it) {
-        it.classList.add('is-open'); $('[data-mega-key]', it).setAttribute('aria-expanded', 'true');
-        var p = $('.mm-panel', it); p.scrollTop = 0;
-        p.style.maxHeight = Math.max(240, window.innerHeight - p.getBoundingClientRect().top) + 'px';
-      }
-      shade.classList.toggle('is-on', !!it);
+    var shade = $('[data-mega-shade]'), btn = $('[data-mega-btn]', mega), panel = $('[data-mega-panel]', mega), cats = $$('[data-mega-cat]', mega);
+    var open = false, since = 0, timer, swap, first = cats.filter(function (c) { return c.classList.contains('is-on'); })[0], on = first, touch = false;
+    function pick(c) { clearTimeout(swap); if (!c || c === on) return; if (on) on.classList.remove('is-on'); c.classList.add('is-on'); on = c; }
+    function set(v) {
+      clearTimeout(timer); clearTimeout(swap);
+      if (v === open) return;
+      open = v; since = Date.now();
+      if (v) pick(first);
+      mega.classList.toggle('is-open', v); shade.classList.toggle('is-on', v); btn.setAttribute('aria-expanded', v);
+      if (v) { panel.scrollTop = 0; panel.style.maxHeight = Math.max(240, window.innerHeight - panel.getBoundingClientRect().top) + 'px'; }
     }
-    function later(it, ms) { clearTimeout(timer); timer = setTimeout(function () { show(it); }, ms); }
-    all.forEach(function (it) {
-      it.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') later(it, now ? 160 : 90); });
-      it.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') later(null, 260); });
-      var top = $('.mm-top', it), key = $('[data-mega-key]', it);
-      top.addEventListener('pointerdown', function (e) { touch = e.pointerType === 'touch'; });
-      top.addEventListener('click', function (e) { if (touch && key && now !== it) { e.preventDefault(); show(it); } touch = false; });
-      if (key) key.addEventListener('click', function () { show(now === it ? null : it); });
+    function later(v, ms) { clearTimeout(timer); timer = setTimeout(function () { set(v); }, ms); }
+    mega.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') later(true, 90); });
+    mega.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') { clearTimeout(swap); later(false, 260); } });
+    // a click right after the hover opened it must not close it again
+    btn.addEventListener('click', function (e) { if (!open) set(true); else if (!e.detail || Date.now() - since > 500) set(false); });
+    cats.forEach(function (c) {
+      var a = $('.mm-main', c);
+      a.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') { clearTimeout(swap); swap = setTimeout(function () { pick(c); }, 80); } });
+      a.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch' || c === on || e.movementX <= Math.abs(e.movementY)) return;
+        clearTimeout(swap); swap = setTimeout(function () { pick(c); }, 160);
+      });
+      a.addEventListener('pointerleave', function () { clearTimeout(swap); });
+      a.addEventListener('pointerdown', function (e) { touch = e.pointerType === 'touch' && c !== on; });
+      a.addEventListener('click', function (e) { if (touch) { e.preventDefault(); pick(c); } touch = false; });
+      a.addEventListener('focus', function () { if (!touch && a.matches(':focus-visible')) pick(c); });
     });
-    mega.addEventListener('focusout', function (e) { if (now && e.relatedTarget && !now.contains(e.relatedTarget)) show(null); });
-    document.addEventListener('pointerdown', function (e) { if (now && !mega.contains(e.target)) show(null); });
+    mega.addEventListener('focusout', function (e) { if (open && e.relatedTarget && !mega.contains(e.relatedTarget)) set(false); });
+    document.addEventListener('pointerdown', function (e) { if (open && !mega.contains(e.target)) set(false); });
     document.addEventListener('keydown', function (e) {
-      if (e.key !== 'Escape' || !now) return;
-      var it = now, inside = it.contains(document.activeElement); show(null);
-      if (inside) $('[data-mega-key]', it).focus();
+      if (!open) return;
+      if (e.key === 'Escape') { var inside = mega.contains(document.activeElement); set(false); if (inside) btn.focus(); return; }
+      var d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0, at = cats.map(function (c) { return $('.mm-main', c); }).indexOf(document.activeElement);
+      if (!d || (at < 0 && document.activeElement !== btn)) return;
+      e.preventDefault(); $('.mm-main', cats[at < 0 ? cats.indexOf(on) : (at + d + cats.length) % cats.length]).focus();
     });
-    window.addEventListener('pageshow', function () { show(null); }); // after the Back button
-    window.addEventListener('resize', function () { show(null); });
+    window.addEventListener('pageshow', function () { set(false); }); // after the Back button
+    window.addEventListener('resize', function () { set(false); });
   })();
 
   var path = location.pathname.replace(/\/$/, '') || '/';
